@@ -1,0 +1,20 @@
+{
+  "id": "utz-addition-chain-length-counts",
+  "title": "Utz's conjecture on the number of integers of each addition-chain length",
+  "statement": "An addition chain for a positive integer $n$ is a strictly increasing sequence of integers starting with $a_0=1$ and ending with $a_r=n$. For each $i$ from $1$ to $r$, there are indices $0\\le j\\le k\\le i-1$ such that $a_i=a_j+a_k$. Its length is $r$. Let $\\ell(n)$ be the minimum length of such a chain, and let $d(r)$ count the positive integers $n$ with $\\ell(n)=r$. Is $d(r+1)>d(r)$ for every integer $r\\ge1$? The initial values are $d(0)=d(1)=1$.",
+  "why_open": "W. R. Utz posed this question in the final paragraph of his 1953 paper (p. 463), writing $S(r)$ for $d(r)$. Knuth discusses the difficulty of proving monotonicity in The Art of Computer Programming, vol. 2, section 4.6.3. The exact counts tabulated through $r=45$ verify strict growth for $1\\le r\\le44$. A proof for all positive $r$ remains open.",
+  "references": [
+    "https://wwwhomes.uni-bielefeld.de/achim/w.r.utz_1953.pdf#page=2",
+    "https://www.additionchains.com/crdr.html",
+    "https://oeis.org/A003065"
+  ],
+  "fields": [
+    "Number Theory",
+    "Combinatorics"
+  ],
+  "authors": [
+    "W. R. Utz"
+  ],
+  "year": 1953,
+  "proposer": "NeillClift"
+}
