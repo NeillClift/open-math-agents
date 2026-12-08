@@ -1,0 +1,48 @@
+# Nonstar addition chains and the Knuth–Stolarsky bound
+
+For a strictly increasing addition chain of length $L$ ending at $n$, write $\lambda(n)=\lfloor\log_2 n\rfloor$ and let $\nu(n)$ count its binary ones. This research note studies the construction inequality $\nu(n)\le 2^{L-\lambda(n)}$. When $L$ is the shortest possible length $\ell(n)$, the inequality gives the scalar Knuth–Stolarsky bound for that endpoint. The unrestricted conjecture remains open.
+
+The [four-page paper](Nonstar-chains.pdf) introduces the path identity, the one-site result and an optimal example for 12509. The [editable LyX source](Nonstar-chains.lyx) accompanies it. The one-site bounds invoke the computer-assisted [weighted interval theorem](../star/README.md). Both manuscripts are research drafts awaiting independent review.
+
+## One missing predecessor
+
+Fix the two parent occurrences at every addition. A site $t$ is **mandatory** when neither chosen parent is its immediate predecessor. Let $k$ count the labelled parent jumps $(j,i]$ containing $t$, including the two jumps from $t$ itself. Two equal parent occurrences count twice. A graph is **live** if every entry is an ancestor of its endpoint. A numerical step can have several parent representations, so the hypotheses must be checked for the representation being used.
+
+| Hypothesis | Conclusion in this proof |
+| --- | --- |
+| One mandatory site, live graph, $k=3$ | An explicit exchange gives a star chain of the same length and endpoint. It may change intermediate values. |
+| One mandatory site, live graph, $k=6$ | Pairing two crossing terms at a time proves the construction bound. |
+| One mandatory site, $k\ge7$ | A mass estimate proves the bound at every length. It also applies to several sites when no jump covers two sites and every site has at least seven crossing jumps. |
+| One mandatory site, live graph, $k=4$ or $5$ | Some configurations pass. In either remaining case at least two later references enter the bypassed block. At $k=5$ at least four crossing jumps must have weight zero. |
+
+Here the weight of a jump counts the chronological doublings it crosses. Every live one-site graph has $k\ge3$. The [full path argument](path-models.md) gives the definitions, exchange, mandatory-cover test and checkpoint construction. The [six-crossing proof](six-crossings.md) includes further conditions at five crossings. The [calculation for six crossings](six-crossing-review.md) checks each of its mass inequalities.
+
+## Signed gaps
+
+The [mixed-sign proof](zero-gaps/mixed-proof.txt) bounds dyadic sums over any nonempty family of nonconsecutive subsets of the minor-step labels, at arbitrary depth, with arbitrary integer gaps and at most two zero gaps. For its application to a chain, let $\rho$ be the exponent of the all-major path, $S$ the sum of the absolute values of negative gaps, and $D$ the physical doubling budget of the represented chain. The construction bound follows under $\rho+S\le D$. The proof and the [carry bounds used by its verifier](zero-gaps/two-zero-proof.txt) explain why a finite computation covers unbounded gap magnitudes.
+
+The optimal length-ten chain for 141 in the mixed-sign proof realizes both signs and two zeros with $\rho+S=D=5$. An explicit three-zero set family has population nine at budget eight. This obstruction concerns the abstract family of subsets. Whether a physical chain can realize a specified family and gaps is a separate constraint.
+
+## Reproducing the results
+
+From this directory, run the following with Python 3.10 or later and assertions enabled. The commands use the standard library and the bundled input for 12509.
+
+```text
+python check_controls.py
+python check_exchange.py --depth 9
+python check_six.py --depth 9
+python check_controls.py --depth 9 --quick
+python zero-gaps/mixed_residual.py
+python zero-gaps/check_primitives.py
+```
+
+| Check | Expected result |
+| --- | --- |
+| 12509 | All 28 supplied length-17 numerical chains pass the termwise bound with the recorded parents. |
+| Three crossings | A same-length star chain is reconstructed for all 36,063 qualifying length-nine graphs. |
+| Six crossings | All 41,885 qualifying length-nine graphs pass. Of these, 41,275 pass the coarse test, 588 use the initial pair and 22 use equal-weight full links. The final pairing in the all-length proof is covered by its analytic argument. |
+| Combined length-nine census | Of 459,567 live parent-labelled nonstar graphs, the mandatory-cover test handles 414,387 and the checkpoint construction handles the remaining 45,180. |
+| Mixed signs | With one zero, all 43 residual roots close. With two zeros, all 17,813 residual roots close in 60,674 boxes. |
+| Independent arithmetic controls | Direct enumeration agrees with the two verifier routines on 87,296 bounded-coin intervals and 37,448 sign assignments. |
+
+The length-nine census includes nonoptimal chains and distinguishes parent choices. The construction inequality holds for longer chains only under the stated proofs' hypotheses. Additional controls include [the cover calculations](mandatory-cover.txt), [independent signed checks](signed-gaps/signed_path_proof.md), and the optional command `node zero-gaps/physical-control.cjs 10`, which enumerates all increasing parent-pair prefixes through length ten to verify the 141 example and its minimality.

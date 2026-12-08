@@ -1,0 +1,971 @@
+#LyX file created by tex2lyx 2.5
+\lyxformat 643
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\begin_preamble
+
+\setlength{\parskip}{6pt}
+\newcommand{\pop}{\nu}
+
+\end_preamble
+\use_default_options false
+\maintain_unincluded_children no
+\language english
+\language_package none
+\inputencoding utf8
+\fontencoding T1
+\font_roman "lmodern" "default"
+\font_sans "default" "default"
+\font_typewriter "lmodern" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype false
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\paperfontsize 11
+\spacing single
+\use_hyperref false
+\papersize letterpaper
+\use_geometry true
+\leftmargin 1in
+\rightmargin 1in
+\topmargin 1in
+\bottommargin 1in
+\use_package amsmath 2
+\use_package amssymb 2
+\use_package cancel 0
+\use_package esint 1
+\use_package mathdots 0
+\use_package mathtools 0
+\use_package mhchem 0
+\use_package stackrel 0
+\use_package stmaryrd 0
+\use_package undertilde 0
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\crossref_package prettyref
+\use_minted 0
+\use_lineno false
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 3
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation 0pt
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\docbook_mathml_version 0
+\end_header
+
+\begin_body
+
+\begin_layout Standard
+\align center
+
+\size largest
+Knuth–Stolarsky beyond star chains
+\size default
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+
+\backslash
+[7pt]
+\end_layout
+
+\end_inset
+
+ 
+\size large
+The case of one missing predecessor
+\size default
+
+\begin_inset ERT
+status collapsed
+
+\begin_layout Plain Layout
+
+\backslash
+
+\backslash
+[5pt]
+\end_layout
+
+\end_inset
+
+ Research note, 8 December 2026 
+\end_layout
+
+\begin_layout Standard
+Fix an addition chain 
+\begin_inset Formula \(1=a_0<\cdots<a_L=n\)
+\end_inset
+
+, including its parent choices. A star step uses its immediate predecessor. Write 
+\begin_inset Formula \(\lambda(x)=\lfloor
+\log_2 x\rfloor\)
+\end_inset
+
+ and let 
+\begin_inset Formula \(\pop(x)\)
+\end_inset
+
+ count the ones in the terminating binary expansion. Our aim is 
+\begin_inset Formula \(\pop(n)\le 2^{L-\lambda(n)}\)
+\end_inset
+
+. For a shortest chain 
+\begin_inset Formula \(L=\ell(n)\)
+\end_inset
+
+, this is Knuth–Stolarsky.
+\end_layout
+
+\begin_layout Section*
+Which chains remain?
+\end_layout
+
+\begin_layout Standard
+A parent edge from 
+\begin_inset Formula \(a_i\)
+\end_inset
+
+ to 
+\begin_inset Formula \(a_j\)
+\end_inset
+
+, 
+\begin_inset Formula \(j<i-1\)
+\end_inset
+
+, covers the chronological sites 
+\begin_inset Formula \(j+1,\ldots,i\)
+\end_inset
+
+. Count the two edges of a doubling separately. Suppose precisely one step, at index 
+\begin_inset Formula \(t\)
+\end_inset
+
+, omits its immediate predecessor. Let 
+\begin_inset Formula \(k\)
+\end_inset
+
+ count the edges that cover 
+\begin_inset Formula \(t\)
+\end_inset
+
+. Two come from the parents of 
+\begin_inset Formula \(a_t\)
+\end_inset
+
+. All others start later and end earlier than 
+\begin_inset Formula \(t\)
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+One-site result.
+\series default
+ Assuming the weighted interval theorem in the star-chain proof, a shortest chain of this kind can violate the conjecture only when 
+\begin_inset Formula \(k=4\)
+\end_inset
+
+ or 
+\begin_inset Formula \(5\)
+\end_inset
+
+. Moreover, let 
+\begin_inset Formula \(a_p\)
+\end_inset
+
+ be the larger parent of 
+\begin_inset Formula \(a_t\)
+\end_inset
+
+. At least two later edges must use entries of the bypassed block 
+\begin_inset Formula \(a_{p+1},\ldots,a_{t-1}\)
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection*
+Three crossings give a star chain of the same length
+\end_layout
+
+\begin_layout Standard
+Every entry of a shortest chain has a later use unless it is the target. In particular 
+\begin_inset Formula \(a_{t-1}\)
+\end_inset
+
+ needs a use after 
+\begin_inset Formula \(t\)
+\end_inset
+
+. If 
+\begin_inset Formula \(k=3\)
+\end_inset
+
+, this uses the only available crossing in addition to the two at 
+\begin_inset Formula \(t\)
+\end_inset
+
+. Say 
+\begin_inset Formula \(a_r=a_{r-1}+a_{t-1}\)
+\end_inset
+
+. No other later step needs the bypassed block.
+\end_layout
+
+\begin_layout Standard
+Within that block every step has the form 
+\begin_inset Formula \(a_j=a_{j-1}+u_j\)
+\end_inset
+
+. The observation that makes the exchange work is 
+\begin_inset Formula \[
+ a_{j-1}\ge a_p,\qquad a_j<a_t\le2a_p
+ \quad\Longrightarrow\quad u_j<a_p .
+\]
+\end_inset
+
+Thus 
+\begin_inset Formula \(a_{t-1}=a_p+u_{p+1}+\cdots+u_{t-1}\)
+\end_inset
+
+, with every summand available before the block starts. Delete the block. Now 
+\begin_inset Formula \(a_t\)
+\end_inset
+
+ immediately follows 
+\begin_inset Formula \(a_p\)
+\end_inset
+
+. When the chain reaches 
+\begin_inset Formula \(a_{r-1}\)
+\end_inset
+
+, add 
+\begin_inset Formula \(a_p,u_{p+1},\ldots,u_{t-1}\)
+\end_inset
+
+ in turn. The new values lie in increasing order up to 
+\begin_inset Formula \(a_r\)
+\end_inset
+
+; the restored 
+\begin_inset Formula \(a_r\)
+\end_inset
+
+ costs exactly as many extra additions as the block we deleted. Every step is now a star step. The same exchange works for any 
+\begin_inset Formula \(k\)
+\end_inset
+
+ if the bypassed block has only that one later use. This part is an elementary construction.
+\end_layout
+
+\begin_layout Standard
+For example 
+\begin_inset Formula \(1,2,3,6,7,12,19\)
+\end_inset
+
+ becomes 
+\begin_inset Formula \(1,2,3,6,12,18,19\)
+\end_inset
+
+. 
+\begin_inset Newpage newpage
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section*
+Why seven crossings suffice at any length
+\end_layout
+
+\begin_layout Standard
+The star-chain draft gives a computer-assisted theorem for an interval graph 
+\begin_inset Formula \(G\)
+\end_inset
+
+ with nonnegative integer weights. If 
+\begin_inset Formula \(P(G)\)
+\end_inset
+
+ is the sum of 
+\begin_inset Formula \(2^{-w(I)}\)
+\end_inset
+
+ over all disjoint selections 
+\begin_inset Formula \(I\)
+\end_inset
+
+, including the empty one, then 
+\begin_inset Formula \(\pop(P(G))\le2^{|G|-\lambda(P(G))}\)
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Mark the 
+\begin_inset Formula \(d\)
+\end_inset
+
+ chronological doublings 
+\begin_inset Formula \(a_i=2a_{i-1}\)
+\end_inset
+
+ with both parents 
+\begin_inset Formula \(i-1\)
+\end_inset
+
+, and put 
+\begin_inset Formula \(f=L-d\)
+\end_inset
+
+. Turn every parent occurrence 
+\begin_inset Formula \(j<i-1\)
+\end_inset
+
+ into an interval 
+\begin_inset Formula \((j,i]\)
+\end_inset
+
+ whose weight is the number of marks it covers. There are 
+\begin_inset Formula \(f+1\)
+\end_inset
+
+ such intervals for our single nonstar site. Let 
+\begin_inset Formula \(H\)
+\end_inset
+
+ contain the intervals that miss 
+\begin_inset Formula \(t\)
+\end_inset
+
+. Thus 
+\begin_inset Formula \(|H|=f+1-k\)
+\end_inset
+
+. For a crossing interval 
+\begin_inset Formula \(I\)
+\end_inset
+
+ let 
+\begin_inset Formula \(H_I\)
+\end_inset
+
+ keep the intervals in 
+\begin_inset Formula \(H\)
+\end_inset
+
+ disjoint from 
+\begin_inset Formula \(I\)
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+A backward path must take precisely one crossing interval. Once it has taken 
+\begin_inset Formula \(I\)
+\end_inset
+
+, any disjoint selection in 
+\begin_inset Formula \(H_I\)
+\end_inset
+
+ is possible. The uncovered marked steps each double the number of paths. Consequently 
+\begin_inset Formula \[
+ B=\frac{n}{2^d}=\sum_{I\ni t}2^{-w(I)}P(H_I).
+\]
+\end_inset
+
+This is the point at which a general chain differs from a star chain: the disjoint intervals must cover the missing predecessor. By binary subadditivity and the interval theorem, 
+\begin_inset Formula \[
+ \pop(B)\le T=\sum_{I\ni t}2^{|H_I|-\lambda(P(H_I))}.
+\]
+\end_inset
+
+Put 
+\begin_inset Formula \(A=P(H)\)
+\end_inset
+
+. Deleting one interval decreases the mass by at most a factor two, since every activity is at most one. Thus 
+\begin_inset Formula \(T\le
+k\,2^{f+1-k-\lambda(A)}\)
+\end_inset
+
+, while 
+\begin_inset Formula \(B\le kA\)
+\end_inset
+
+. To conclude that 
+\begin_inset Formula \(\pop(B)\le2^{f-\lambda(B)}\)
+\end_inset
+
+ it suffices that 
+\begin_inset Formula \[
+ k\,2^{1+\lceil\log_2 k\rceil}\le2^k .
+\]
+\end_inset
+
+At seven the two sides are 112 and 128. For 
+\begin_inset Formula \(k\ge8\)
+\end_inset
+
+ the left side is at most 
+\begin_inset Formula \(4k^2\le2^k\)
+\end_inset
+
+. This bound applies at any chain length.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+A further restriction.
+\series default
+ Use 
+\begin_inset Formula \(W=\sum_{I\ni t}2^{-w(I)}\)
+\end_inset
+
+ in 
+\begin_inset Formula \(B\le WA\)
+\end_inset
+
+. An uncovered case requires 
+\begin_inset Formula \(W>2\)
+\end_inset
+
+ for 
+\begin_inset Formula \(k=4,5\)
+\end_inset
+
+ and 
+\begin_inset Formula \(W>4\)
+\end_inset
+
+ for 
+\begin_inset Formula \(k=6\)
+\end_inset
+
+. In the last case at least three of the six crossings contain no marked doubling.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+More than one missing predecessor.
+\series default
+ A path now chooses a disjoint set of intervals covering all the missing sites. The same proof works when each missing site has at least seven crossing intervals and none covers two sites: their one-site inequalities multiply. 
+\begin_inset Newpage newpage
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section*
+Six crossings: combine paths before counting bits
+\end_layout
+
+\begin_layout Standard
+Write 
+\begin_inset Formula \(g=\lambda(A)\)
+\end_inset
+
+, 
+\begin_inset Formula \(a=A/2^g\)
+\end_inset
+
+ and 
+\begin_inset Formula \(U=2^{|H|-g}\)
+\end_inset
+
+. Thus 
+\begin_inset Formula \(1\le a<2\)
+\end_inset
+
+. If 
+\begin_inset Formula \(\lambda(B)-g\le2\)
+\end_inset
+
+, the six separate bounds cost at most 
+\begin_inset Formula \(6U\)
+\end_inset
+
+ and the allowed budget is at least 
+\begin_inset Formula \(8U\)
+\end_inset
+
+. Otherwise 
+\begin_inset Formula \(B/2^g\ge8\)
+\end_inset
+
+, and our budget is 
+\begin_inset Formula \(4U\)
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The two arcs leaving the nonstar site have combined mass 
+\begin_inset Formula \(M=Aa_t/a_{t-1}\)
+\end_inset
+
+, between 
+\begin_inset Formula \(A\)
+\end_inset
+
+ and 
+\begin_inset Formula \(2A\)
+\end_inset
+
+. Their prefix can be constructed by deleting the 
+\begin_inset Formula \(m=t-1-p\)
+\end_inset
+
+ bypassed nondoublings and appending 
+\begin_inset Formula \(a_t\)
+\end_inset
+
+ to 
+\begin_inset Formula \(a_p\)
+\end_inset
+
+. Their suffix is the same. Applying the interval theorem to this shortened star prefix and its common suffix costs 
+\begin_inset Formula \(u_0U\)
+\end_inset
+
+, where 
+\begin_inset Formula \(u_0=2^{1-m+g-\lambda(M)}\le1\)
+\end_inset
+
+. This also shows that for five crossings only 
+\begin_inset Formula \(\lambda(B)-g=3\)
+\end_inset
+
+ can remain: four terms of size at most 
+\begin_inset Formula \(U\)
+\end_inset
+
+ already suffice at lower binades. In particular five crossings require 
+\begin_inset Formula \(W>4\)
+\end_inset
+
+, so at least four have weight zero.
+\end_layout
+
+\begin_layout Standard
+For each of the four later arcs put 
+\begin_inset Formula \(P_i=P(H_i)\)
+\end_inset
+
+, let 
+\begin_inset Formula \(c_i\)
+\end_inset
+
+ be the number of intervals it removes from 
+\begin_inset Formula \(H\)
+\end_inset
+
+, and put 
+\begin_inset Formula \[
+ y_i=2^{-w_i}P_i/2^g,\qquad u_i=2^{-c_i+g-\lambda(P_i)} .
+\]
+\end_inset
+
+It contributes mass 
+\begin_inset Formula \(y_i\)
+\end_inset
+
+ in units of 
+\begin_inset Formula \(2^g\)
+\end_inset
+
+ and costs 
+\begin_inset Formula \(u_i U\)
+\end_inset
+
+. Each cost is a power of two at most one. A full link removes nothing. A proper link costing one unit contributes 
+\begin_inset Formula \(y_i<1\)
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Suppose the five costs sum to more than four units. At most one can be below one. Full links of equal weight combine into a single shift and save a unit, so take their weights distinct. If 
+\begin_inset Formula \(M/2^g<2\)
+\end_inset
+
+ and there are 
+\begin_inset Formula \(q\)
+\end_inset
+
+ full links, the total mass in units of 
+\begin_inset Formula \(2^g\)
+\end_inset
+
+ is strictly below 
+\begin_inset Formula \(2+2\sum_{j=0}^{q-1}2^{-j}+4-q\)
+\end_inset
+
+, plus at most one for a reduced-cost proper link. For 
+\begin_inset Formula \(q=0,1,2,3,4\)
+\end_inset
+
+ the upper bounds are 
+\begin_inset Formula \(7,8,8,7.5,5.75\)
+\end_inset
+
+. This contradicts the required mass. Therefore 
+\begin_inset Formula \(M/2^g\ge2\)
+\end_inset
+
+, 
+\begin_inset Formula \(u_0\le1/2\)
+\end_inset
+
+, and all four later costs equal one.
+\end_layout
+
+\begin_layout Standard
+At least one later link must be full. It lands on 
+\begin_inset Formula \(a_{t-1}\)
+\end_inset
+
+. A link landing at 
+\begin_inset Formula \(p\le j<t-1\)
+\end_inset
+
+ deletes at least one left interval. If it deletes 
+\begin_inset Formula \(b\)
+\end_inset
+
+ on the right, its mass is at least 
+\begin_inset Formula \(2^{-b}A a_j/a_{t-1}\ge M/2^{b+1}\)
+\end_inset
+
+. Its cost is then at most a half, a contradiction. Thus all later uses of the bypassed block land on its last value. A single such use is covered by the exchange.
+\end_layout
+
+\begin_layout Standard
+For 
+\begin_inset Formula \(r\ge2\)
+\end_inset
+
+ such uses, their earliest link is full by nesting. Write 
+\begin_inset Formula \(w\)
+\end_inset
+
+ for its weight. Pairing it with a later use 
+\begin_inset Formula \(i\)
+\end_inset
+
+ gives 
+\begin_inset Formula \(2^{-w}[A+2^{-(w_i-w)}P_i]\)
+\end_inset
+
+. The bracket is 
+\begin_inset Formula \(P(H)\)
+\end_inset
+
+ with one extra interval 
+\begin_inset Formula \((t,i]\)
+\end_inset
+
+. If it reaches 
+\begin_inset Formula \(2^{g+1}\)
+\end_inset
+
+, the pair costs just one unit and we are done. Otherwise each later top use has 
+\begin_inset Formula \(y_i<2^{-w}(2-a)\)
+\end_inset
+
+, and 
+\begin_inset Formula \[
+ B/2^g<2a+2^{-w}[a+(r-1)(2-a)]+4-r <8
+ \qquad(r=2,3,4).
+\]
+\end_inset
+
+This final contradiction closes the case. 
+\begin_inset Newpage newpage
+\end_inset
+
+
+\end_layout
+
+\begin_layout Section*
+A check on a genuinely nonstar optimum
+\end_layout
+
+\begin_layout Standard
+The smallest integer with no shortest star chain is 12509. One of its 28 optimal numerical chains, of length 17, is 
+\begin_inset Formula \[
+\begin{gathered}
+1,\ 2,\ 3,\ 6,\ 12,\ 13,\ 24,\ 48,\ 96,\ 192,\ 384,\ 768,\\
+781,\ 1562,\ 3124,\ 6248,\ 12496,\ 12509 .
+\end{gathered}
+\]
+\end_inset
+
+The missing predecessor is at 
+\begin_inset Formula \(24=12+12\)
+\end_inset
+
+. The later edges crossing it are 
+\begin_inset Formula \(781\to13\)
+\end_inset
+
+ and 
+\begin_inset Formula \(12509\to13\)
+\end_inset
+
+. Thus 
+\begin_inset Formula \(k=4\)
+\end_inset
+
+, and the elementary exchange cannot remove a block with a single later use here: 13 is used twice. The more precise mass bound on the preceding page still works. Here 
+\begin_inset Formula \(d=12,\ f=5,\ A=13/8,\ B=12509/4096\)
+\end_inset
+
+. The exact sufficient test is 
+\begin_inset Formula \(k2^{1+\lambda(B)-\lambda(A)}\le2^k\)
+\end_inset
+
+; its two sides are both 16. The termwise bound 
+\begin_inset Formula \(T\)
+\end_inset
+
+ covers all 28 numerical chains with the recorded parent choices. The significance is the method of proof on an optimal nonstar graph; the scalar inequality for 12509 was known.
+\end_layout
+
+\begin_layout Section*
+What the finite checks tell us
+\end_layout
+
+\begin_layout Standard
+There is a second exact interval model: select checkpoints on a path from 1 to 
+\begin_inset Formula \(n\)
+\end_inset
+
+, then use complete excursions between checkpoints as the choices. This models every addition graph exactly, although it can consume more than the original 
+\begin_inset Formula \(L\)
+\end_inset
+
+ steps. Its failures differ from those of 
+\begin_inset Formula \(T\)
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\align center
+
+\begin_inset Tabular 
+<lyxtabular version="3" rows="3" columns="4">
+<features tabularvalignment="middle" tabularwidth="0pt">
+<column alignment="right" valignment="top">
+<column alignment="right" valignment="top">
+<column alignment="right" valignment="top">
+<column alignment="right" valignment="top">
+<row>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+Length 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+Live nonstar graphs 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+Covered by 
+\begin_inset Formula \(T\)
+\end_inset
+
+ 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+Others covered by excursions
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="right" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+8 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+33,135 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+28,638 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" topline="true" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+4,497
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+9 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+459,567 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+414,387 
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="right" valignment="top" usebox="none">
+\begin_inset Text
+
+\begin_layout Standard
+45,180 
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The census distinguishes parent choices and requires every entry to feed the target. It includes nonoptimal constructions. It does not extrapolate to longer chains.
+\end_layout
+
+\begin_layout Standard
+
+\series bold
+Where to look next.
+\series default
+ For one missing site, every interval avoiding it lies wholly to its left or wholly to its right. A crossing 
+\begin_inset Formula \((j,i]\)
+\end_inset
+
+ leaves a left prefix and a right suffix, so its surviving mass factors. Distinct crossing choices often have a common factor. Combining them before bounding binary population preserves carries that 
+\begin_inset Formula \(T\)
+\end_inset
+
+ throws away. Six crossings are particularly promising: after grouping equal surviving masses, the test covered all 41,885 live one-site graphs with six crossings at length 9. The pairing argument explains how to prove this at any length. Its natural next target is five crossings with at least four weights zero.
+\end_layout
+
+\begin_layout Standard
+The accompanying research notes give the checkpoint proof and a separate computer-assisted theorem allowing signed gaps and up to two zero gaps when no path chooses consecutive minor steps and the normalization fits the physical doubling budget. Both approaches include reproducible checks. 
+\end_layout
+
+\end_body
+\end_document

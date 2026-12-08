@@ -1,0 +1,123 @@
+Finite proof for every residual zero graph after anchor absorption
+8 December 2026. Independent verification by a second rank-and-layout search.
+
+Scope. Let G be a least violating finite interval graph with nonnegative
+integer vertex weights. Write P for its weighted independence sum with a
+factor 2^{-w} for each selected vertex, f for its order, c=floor(log2 P).
+The claim under consideration is v(P)<=2^{f-c}. The diagram of an actual
+star construction is a special case. A claim about a construction of s
+small steps is distinct from a claim about general optimal addition chains.
+
+Structural inputs. The canonical separator of the zero graph H maximizes
+iso(H-S)-2|S|, breaking ties by the smallest |S|. Let Z be the m isolated
+vertices of H-S, R be the r nonisolated ones, and put C=c-m and K=2^C.
+The separator vertices meet at least three anchors in Z each; R has a
+spanning packing by copies of K2 and P3. The first follows by replacing S
+by S minus any single vertex, the second by the Amahashi--Kano criterion
+after replacing S by S union any subset of R. The numerical screening
+in Appendix A of KS-Star-Chains.pdf starts with r<=31,C<=26; its analytic initial
+size bound is an input to this independent checker. The checker independently
+recomputes the 64 surviving (r,C) pairs including the test at C=0.
+In this stage H_r is the packing bound on the number of independent sets of
+R, 3^{r/2} for even r or 5*3^{(r-3)/2} for odd r. A selected set among the
+other vertices omits at most its adjacent choices in R. The small-grade
+conditional span bound, the cumulative rank envelope and its 48th-grade
+tail are derived in Appendix A of KS-Star-Chains.pdf. No pretyped table of 64 rows is used.
+
+Absorption. Write U=V(G)-(R union Z). For every i in U delete the incidences
+to the anchors contained in i, raising w_i by their count. In an independent
+choice J from U, a deleted anchor incident to a selected containing i cannot
+meet any other selected j: j is disjoint from i. Thus the sum of raw selected
+weights and the union of incident anchors has not changed, term by term, also
+when conditioning on any choices in R. Every member of S contains a middle
+anchor between its first and last, and so all new weights in U are positive.
+After absorption an interval meets at most two anchors, at most one per end;
+the residual graph need not itself be interval. No later step uses that.
+Every prefix containing R and Z has its exact original mass. Every proper
+such prefix has normalized mass <K by the essentiality of a least violation
+(deletion and its link both retain the original interval-graph class).
+
+With p=|U| the budget is 2^{p+r-C}. For J independent in U the normalized
+contribution to P/2^m is
+   i(R-N_R(J)) * 2^{-w(J)-|N_Z(J)|}.
+If p>0 the initial core count H=i(R) is <K. Thus H<=min(H_r,K-1).
+
+Span and tail. Fix any t positive sites T and an outside choice. Clear the
+denominator of the conditional coefficient by 2^{w(T)+b}, b<=2t effective
+anchors. Before scaling, its upper mass is <=H (3/2)^t, strictly below
+2^{h+t} for t>0, where h=ceil(log2 H). Hence its binary span is at most
+w(T)+3t+h. (One can substitute any integer upper for H.) If that quantity
+is <=2^{t+r-C}, all classes together prove the desired inequality. In
+particular the nondecreasing raw weights in a hypothetical violation obey
+  w_t>=max(1,floor((2^{t+r-C}-h)/t)-2).
+When t+r<C replacing the power by 1 leaves the floor clamped at one.
+Retain all q sites of raw weight <=7. There are fewer than 18, as the
+checker verifies for every row. Bound each omitted site's activity by the
+rank floor and w>=8, first through rank 17. From rank 18 on, the floor
+increases by at least one per rank: the unrounded difference is
+ [2^{t+r-C}(t-1)+h]/[t(t+1)]. At t=18 checking the power term alone
+suffices, and doubling that term's exponential each step keeps it above
+t(t+1). A tail with total activities <=u has product <=1/(1-u) for u<1.
+These bounds also cover any shorter finite list by adding upper factors >=1.
+
+Propagation seed. Incorporate R into every prefix, initially with no
+positive site. At a prefix of t sites let E=C+sum raw weights+number of
+distinct touched anchors. The normalized prefix A<K at a proper prefix is
+on the 2^{C-E} lattice. The ordered-product argument in Section 5 of KS-Star-Chains.pdf
+uses only this integrality and at most two newly assigned anchors per later
+positive. It remains valid with arbitrary dependence on R and arbitrary
+positive-positive conflict edges: clear all such tail restrictions for an
+upper, assigning each newly touched anchor only to the first later positive
+that meets it. Its leading product bound remains A*prod(1+2^{-sigma_i}).
+For the final two tail positions keep their common untouched-anchor penalty,
+as in the last-two-vertices argument of Section 5; this upper applies whatever choices were
+made in R or among earlier positives. A proper seed is therefore
+   6<=E<=2^{t+r+1-C}.
+The constant six suffices: the elementary comparisons in the order/majorization
+proof are 2E+6<=3E and 4h+3<=2^{h-1}E for all h>=2. Both hold at E=6.
+To see the final excess directly, put x=2^{C-E} at the penultimate prefix.
+If the last site has raw w and d untouched anchors then A<=K-x and the
+final normalized mass is <=A(1+2^{-w-d}). Scaling its excess over K by
+2^{w+d}/x gives an integer <=K/x-2^{w+d}-1<=2^E-2. Its popcount including
+the leading K is at most E; the seed propagation keeps E<=2^{p+r-C}.
+
+Projection. For each sorted light-weight tuple, expose beta_i=0,1,2 new
+distinct anchors at i. The upper for a prefix is H*prod(1+2^{-w_i-beta_i}).
+Bound its possible continuation by the remaining light factors and the
+infinite tail above. If the resulting upper <K the tuple is impossible.
+A seed on a proper prefix ends this branch. When every light was used,
+there can still be a heavier positive, or the graph may have ended. For
+a seed the continuation is disposed of; for an endpoint either the same
+upper does not reach K, or compare the scaled excess with the bit budget,
+or use the preceding penultimate E. Specifically for B=2^{q+r-C},
+the candidate endpoint upper U gives v<=bit_length(1+floor((U-K)2^{E-C})).
+Changing to a smaller H only reduces this upper (and its rank activities).
+
+Remaining layouts. Canonically label each new anchor when first met. A
+later site may share any subset of old labels, provided its degree stays <=2.
+Allow every subset of earlier positives as conflicts and every subset of R
+as its residual neighbors. Exact masses are computed by retaining each
+independent positive mask, its touched anchor set, its residual-neighbor
+union and its raw weight sum. A proper prefix reaching K contradicts
+essentiality; an endpoint reaching K is tested by its exact population.
+No interval realizability filter is applied here.
+
+For r=0,2,3,4,5 test all graphs containing the spanning packing (up to
+vertex relabeling). At r=6 a residual layout is needed only for C=5,H=27.
+The unique graph with that H is three disjoint edges: two P3 allow at
+most 25 choices, and every extra edge strictly reduces the 27 choices of
+the perfect matching. For r>=7 the projection excludes every positive
+continuation. For p=0 check the populations of all integers through H_r.
+Only r=8,C=6,H=79 could exceed its budget. Without a perfect matching the
+packing contains two P3 and one K2 and allows <=75. With a perfect matching
+there are 81 choices and any additional edge costs at least 9, so 79 is
+impossible.
+
+Run residual_core_certificate.py with standard Python 3.10+ and no -O.
+The nine nonempty projected rows and exact endpoint checks, in order, are
+ (0,1,394), (0,2,22), (2,2,571), (2,3,37), (3,3,446),
+ (4,3,1948), (4,4,38), (5,4,1035), (6,5,19).
+Each entry is (r,C,count). Endpoint counts may include repeated realizations.
+The remaining rows are excluded without graph layouts. This leaves no
+globally least marked counterexample, conditional on the stated global
+size bound, essentiality, packing theorem and propagation lemma.

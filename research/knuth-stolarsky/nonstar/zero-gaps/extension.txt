@@ -1,0 +1,143 @@
+MINOR-CHOICE FAMILIES WITH ZERO GAP OR WITH SPARSE EXCEPTIONS
+Research deduction, 8 December 2026
+
+Setup. For f labelled decisions let F be a nonempty family of subsets.
+For integers w_i >= 0 set P=sum_{S in F} 2^{-sum_{i in S}w_i} and
+c=floor(log2 P). Each subset occurs at most once. Pop denotes the
+number of ones in the terminating binary expansion. No closure of F
+under taking subsets is required. Write I_f for the number of subsets
+with no consecutive indices, with I_0=1, I_1=2 and I_f=I_{f-1}+I_{f-2}.
+
+1. All depths, one zero
+
+If every allowed set has no consecutive indices, and at most one w_i
+is zero, then pop(P)<=2^{f-c}. The earlier positive-gap theorem covers
+zero-free inputs. These are general set-family hypotheses, so the
+inequality applies when the choices of a nonstar derivative obey them.
+The exceptional zero can occur at any index. The normalized example
+1,2,4,8,9,12,21 has three choices, with weights 3,1,0 and the four sets
+empty, {2}, {3}, {1,3}. This gives mass 21/8 and is covered.
+
+Call w>=5 heavy and let r be the number of heavy weights. Let k=f-r,
+and let z be the number of zero weights. Group terms by their exact
+heavy subset. Within a group, factor its common shift, multiply by
+2^{sum light weights}, and bound the resulting numerator by the product
+of (1+2^w) on all light sites, at most 17^k. The largest population of
+an integer <=N is B(N)=floor(log2(N+1)). Thus
+
+ pop(P) <= 2^r B(17^k),   P <= (3/2)^k (33/32)^r (4/3)^z.
+
+Both bounds ignore some exclusions and hence apply to any F. One also
+has pop(P)<=|F|. By induction I_f<=2(13/8)^f.
+If r<=2f/3, multiplication and maximization at r=2f/3 give
+
+ pop(P)P/2^f <= (5f+1)(4/3)^z (4/5)^(f/3).
+
+The base before replacing it by 4/5 is (3/4)(33/32)^2 < 4/5.
+If r>=2f/3, the mass bound decreases in r; with |F|<=I_f this gives
+
+ pop(P)P/2^f <= 2(4/3)^z (7/8)^(f/3).
+
+The exact base before this last enlargement is
+(13/16)^3 (3/2)(33/32)^2 <7/8. With z=1 both estimates are below one
+at f=96, since (4/3)481(4/5)^32<1 and (8/3)(7/8)^32<1. Both then
+decrease (for the first bound, ((486/481)^3)(4/5)<1). This proves
+the result at every f>=96.
+
+Finite certificate, depths 1 through 95. The adjacent nonconsecutive
+positive-gap checker provided the initial counting tests. Here its
+all-positive hypothesis is removed and the calculations below use
+integers. Run Python 3.10+ without -O:
+
+  python check_nonstar_one_zero.py
+
+No input or third-party package is needed. The reported counters are
+72 multisets, 20,421,351 represented orderings, 181,927 orderings
+reaching the final group test, and no surviving word. A separate
+direct-order implementation in JavaScript also closed all cases.
+
+The proof of completeness follows.
+
+(a) c<0 needs no check because at most 2^f choices exist. If c>=0, the
+leading bit 2^c requires at least 2^c of the original dyadic powers.
+At most two powers have value 1 (empty set and singleton zero); every
+other power is at most 1/2. Thus at least max(2^c,2^{c+1}-2) terms are
+needed to construct it. This grouping can be obtained by tracing a final
+bit backwards through ordinary pairwise binary carries. Such a group
+costs at least its size minus one carries. A sufficient test at binade
+j is I_f <= 2^{f-j}+max(2^j,2^{j+1}-2)-1. Every j from 0 through the
+binade upper bound is considered, avoiding a monotonicity assumption.
+
+(b) From the possible binade upper bound and light-group population
+estimate discard all cases that pass either test. Take all counts of
+weights 1,2,3,4 and heavy, in addition to the single zero. For each
+threshold t=0,..,4, use
+
+  pop(P) <= 2^{#(w>t)} B(product_{w<=t}(2^w+1)).
+
+This also gives the coarse estimate in the code, with the zero factor
+2 in the light product and all remaining light factors <=17. For mass,
+each heavy weight may be lowered to 5; for a uniform upper bound
+every nonzero weight may be lowered to 1. These replacements are used
+only for mass, never for an upper bound on actual population.
+
+(c) For any order of clamped weights, the full independent-set mass A
+and the mass B with its last site absent satisfy
+(A,B) -> (A+2^{-w}B,A), starting at (1,1). The common scale 2^{sum w}
+gives the exact integer update (a,b)->((a<<w)+b,a<<w). Among all orders
+of the same multiset, discard pairs dominated in both entries. Appending
+more weights uses nonnegative coefficients. This yields the maximum mass
+over all orderings. When a prefix and suffix are concatenated, write
+u for the scaled mass of the suffix and v for the scaled mass when its
+first site is absent. Their scaled mass together equals b*u+(a-b)*v
+because selecting the first suffix site excludes the last prefix site.
+Both coefficients are nonnegative. Reversal makes (u,v) a terminal pair
+for the corresponding suffix multiset, hence the same stored maximal
+pairs give the exact largest clamped mass of any completion. This lets
+the verifier exclude whole sets of orderings without changing its
+mathematical test.
+
+(d) For each remaining word, fix any independent subset B of the sites
+above a threshold t. The still available sites below or at t consist
+of the light sites outside the neighbors of B. Calculate their full
+independent-set mass W by the preceding path recurrence, skipping
+unavailable sites; calculate Omega, the greatest total weight of an
+independent light choice, by the parallel maximization recurrence.
+Then 2^Omega W is integral and every actual subfamily on these sites
+has population at most B(2^Omega W), after its common heavy shift.
+Sum this last bound over the independent subsets of above-threshold
+sites. If any t yields a sum <=2^{f-C}, where C is the binade upper
+bound, the whole word passes. All remaining words pass. Since no
+above-threshold actual weight is replaced for the population test,
+arbitrarily large weights are covered.
+
+2. Many zero weights and a few consecutive minor choices
+
+Suppose some set X of a indices meets every pair {i,i+1} that can occur
+together on a path. Erasing X maps F to ordinary nonconsecutive sets
+with at most 2^a preimages. Hence |F|<=2^a I_f. The small-r bound in
+part 1 is unchanged, and the large-r bound acquires the factor 2^a.
+In particular either of the following suffices for pop(P)P<=2^f:
+
+  f>=256, z<=f/8,  a=0;
+  f>=192, z<=f/16, a<=f/32.
+
+For the latter let A=(4/5)^32(4/3)^6 and
+B=(7/8)^32(4/3)^6*2^3. The two upper bounds are
+(5f+1)A^{f/96} and 2 B^{f/96}. At f=192 both are below one, by the
+integer comparisons 961 A^2<1 and 2 B^2<1. Thereafter both decrease,
+since B<1 and A(966/961)^96<1. For the former, use
+A=(4/5)^8(4/3)^3 and B=(7/8)^8(4/3)^3 in the corresponding bounds
+(5f+1)A^{f/24} and 2 B^{f/24}; check 1281^3 A^32<1, 8 B^32<1, and
+A(1286/1281)^24<1. It follows that these are unbounded-density
+results, rather than tests up to a maximum length.
+
+Conversion to actual chains. In a normalization with endpoint n=2^E P
+and physical chain length D+f, D the total number of actual doublings,
+the physical small-step budget is f+D-E-c. Thus E<=D suffices to use
+the theorem; labels must be the normalized non-major choices with
+nonnegative weights, and the path subsets must be distinct. Small
+s or optimality is not assumed. For the scalar KS bound with s(n),
+the represented chain must be optimal. These results do not settle
+unrestricted nonstar derivatives. In particular the previously
+recorded six-index arbitrary-row counterexample has three zero weights.

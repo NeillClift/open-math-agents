@@ -1,0 +1,3876 @@
+#LyX 2.4 created this file. For more info see https://www.lyx.org/
+\lyxformat 620
+\begin_document
+\begin_header
+\save_transient_properties true
+\origin unavailable
+\textclass article
+\begin_preamble
+\usepackage{lmodern}
+\hypersetup{hidelinks}
+\author{}
+\setlength{\emergencystretch}{1.25em}
+\end_preamble
+\use_default_options true
+\maintain_unincluded_children no
+\language english
+\language_package default
+\inputencoding utf8
+\fontencoding auto
+\font_roman "default" "default"
+\font_sans "default" "default"
+\font_typewriter "default" "default"
+\font_math "auto" "auto"
+\font_default_family default
+\use_non_tex_fonts false
+\font_sc false
+\font_roman_osf false
+\font_sans_osf false
+\font_typewriter_osf false
+\font_sf_scale 100 100
+\font_tt_scale 100 100
+\use_microtype true
+\use_dash_ligatures true
+\graphics default
+\default_output_format default
+\output_sync 0
+\bibtex_command default
+\index_command default
+\float_placement class
+\float_alignment class
+\paperfontsize 11
+\spacing single
+\use_hyperref true
+\pdf_bookmarks true
+\pdf_bookmarksnumbered true
+\pdf_bookmarksopen false
+\pdf_pdfborder false
+\pdf_colorlinks false
+\papersize default
+\use_geometry true
+\leftmargin 1.07in
+\rightmargin 1.07in
+\topmargin 0.9in
+\bottommargin 0.9in
+\use_package amsmath 1
+\use_package amssymb 1
+\use_package cancel 1
+\use_package esint 1
+\use_package mathdots 1
+\use_package mathtools 1
+\use_package mhchem 1
+\use_package stackrel 1
+\use_package stmaryrd 1
+\use_package undertilde 1
+\cite_engine basic
+\cite_engine_type default
+\biblio_style plain
+\use_bibtopic false
+\use_indices false
+\paperorientation portrait
+\suppress_date false
+\justification true
+\use_refstyle 1
+\use_formatted_ref 0
+\use_minted 0
+\use_lineno 0
+\index Index
+\shortcut idx
+\color #008000
+\end_index
+\secnumdepth 1
+\tocdepth 3
+\paragraph_separation indent
+\paragraph_indentation default
+\is_math_indent 0
+\math_numbering_side default
+\quotes_style english
+\dynamic_quotes 0
+\papercolumns 1
+\papersides 1
+\paperpagestyle default
+\tablestyle default
+\tracking_changes false
+\output_changes false
+\change_bars false
+\postpone_fragile_content false
+\html_math_output 0
+\html_css_as_file 0
+\html_be_strict false
+\docbook_table_output 0
+\docbook_mathml_prefix 1
+\end_header
+
+\begin_body
+
+\begin_layout Title
+The Knuth–Stolarsky bound for star addition chains
+\end_layout
+
+\begin_layout Date
+Computer-assisted proof draft  ·  8 December 2026
+\end_layout
+
+\begin_layout Section
+From a star chain to a family of intervals
+\end_layout
+
+\begin_layout Standard
+A star addition chain starts at 
+\begin_inset Formula $a_0=1$
+\end_inset
+
+. Each new entry is the previous entry plus an entry already in the chain, so 
+\begin_inset Formula $a_i=a_{i-1}+a_{j_i}$
+\end_inset
+
+ with 
+\begin_inset Formula $0\le j_i\le i-1$
+\end_inset
+
+. Let 
+\begin_inset Formula $n=a_L$
+\end_inset
+
+ be the final entry of a chain with 
+\begin_inset Formula $L$
+\end_inset
+
+ additions. Write 
+\begin_inset Formula $\lambda(n)=\lfloor \log_2 n\rfloor$
+\end_inset
+
+ and let 
+\begin_inset Formula $\nu(n)$
+\end_inset
+
+ be the number of ones in its binary expansion. At each step 
+\begin_inset Formula $\lambda(a_i)$
+\end_inset
+
+ either stays fixed or increases by one, since 
+\begin_inset Formula $a_{i-1}<a_i\le 2a_{i-1}$
+\end_inset
+
+. Exactly 
+\begin_inset Formula $L-\lambda(n)$
+\end_inset
+
+ steps leave it fixed. These are the small steps of this chain.
+\end_layout
+
+\begin_layout Standard
+\series bold
+Star-chain bound.
+\series default
+ Every star chain of length 
+\begin_inset Formula $L$
+\end_inset
+
+ ending at 
+\begin_inset Formula $n$
+\end_inset
+
+ satisfies
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+\nu(n)\le 2^{L-\lambda(n)}.
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+The interval between consecutive powers of two, 
+\begin_inset Formula $[2^c,2^{c+1})$
+\end_inset
+
+, will be called a binade. If a shortest addition chain for 
+\begin_inset Formula $n$
+\end_inset
+
+ is star, we may take 
+\begin_inset Formula $L=\ell(n)$
+\end_inset
+
+. The exponent then equals 
+\begin_inset Formula $s(n)=\ell(n)-\lambda(n)$
+\end_inset
+
+, as in the Knuth–Stolarsky conjecture.
+\end_layout
+
+\begin_layout Subsection
+What one backward path contributes
+\end_layout
+
+\begin_layout Standard
+Mark every doubling step 
+\begin_inset Formula $a_i=2a_{i-1}$
+\end_inset
+
+. Let 
+\begin_inset Formula $d$
+\end_inset
+
+ be the number of marks and 
+\begin_inset Formula $f=L-d$
+\end_inset
+
+ the number of other steps. Expand 
+\begin_inset Formula $n$
+\end_inset
+
+ as a sum of copies of 1 by following its two summands backwards. At a doubling, both choices reach the same entry, giving a factor of two. At each of the other steps, we either move back one position to 
+\begin_inset Formula $i-1$
+\end_inset
+
+ or jump to the earlier position 
+\begin_inset Formula $j_i$
+\end_inset
+
+. Associate to that jump the interval 
+\begin_inset Formula $I_i=(j_i,i]$
+\end_inset
+
+ of step indices and the weight 
+\begin_inset Formula $w_i$
+\end_inset
+
+ equal to the number of marks it contains.
+\end_layout
+
+\begin_layout Standard
+Two jumps on a backward path skip disjoint intervals. Conversely, given any collection of pairwise disjoint jump intervals, start at 
+\begin_inset Formula $L$
+\end_inset
+
+ and take those jumps in decreasing order of their right endpoints. Between jumps, move back one position at a time. This realizes the prescribed collection, including when one jump lands exactly at the starting position of the next. For a collection 
+\begin_inset Formula $J$
+\end_inset
+
+, the marks in its intervals have been skipped. The other marks supply exactly 
+\begin_inset Formula $2^{d-\sum_{i\in J}w_i}$
+\end_inset
+
+ copies of 1.
+\end_layout
+
+\begin_layout Standard
+Make a graph 
+\begin_inset Formula $G$
+\end_inset
+
+ with one vertex for each jump. Join two vertices when their intervals meet. An independent set is a set of vertices with no edge between any pair, so the independent sets of 
+\begin_inset Formula $G$
+\end_inset
+
+ are exactly the jump collections just counted. Let 
+\begin_inset Formula $\mathcal{I}(G)$
+\end_inset
+
+ include all of them, including the empty set. Call their weighted sum the mass.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+P(G)=\sum_{J\in\mathcal{I}(G)}2^{-w(J)},\qquad w(J)=\sum_{i\in J}w_i,\qquad n=2^d P(G).
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+For any nonnegative dyadic number 
+\begin_inset Formula $x$
+\end_inset
+
+, let 
+\begin_inset Formula $\nu(x)$
+\end_inset
+
+ count the ones in its terminating binary expansion, with 
+\begin_inset Formula $\nu(0)=0$
+\end_inset
+
+. Multiplying by a power of two leaves 
+\begin_inset Formula $\nu(x)$
+\end_inset
+
+ unchanged. For 
+\begin_inset Formula $x>0$
+\end_inset
+
+ use the same definition 
+\begin_inset Formula $\lambda(x)=\lfloor \log_2 x\rfloor$
+\end_inset
+
+. Put 
+\begin_inset Formula $c=\lambda(P(G))$
+\end_inset
+
+. Then 
+\begin_inset Formula $\nu(n)=\nu(P(G))$
+\end_inset
+
+ and 
+\begin_inset Formula $L-\lambda(n)=(d+f)-(d+c)=f-c$
+\end_inset
+
+. We will prove the following graph statement. Each jump interval consists of the integer sites from 
+\begin_inset Formula $j_i+1$
+\end_inset
+
+ through 
+\begin_inset Formula $i$
+\end_inset
+
+, so the closed intervals with those endpoints have the same intersections. Allowing all nonnegative integer weights lets us change them during the proof.
+\end_layout
+
+\begin_layout Standard
+\series bold
+Interval theorem.
+\series default
+ Let 
+\begin_inset Formula $G$
+\end_inset
+
+ be the intersection graph of a finite family of closed intervals, with 
+\begin_inset Formula $f$
+\end_inset
+
+ vertices and a nonnegative integer weight at each vertex. If 
+\begin_inset Formula $c=\lambda(P(G))$
+\end_inset
+
+, then 
+\begin_inset Formula $\nu(P(G))\le 2^{f-c}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\series bold
+Example.
+\series default
+ In the chain 
+\begin_inset Formula $1,2,3,5,8,16,21$
+\end_inset
+
+ the doublings occur at steps 1 and 5. Each row below shows the steps skipped by one jump. A dot in a starred column adds one to its weight.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+\begin{array}{c|cccccc|c}
+\text{jump from}&1^*&2&3&4&5^*&6&w_i\\
+\hline
+3 &\bullet&\bullet&&&&&1\\
+5 &&\bullet&\bullet&&&&0\\
+8 &&&\bullet&\bullet&&&0\\
+21&&&&\bullet&\bullet&\bullet&1
+\end{array}
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+Two rows can be chosen together exactly when they share no dotted column. The empty choice contributes 1. The four single jumps contribute 
+\begin_inset Formula $1/2+1+1+1/2=3$
+\end_inset
+
+. The three disjoint pairs contribute 
+\begin_inset Formula $1/2+1/4+1/2$
+\end_inset
+
+, and there is no disjoint triple. Thus 
+\begin_inset Formula $P(G)=21/4$
+\end_inset
+
+, and 
+\begin_inset Formula $2^2P(G)=21$
+\end_inset
+
+. Here 
+\begin_inset Formula $f=4$
+\end_inset
+
+ and 
+\begin_inset Formula $c=2$
+\end_inset
+
+. The bound allows four ones, while 
+\begin_inset Formula $21=(10101)_2$
+\end_inset
+
+ has three.
+\end_layout
+
+\begin_layout Standard
+The zeros in the weight column explain a difficulty in the proof. A zero-weight jump costs nothing in the exponent, but choosing it can prevent other jumps. We first account for these exclusions. We then use the spacing between possible partial sums to control how many ones can appear when the mass crosses a power of two. These two steps leave a finite calculation.
+\end_layout
+
+\begin_layout Section
+What a smallest counterexample would require
+\end_layout
+
+\begin_layout Standard
+Assume the interval theorem fails, and choose a counterexample 
+\begin_inset Formula $G$
+\end_inset
+
+ with as few vertices as possible. The empty graph has mass 1 and satisfies the bound. We establish two facts about 
+\begin_inset Formula $G$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\series bold
+Every proper induced subgraph has mass below 
+\begin_inset Formula $2^c$
+\end_inset
+
+.
+\series default
+ For a vertex 
+\begin_inset Formula $v$
+\end_inset
+
+, let 
+\begin_inset Formula $G-v$
+\end_inset
+
+ delete just 
+\begin_inset Formula $v$
+\end_inset
+
+ and let 
+\begin_inset Formula $G-N[v]$
+\end_inset
+
+ delete 
+\begin_inset Formula $v$
+\end_inset
+
+ and all its neighbors. Splitting the independent sets according to whether they use 
+\begin_inset Formula $v$
+\end_inset
+
+ gives
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+P(G)=P(G-v)+2^{-w_v}P(G-N[v]).
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+Suppose 
+\begin_inset Formula $P(G-v)\ge2^c$
+\end_inset
+
+. Since 
+\begin_inset Formula $P(G-v)\le P(G)<2^{c+1}$
+\end_inset
+
+, the first term has leading binary position 
+\begin_inset Formula $c$
+\end_inset
+
+. By minimality it has at most 
+\begin_inset Formula $2^{f-1-c}$
+\end_inset
+
+ ones. To bound the second term, observe that deleting one vertex from any such graph divides the mass by at most two. Indeed, the choices using that vertex map into the choices avoiding it by erasing the vertex, and its weight is nonnegative. Thus if 
+\begin_inset Formula $v$
+\end_inset
+
+ has 
+\begin_inset Formula $k$
+\end_inset
+
+ neighbors, then 
+\begin_inset Formula $P(G-N[v])\ge2^{-k}P(G-v)\ge2^{c-k}$
+\end_inset
+
+. This graph has 
+\begin_inset Formula $f-1-k$
+\end_inset
+
+ vertices, so its mass also has at most 
+\begin_inset Formula $2^{(f-1-k)-(c-k)}=2^{f-1-c}$
+\end_inset
+
+ ones by minimality. The factor 
+\begin_inset Formula $2^{-w_v}$
+\end_inset
+
+ preserves that count. Adding two dyadic numbers has population at most the sum of their populations, since a binary carry replaces two ones by one. We obtain 
+\begin_inset Formula $\nu(P(G))\le2^{f-c}$
+\end_inset
+
+, a contradiction. This proves the assertion for deleting one vertex. Any further deletions can only reduce the mass.
+\end_layout
+
+\begin_layout Standard
+\series bold
+At least one vertex has positive weight.
+\series default
+ Suppose a vertex 
+\begin_inset Formula $z$
+\end_inset
+
+ has weight zero and any two of its neighbors are adjacent. Delete 
+\begin_inset Formula $z$
+\end_inset
+
+ and increase the weight of each neighbor by one. To see the effect, fix an independent choice among the remaining vertices. If it uses no neighbor of 
+\begin_inset Formula $z$
+\end_inset
+
+, it used to give two equal contributions, with and without 
+\begin_inset Formula $z$
+\end_inset
+
+. If it uses a neighbor, it uses exactly one, and raising this neighbor's weight halves its contribution. The new graph therefore has mass 
+\begin_inset Formula $P(G)/2$
+\end_inset
+
+. It has one fewer vertex and its leading binary position is 
+\begin_inset Formula $c-1$
+\end_inset
+
+. Both its population and its allowance are the same as before. This contradicts minimality. Finally, take an interval ending first, using a closed interval representation. All of its neighbors contain its right endpoint and hence meet each other. Its vertex must have positive weight.
+\end_layout
+
+\begin_layout Section
+Counting the zero-weight intervals
+\end_layout
+
+\begin_layout Standard
+A zero-weight interval doubles the mass if it is free to be either chosen or omitted. We first separate a set of such intervals that can be counted together. The other zero intervals will be accounted for by increasing certain weights or by counting independent sets in a smaller graph.
+\end_layout
+
+\begin_layout Standard
+Let 
+\begin_inset Formula $H$
+\end_inset
+
+ be the graph formed by the vertices of weight zero. For a graph 
+\begin_inset Formula $F$
+\end_inset
+
+, write 
+\begin_inset Formula $\operatorname{iso}(F)$
+\end_inset
+
+ for its number of isolated vertices. Choose 
+\begin_inset Formula $S\subseteq V(H)$
+\end_inset
+
+ to maximize 
+\begin_inset Formula $\operatorname{iso}(H-S)-2|S|$
+\end_inset
+
+. Among the maximizers choose one with the fewest vertices. Call the isolated vertices of 
+\begin_inset Formula $H-S$
+\end_inset
+
+ the anchors, and denote their set by 
+\begin_inset Formula $Z$
+\end_inset
+
+. Let 
+\begin_inset Formula $R$
+\end_inset
+
+ be the graph on the remaining vertices of 
+\begin_inset Formula $H-S$
+\end_inset
+
+. Thus the anchors are mutually disjoint intervals and none meets a vertex of 
+\begin_inset Formula $R$
+\end_inset
+
+. Put all other vertices of 
+\begin_inset Formula $G$
+\end_inset
+
+ in 
+\begin_inset Formula $U$
+\end_inset
+
+, including 
+\begin_inset Formula $S$
+\end_inset
+
+. Write
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+m=|Z|,\qquad r=|V(R)|,\qquad p=|U|,\qquad C=c-m,\qquad K=2^C.
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+There are 
+\begin_inset Formula $2^m$
+\end_inset
+
+ ways to choose anchors alone, so 
+\begin_inset Formula $C\ge0$
+\end_inset
+
+. Dividing the mass by 
+\begin_inset Formula $2^m$
+\end_inset
+
+ leaves its population unchanged. Its leading power of two is now 
+\begin_inset Formula $K$
+\end_inset
+
+, and the population budget 
+\begin_inset Formula $2^{f-c}$
+\end_inset
+
+ becomes 
+\begin_inset Formula $2^{p+r-C}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The choice of 
+\begin_inset Formula $S$
+\end_inset
+
+ has two consequences. First, each 
+\begin_inset Formula $s\in S$
+\end_inset
+
+ meets at least three anchors. Restoring 
+\begin_inset Formula $s$
+\end_inset
+
+ to 
+\begin_inset Formula $H-S$
+\end_inset
+
+ saves two units of the penalty. If it destroys at most two isolated vertices, the objective either improves or stays equal with a smaller 
+\begin_inset Formula $S$
+\end_inset
+
+. Second, for every 
+\begin_inset Formula $B\subseteq V(R)$
+\end_inset
+
+, adding 
+\begin_inset Formula $B$
+\end_inset
+
+ to 
+\begin_inset Formula $S$
+\end_inset
+
+ leaves all 
+\begin_inset Formula $m$
+\end_inset
+
+ anchors isolated. It creates 
+\begin_inset Formula $\operatorname{iso}(R-B)$
+\end_inset
+
+ further isolates, at cost 
+\begin_inset Formula $2|B|$
+\end_inset
+
+. Hence
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+\operatorname{iso}(R-B)\le 2|B|\qquad(B\subseteq V(R)).
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+The star-factor theorem of Amahashi and Kano states that this condition, including 
+\begin_inset Formula $B=\varnothing$
+\end_inset
+
+, is necessary and sufficient for a graph to have a spanning subgraph whose components are single edges and paths on three vertices. Apply it to 
+\begin_inset Formula $R$
+\end_inset
+
+. Write 
+\begin_inset Formula $i(F)$
+\end_inset
+
+ for the number of independent sets of 
+\begin_inset Formula $F$
+\end_inset
+
+, including the empty set. An edge permits three sets, and a three-vertex path permits five. Removing the other edges of 
+\begin_inset Formula $R$
+\end_inset
+
+ can only increase the count. Two three-vertex paths give 
+\begin_inset Formula $25$
+\end_inset
+
+ choices on six vertices, while three edges give 
+\begin_inset Formula $27$
+\end_inset
+
+. Maximizing over the possible component counts gives 
+\begin_inset Formula $r\ne1$
+\end_inset
+
+ and
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+i(R)\le H_r,\qquad H_r=\begin{cases}3^{r/2}&r\text{ even},\\5\cdot3^{(r-3)/2}&r\text{ odd},\ r\ge3.\end{cases}
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+This includes 
+\begin_inset Formula $H_0=1$
+\end_inset
+
+. In particular 
+\begin_inset Formula $h=\log_2 H_r\le4r/5$
+\end_inset
+
+, since 
+\begin_inset Formula $5\le3^{3/2}$
+\end_inset
+
+ and 
+\begin_inset Formula $\log_2 3<8/5$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\series bold
+Condition on the chosen intervals.
+\series default
+ For a fixed independent set 
+\begin_inset Formula $J\subseteq U$
+\end_inset
+
+, let 
+\begin_inset Formula $N_Z(J)$
+\end_inset
+
+ be the anchors it meets and 
+\begin_inset Formula $N_R(J)$
+\end_inset
+
+ its neighbors in 
+\begin_inset Formula $R$
+\end_inset
+
+. There are 
+\begin_inset Formula $2^{m-|N_Z(J)|}$
+\end_inset
+
+ choices among the remaining anchors, independently of the choices in 
+\begin_inset Formula $R-N_R(J)$
+\end_inset
+
+. Summing over 
+\begin_inset Formula $J$
+\end_inset
+
+ gives
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+Y=\frac{P(G)}{2^m}=\sum_{\substack{J\subseteq U\\J\text{ independent}}}i(R-N_R(J))\,2^{-w(J)-|N_Z(J)|}.
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+\series bold
+Size lemma.
+\series default
+ In a smallest counterexample the pair 
+\begin_inset Formula $(r,C)$
+\end_inset
+
+ must belong to an explicitly computable list of 64 pairs. Throughout this list 
+\begin_inset Formula $r\le15$
+\end_inset
+
+, 
+\begin_inset Formula $C\le13$
+\end_inset
+
+ and 
+\begin_inset Formula $C-r\le6$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The appendix derives the list from the original weights. Its two ingredients are the mass needed to reach 
+\begin_inset Formula $K$
+\end_inset
+
+ and the population available from any fixed group of small weights. For now, only the conclusion of the lemma is needed. We turn to the geometric fact that controls the remaining vertices.
+\end_layout
+
+\begin_layout Section
+Charging contained anchors to their intervals
+\end_layout
+
+\begin_layout Standard
+The identity for 
+\begin_inset Formula $Y$
+\end_inset
+
+ charges one unit in its exponent for each anchor that a selected family meets. Suppose a vertex 
+\begin_inset Formula $I\in U$
+\end_inset
+
+ contains an entire anchor 
+\begin_inset Formula $z$
+\end_inset
+
+. In an independent set containing 
+\begin_inset Formula $I$
+\end_inset
+
+, every other selected interval is disjoint from 
+\begin_inset Formula $I$
+\end_inset
+
+, so none of them can touch 
+\begin_inset Formula $z$
+\end_inset
+
+. Thus 
+\begin_inset Formula $z$
+\end_inset
+
+ contributes exactly one unit whenever 
+\begin_inset Formula $I$
+\end_inset
+
+ is selected. We can record that unit in 
+\begin_inset Formula $w_I$
+\end_inset
+
+ itself.
+\end_layout
+
+\begin_layout Standard
+For each such pair remove the adjacency between 
+\begin_inset Formula $I$
+\end_inset
+
+ and 
+\begin_inset Formula $z$
+\end_inset
+
+, and add one to 
+\begin_inset Formula $w_I$
+\end_inset
+
+. Decide containment using the original intervals and perform all changes. If the selected set includes a vertex containing 
+\begin_inset Formula $z$
+\end_inset
+
+, that vertex was the sole member meeting 
+\begin_inset Formula $z$
+\end_inset
+
+. Otherwise the adjacencies removed at 
+\begin_inset Formula $z$
+\end_inset
+
+ have no effect on its contribution. Hence 
+\begin_inset Formula $w(J)+|N_Z(J)|$
+\end_inset
+
+ remains equal to its original value for every independent 
+\begin_inset Formula $J\subseteq U$
+\end_inset
+
+. The adjacencies within 
+\begin_inset Formula $U$
+\end_inset
+
+ and all counts on 
+\begin_inset Formula $R$
+\end_inset
+
+ are unchanged. The same termwise equality holds when any specified subset of 
+\begin_inset Formula $U$
+\end_inset
+
+ is made unavailable.
+\end_layout
+
+\begin_layout Standard
+An interval meeting three disjoint anchors contains the middle one. After the changes every vertex in 
+\begin_inset Formula $U$
+\end_inset
+
+ therefore has at most two anchor neighbors. Every original member of 
+\begin_inset Formula $S$
+\end_inset
+
+ met at least three anchors and has gained at least one unit of weight. All 
+\begin_inset Formula $p$
+\end_inset
+
+ vertices of 
+\begin_inset Formula $U$
+\end_inset
+
+ now have positive weight. Also 
+\begin_inset Formula $p\ge1$
+\end_inset
+
+, since the least counterexample had a vertex of positive weight before the changes.
+\end_layout
+
+\begin_layout Standard
+From this point the new weights and incidences can be used in the formula for 
+\begin_inset Formula $Y$
+\end_inset
+
+. For any proper 
+\begin_inset Formula $T\subset U$
+\end_inset
+
+, the normalized mass with only 
+\begin_inset Formula $T$
+\end_inset
+
+ available is the mass of the original induced graph on 
+\begin_inset Formula $T\cup Z\cup V(R)$
+\end_inset
+
+ divided by 
+\begin_inset Formula $2^m$
+\end_inset
+
+. Minimality therefore puts it strictly below 
+\begin_inset Formula $K$
+\end_inset
+
+. This argument needs the interval representation only before the changes. In particular, taking 
+\begin_inset Formula $T=\varnothing$
+\end_inset
+
+ gives 
+\begin_inset Formula $M=i(R)<K$
+\end_inset
+
+, and hence 
+\begin_inset Formula $M\le\min(H_r,K-1)$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Section
+How a prefix controls all remaining weights
+\end_layout
+
+\begin_layout Standard
+Keep the anchors 
+\begin_inset Formula $Z$
+\end_inset
+
+ and the residual graph 
+\begin_inset Formula $R$
+\end_inset
+
+. Allow only the positive vertices in a set 
+\begin_inset Formula $T\subseteq U$
+\end_inset
+
+, and divide the resulting mass by 
+\begin_inset Formula $2^m$
+\end_inset
+
+. Call the result 
+\begin_inset Formula $Y_T$
+\end_inset
+
+. We may choose the order in which to admit the positive vertices, so any chosen 
+\begin_inset Formula $T$
+\end_inset
+
+ can serve as a prefix. Write 
+\begin_inset Formula $Y=Y_U$
+\end_inset
+
+ for the full normalized mass and 
+\begin_inset Formula $K=2^C$
+\end_inset
+
+ for the lower end of its binade.
+\end_layout
+
+\begin_layout Standard
+The precision of 
+\begin_inset Formula $Y_T$
+\end_inset
+
+ is determined by two quantities. One is the total weight 
+\begin_inset Formula $w(T)$
+\end_inset
+
+. The other is the number of distinct anchors touched by 
+\begin_inset Formula $T$
+\end_inset
+
+, written 
+\begin_inset Formula $|N_Z(T)|$
+\end_inset
+
+. Put
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+D=w(T)+|N_Z(T)|,\qquad E=C+D,\qquad t=|T|.
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+The independent-choice formula shows that 
+\begin_inset Formula $2^D Y_T$
+\end_inset
+
+ is an integer. If 
+\begin_inset Formula $T$
+\end_inset
+
+ is proper, minimality before absorption gives 
+\begin_inset Formula $Y_T<K$
+\end_inset
+
+, and absorption preserved this prefix mass. Thus
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+Y_T\le K-2^{-D}=K(1-2^{-E}).
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+\series bold
+Prefix propagation lemma.
+\series default
+ If some proper prefix satisfies 
+\begin_inset Formula $6\le E\le 2^{t+r+1-C}$
+\end_inset
+
+, then the full mass satisfies 
+\begin_inset Formula $\nu(P)\le 2^{p+r-C}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The upper allowance for 
+\begin_inset Formula $E$
+\end_inset
+
+ doubles with each positive vertex admitted. We will reach the penultimate prefix by admitting a block of 
+\begin_inset Formula $h$
+\end_inset
+
+ vertices whenever their total increase in 
+\begin_inset Formula $E$
+\end_inset
+
+ fits within this 
+\begin_inset Formula $2^h$
+\end_inset
+
+ growth. At the last vertex an integer bound converts the precision into a population bound.
+\end_layout
+
+\begin_layout Subsection
+Ordering the remaining vertices
+\end_layout
+
+\begin_layout Standard
+In any fixed order, charge each anchor outside 
+\begin_inset Formula $N_Z(T)$
+\end_inset
+
+ to the first remaining vertex touching it. Write 
+\begin_inset Formula $\beta_i$
+\end_inset
+
+ for the number charged to vertex 
+\begin_inset Formula $i$
+\end_inset
+
+ and 
+\begin_inset Formula $\sigma_i=w_i+\beta_i$
+\end_inset
+
+ for its increase in 
+\begin_inset Formula $E$
+\end_inset
+
+. After absorption each vertex touches at most two anchors, so 
+\begin_inset Formula $0\le\beta_i\le2$
+\end_inset
+
+. These charges give
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+K\le Y\le Y_T\prod_{i\text{ remaining}}(1+2^{-\sigma_i}).
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+Indeed, fix an independent choice in the prefix. Selecting vertex 
+\begin_inset Formula $i$
+\end_inset
+
+ in the suffix incurs its raw weight and excludes all its charged anchors. These anchors were untouched by the prefix, and different vertices have disjoint charges. Allowing every subset of the suffix and dropping any further exclusions gives the product. The same reasoning bounds the increase in mass over any initial part of the suffix.
+\end_layout
+
+\begin_layout Standard
+Order by increasing raw weight, with one adjustment to the last two vertices. Look at the anchors still untouched just before that pair. For each of the two vertices add the number of its private untouched anchors to its raw weight, and put the smaller resulting value 
+\begin_inset Formula $a$
+\end_inset
+
+ before the larger 
+\begin_inset Formula $b$
+\end_inset
+
+. If they share 
+\begin_inset Formula $d$
+\end_inset
+
+ untouched anchors, their increases in 
+\begin_inset Formula $E$
+\end_inset
+
+ are 
+\begin_inset Formula $a+d$
+\end_inset
+
+ and 
+\begin_inset Formula $b$
+\end_inset
+
+, where 
+\begin_inset Formula $d\le2$
+\end_inset
+
+. In this fixed order,
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+\sigma_i\le\sigma_j+2\qquad(i<j).
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+For every pair except the last two, the earlier raw weight is no larger and receives at most two charges. For the last two, use 
+\begin_inset Formula $a+d\le b+2$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection
+Reaching the penultimate prefix
+\end_layout
+
+\begin_layout Standard
+Suppose 
+\begin_inset Formula $q+1$
+\end_inset
+
+ vertices remain, with 
+\begin_inset Formula $q\ge2$
+\end_inset
+
+. Keep the last vertex in reserve. Write 
+\begin_inset Formula $S_h$
+\end_inset
+
+ for the sum of the next 
+\begin_inset Formula $h$
+\end_inset
+
+ increases in the chosen order. We claim that 
+\begin_inset Formula $E+S_h\le 2^h E$
+\end_inset
+
+ for some 
+\begin_inset Formula $1\le h\le q$
+\end_inset
+
+. If this failed, every 
+\begin_inset Formula $S_h$
+\end_inset
+
+ would exceed 
+\begin_inset Formula $(2^h-1)E$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+First we show that this strict lower bound would also hold for 
+\begin_inset Formula $S'_h$
+\end_inset
+
+, the sum of the 
+\begin_inset Formula $h$
+\end_inset
+
+ smallest among the first 
+\begin_inset Formula $q$
+\end_inset
+
+ increases. Suppose 
+\begin_inset Formula $S'_h\le(2^h-1)E<S_h$
+\end_inset
+
+. Necessarily 
+\begin_inset Formula $h<q$
+\end_inset
+
+. Replacing earlier entries by the cheaper later ones can save at most two per replacement, hence 
+\begin_inset Formula $S_h\le S'_h+2h$
+\end_inset
+
+. Some later entry is strictly cheaper than an entry among the first 
+\begin_inset Formula $h$
+\end_inset
+
+. Calling its index 
+\begin_inset Formula $j$
+\end_inset
+
+, we get 
+\begin_inset Formula $\sigma_{h+1}\le\sigma_j+2\le\max_{i\le h}\sigma_i+2\le\sigma_h+4$
+\end_inset
+
+. This also works when 
+\begin_inset Formula $j=h+1$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+If 
+\begin_inset Formula $h=1$
+\end_inset
+
+, then 
+\begin_inset Formula $\sigma_1\le E+2$
+\end_inset
+
+ and 
+\begin_inset Formula $\sigma_2\le\sigma_1+2$
+\end_inset
+
+. This gives 
+\begin_inset Formula $S_2\le2E+6\le3E$
+\end_inset
+
+. If 
+\begin_inset Formula $h\ge2$
+\end_inset
+
+, integrality and the strict lower bound on 
+\begin_inset Formula $S_{h-1}$
+\end_inset
+
+ give 
+\begin_inset Formula $\sigma_h=S_h-S_{h-1}\le 2^{h-1}E+2h-1$
+\end_inset
+
+. Consequently
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+S_{h+1}\le (2^h-1)E+2^{h-1}E+4h+3\le (2^{h+1}-1)E.
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+The last inequality uses 
+\begin_inset Formula $4h+3\le2^{h-1}E$
+\end_inset
+
+ for 
+\begin_inset Formula $h\ge2$
+\end_inset
+
+ and 
+\begin_inset Formula $E\ge6$
+\end_inset
+
+. Both cases contradict the assumed lower bounds in the chosen order.
+\end_layout
+
+\begin_layout Standard
+We can now compare products. By integrality, every sorted partial sum 
+\begin_inset Formula $S'_h$
+\end_inset
+
+ is at least 
+\begin_inset Formula $(2^h-1)E+1$
+\end_inset
+
+. These are exactly the partial sums of the list 
+\begin_inset Formula $E+1,2E,4E,\ldots,2^{q-1}E$
+\end_inset
+
+. Put 
+\begin_inset Formula $\phi(u)=\log(1+2^{-u})$
+\end_inset
+
+, with the natural logarithm. The sum of 
+\begin_inset Formula $\phi$
+\end_inset
+
+ on the sorted increases is at most its sum on the comparison list. To see why, for any increasing list 
+\begin_inset Formula $x_1,\ldots,x_q$
+\end_inset
+
+ observe that
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+\sum_i(z-x_i)_+=\max_{0\le j\le q}\left(jz-\sum_{i=1}^j x_i\right).
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+Larger partial sums make this maximum smaller. Integrate against 
+\begin_inset Formula $\phi''(z)\ge0$
+\end_inset
+
+ and use 
+\begin_inset Formula $\phi(x)=\int_x^\infty(z-x)\phi''(z)\,dz$
+\end_inset
+
+, which follows by integration by parts.
+\end_layout
+
+\begin_layout Standard
+If the last increase is at least 
+\begin_inset Formula $E+2$
+\end_inset
+
+, its factor can be absorbed by changing 
+\begin_inset Formula $E+1$
+\end_inset
+
+ to 
+\begin_inset Formula $E$
+\end_inset
+
+ in the comparison list. Indeed, for 
+\begin_inset Formula $x=2^{-E}$
+\end_inset
+
+ we have 
+\begin_inset Formula $(1+x/2)(1+x/4)\le1+x$
+\end_inset
+
+. The whole suffix product would then satisfy
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+\prod_{i=1}^{q+1}(1+2^{-\sigma_i})\le\prod_{j=0}^{q-1}(1+x^{2^j})=\frac{1-x^{2^q}}{1-x}<\frac{1}{1-x}.
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+Since 
+\begin_inset Formula $Y_T\le K(1-x)$
+\end_inset
+
+, the full mass would fall below 
+\begin_inset Formula $K$
+\end_inset
+
+. If instead the last increase is at most 
+\begin_inset Formula $E+1$
+\end_inset
+
+, all earlier ones are at most 
+\begin_inset Formula $E+3$
+\end_inset
+
+, so 
+\begin_inset Formula $S_2\le2E+6\le3E$
+\end_inset
+
+. This also contradicts the assumed lower bounds. The claimed 
+\begin_inset Formula $h$
+\end_inset
+
+ exists.
+\end_layout
+
+\begin_layout Standard
+When just two vertices remain, use the order 
+\begin_inset Formula $a\le b$
+\end_inset
+
+ described above. The two may share 
+\begin_inset Formula $d$
+\end_inset
+
+ untouched anchors. Count the choices of neither vertex, either vertex, or both. The shared penalty is paid once whenever at least one is chosen. Thus
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+Y/Y_T\le 1+2^{-d}(2^{-a}+2^{-b}+2^{-a-b}).
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+If 
+\begin_inset Formula $a+d>E$
+\end_inset
+
+, then 
+\begin_inset Formula $b\ge a\ge E+1-d$
+\end_inset
+
+. With 
+\begin_inset Formula $x=2^{-E}$
+\end_inset
+
+ the right side is at most 
+\begin_inset Formula $1+x+2^{d-2}x^2\le1+x+x^2$
+\end_inset
+
+. But 
+\begin_inset Formula $(1-x)(1+x+x^2)<1$
+\end_inset
+
+, again forcing 
+\begin_inset Formula $Y<K$
+\end_inset
+
+. Hence the first increase of the last pair is at most 
+\begin_inset Formula $E$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+We have proved that, while at least two vertices remain, we can admit a block of 
+\begin_inset Formula $h$
+\end_inset
+
+ without using the last vertex and with new exponent at most 
+\begin_inset Formula $2^h E$
+\end_inset
+
+. The allowance grows by exactly that factor, and 
+\begin_inset Formula $E$
+\end_inset
+
+ stays at least six. Iteration gives 
+\begin_inset Formula $E\le 2^{p+r-C}$
+\end_inset
+
+ at the penultimate prefix. If the initial prefix was already penultimate, the hypothesis gives this immediately.
+\end_layout
+
+\begin_layout Subsection
+The last vertex
+\end_layout
+
+\begin_layout Standard
+Let 
+\begin_inset Formula $w$
+\end_inset
+
+ be its weight and 
+\begin_inset Formula $\beta$
+\end_inset
+
+ its number of newly touched anchors. The full normalized mass is on the lattice with denominator 
+\begin_inset Formula $2^{D+w+\beta}$
+\end_inset
+
+. The one-vertex product bound gives 
+\begin_inset Formula $K\le Y\le(K-2^{-D})(1+2^{-w-\beta})$
+\end_inset
+
+. At that lattice scale the excess 
+\begin_inset Formula $B=2^{D+w+\beta}(Y-K)$
+\end_inset
+
+ is an integer satisfying
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+0\le B\le 2^{E}-2^{w+\beta}-1\le 2^E-2.
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+The least integer with 
+\begin_inset Formula $E$
+\end_inset
+
+ ones is 
+\begin_inset Formula $2^E-1$
+\end_inset
+
+, so 
+\begin_inset Formula $B$
+\end_inset
+
+ has at most 
+\begin_inset Formula $E-1$
+\end_inset
+
+ ones. The leading bit from 
+\begin_inset Formula $K$
+\end_inset
+
+ lies above the excess and contributes one more. Hence 
+\begin_inset Formula $\nu(P)=\nu(Y)=1+\nu(B)\le E\le2^{p+r-C}$
+\end_inset
+
+. This proves the lemma. The last-vertex estimate 
+\begin_inset Formula $\nu(P)\le E$
+\end_inset
+
+ itself uses only a proper penultimate prefix, so the finite calculation may use it even when 
+\begin_inset Formula $E<6$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Section
+The finite check
+\end_layout
+
+\begin_layout Standard
+Only 64 pairs 
+\begin_inset Formula $(r,C)$
+\end_inset
+
+ are still possible. There are two obstacles to simply enumerating the graphs for these pairs. The number 
+\begin_inset Formula $p$
+\end_inset
+
+ of positive vertices has no prescribed limit, and their weights can be arbitrarily large. We first bound what the large weights can contribute. Then we enumerate only the small weights and the incidences that still matter.
+\end_layout
+
+\begin_layout Subsection
+How much can large weights contribute?
+\end_layout
+
+\begin_layout Standard
+Order the positive weights after absorption as 
+\begin_inset Formula $w_1\le\cdots\le w_p$
+\end_inset
+
+. Use 
+\begin_inset Formula $M_0=\min(H_r,K-1)$
+\end_inset
+
+ as an upper bound on 
+\begin_inset Formula $i(R)$
+\end_inset
+
+, and put 
+\begin_inset Formula $h_0=\lceil \log_2 M_0\rceil$
+\end_inset
+
+. Here 
+\begin_inset Formula $M_0\ge1$
+\end_inset
+
+ since 
+\begin_inset Formula $i(R)\ge1$
+\end_inset
+
+. For a prefix of 
+\begin_inset Formula $t$
+\end_inset
+
+ vertices, put 
+\begin_inset Formula $W_t=\sum_{i=1}^t w_i$
+\end_inset
+
+ and let 
+\begin_inset Formula $z_t$
+\end_inset
+
+ count the distinct anchors these vertices touch. We know 
+\begin_inset Formula $z_t\le2t$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Fix any choice of the positive vertices outside this prefix. Remove its common power of two from the sum over inside choices. The remaining terms have denominators dividing 
+\begin_inset Formula $2^{W_t+z_t}$
+\end_inset
+
+. At that scale the numerator is an integer bounded by
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+B_t=M_0\,2^{z_t}\prod_{i=1}^{t}(2^{w_i}+1).
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+Indeed, any inside choice leaves at most 
+\begin_inset Formula $M_0$
+\end_inset
+
+ choices in 
+\begin_inset Formula $R$
+\end_inset
+
+. Allowing every inside subset and dropping its anchor penalties gives the product. There are at most 
+\begin_inset Formula $2^{p-t}$
+\end_inset
+
+ outside choices. Thus the whole graph meets its population budget whenever 
+\begin_inset Formula $\lfloor \log_2(B_t+1)\rfloor\le 2^{t+r-C}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Here is a consequence for the weight at rank 
+\begin_inset Formula $t$
+\end_inset
+
+. For 
+\begin_inset Formula $t>0$
+\end_inset
+
+ the numerator above is strictly less than 
+\begin_inset Formula $2^{h_0+W_t+3t}$
+\end_inset
+
+, since 
+\begin_inset Formula $z_t\le2t$
+\end_inset
+
+ and 
+\begin_inset Formula $2^{w_i}+1<2^{w_i+1}$
+\end_inset
+
+ for each positive weight. It can have at most 
+\begin_inset Formula $h_0+W_t+3t$
+\end_inset
+
+ ones. In a violation this must exceed 
+\begin_inset Formula $2^{t+r-C}$
+\end_inset
+
+. Using 
+\begin_inset Formula $W_t\le tw_t$
+\end_inset
+
+ and rounding gives
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+w_t\ \ge\ b(t)=\max\left(1,\left\lfloor \frac{2^{t+r-C}-h_0}{t}\right\rfloor-2\right).
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+Call a weight at most seven light, and let 
+\begin_inset Formula $q$
+\end_inset
+
+ be the number of light vertices. The first rank with 
+\begin_inset Formula $b(t)>7$
+\end_inset
+
+ gives 
+\begin_inset Formula $q\le t-1$
+\end_inset
+
+. We may now enumerate the sorted light lists. For every later rank 
+\begin_inset Formula $i$
+\end_inset
+
+ that exists we have 
+\begin_inset Formula $w_i\ge\max(8,b(i))$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+To bound the product of all the omitted factors 
+\begin_inset Formula $1+2^{-w_i}$
+\end_inset
+
+, use this last inequality through rank 12. From rank 13 on, 
+\begin_inset Formula $b(13+j)\ge b(13)+j$
+\end_inset
+
+ for every 
+\begin_inset Formula $j\ge0$
+\end_inset
+
+. Indeed, the increase of the unfloored quotient in 
+\begin_inset Formula $b(t)$
+\end_inset
+
+ is
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+\frac{(t-1)2^{t+r-C}+h_0}{t(t+1)}\ge1\qquad(t\ge13).
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+This follows from 
+\begin_inset Formula $C-r\le6$
+\end_inset
+
+ and 
+\begin_inset Formula $(t-1)2^{t-6}\ge t(t+1)$
+\end_inset
+
+ at 13 and thereafter. The finite check also verifies 
+\begin_inset Formula $b(13)>1$
+\end_inset
+
+ on every pair, so the floor term at these ranks exceeds the cutoff at one. The natural logarithm of the product from rank 13 is at most 
+\begin_inset Formula $\sum_{j\ge0}2^{-b(13)-j}=2^{1-b(13)}$
+\end_inset
+
+. An upper bound for the entire omitted product is therefore
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+V_q=\left(\prod_{q<i\le12}(1+2^{-\max(8,b(i))})\right)
+       \frac{1}{1-2^{1-b(13)}}.
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+Factors at nonexistent ranks only enlarge this bound. The same is true if the interval starting at rank 13 overlaps the light list. This is how a finite computation accounts for arbitrarily many heavy vertices.
+\end_layout
+
+\begin_layout Subsection
+Which light lists can still reach the binade?
+\end_layout
+
+\begin_layout Standard
+For each sorted light list passing the rank test, enumerate 
+\begin_inset Formula $\beta_i\in\{0,1,2\}$
+\end_inset
+
+, the numbers of newly encountered anchors in this order. Once the first 
+\begin_inset Formula $t$
+\end_inset
+
+ counts are known, 
+\begin_inset Formula $z_t=\sum_{i=1}^t\beta_i$
+\end_inset
+
+ is exact. Before they are known we can use 
+\begin_inset Formula $z_t\le2t$
+\end_inset
+
+ in the conditional population test. Put 
+\begin_inset Formula $D_t=W_t+z_t$
+\end_inset
+
+ and 
+\begin_inset Formula $E_t=C+D_t$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Start with 
+\begin_inset Formula $U_0=M_0$
+\end_inset
+
+ as an upper bound for the normalized mass. If at least one more light vertex remains, the prefix is proper. Its mass is then bounded both by 
+\begin_inset Formula $U_t$
+\end_inset
+
+ and by 
+\begin_inset Formula $K-2^{-D_t}$
+\end_inset
+
+. The next upper bound is
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+U_{t+1}=\min(U_t,K-2^{-D_t})(1+2^{-w_{t+1}-\beta_{t+1}}).
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+As soon as this bound times all remaining factors is strictly below 
+\begin_inset Formula $K$
+\end_inset
+
+, the graph cannot reach its binade. Unknown light incidences can be bounded by their raw factors 
+\begin_inset Formula $1+2^{-w_i}$
+\end_inset
+
+ and the heavy vertices by 
+\begin_inset Formula $V_q$
+\end_inset
+
+. A proper prefix with 
+\begin_inset Formula $6\le E_t\le 2^{t+r+1-C}$
+\end_inset
+
+ settles all its continuations by the propagation lemma.
+\end_layout
+
+\begin_layout Standard
+When 
+\begin_inset Formula $t=q$
+\end_inset
+
+, keep two possibilities distinct. If 
+\begin_inset Formula $p>q$
+\end_inset
+
+, the light list is proper and the lemma still applies. If 
+\begin_inset Formula $p=q$
+\end_inset
+
+, the whole graph has already been built. An upper bound below 
+\begin_inset Formula $K$
+\end_inset
+
+ rules out this endpoint. Otherwise its excess over 
+\begin_inset Formula $K$
+\end_inset
+
+, at integer scale 
+\begin_inset Formula $2^{D_q}$
+\end_inset
+
+, is at most 
+\begin_inset Formula $\lfloor (U_q-K)2^{D_q}\rfloor$
+\end_inset
+
+. Apply the integer population bound to that excess and add one for the leading bit. The last-vertex estimate also settles the endpoint if 
+\begin_inset Formula $q\ge1$
+\end_inset
+
+ and 
+\begin_inset Formula $E_{q-1}\le2^{q+r-C}$
+\end_inset
+
+. For 
+\begin_inset Formula $q=0$
+\end_inset
+
+ the empty prefix is always proper because 
+\begin_inset Formula $p\ge1$
+\end_inset
+
+. Any list whose possibilities have not all been settled goes to the exact calculation.
+\end_layout
+
+\begin_layout Subsection
+Which graphs realize the remaining lists?
+\end_layout
+
+\begin_layout Standard
+The preceding tests examine 392,984 sorted light lists over the 64 pairs. Only 27 combinations of a list and its new-anchor counts require an exact graph calculation. For these combinations the largest residual graph has six vertices.
+\end_layout
+
+\begin_layout Standard
+For each such 
+\begin_inset Formula $r$
+\end_inset
+
+, enumerate every possible number of edge and three-vertex path components in a spanning factor of 
+\begin_inset Formula $R$
+\end_inset
+
+. Label each factor in one fixed order and add every subset of its missing edges. This covers every admissible residual graph up to relabeling. For each, compute 
+\begin_inset Formula $i(R-A)$
+\end_inset
+
+ for every vertex set 
+\begin_inset Formula $A$
+\end_inset
+
+ by splitting independent sets on one vertex. At 
+\begin_inset Formula $r=6$
+\end_inset
+
+ the factors include both three edges and two three-vertex paths.
+\end_layout
+
+\begin_layout Standard
+Now introduce the light vertices one at a time. At vertex 
+\begin_inset Formula $i$
+\end_inset
+
+, give its 
+\begin_inset Formula $\beta_i$
+\end_inset
+
+ new anchors fresh labels. Choose any subset of the old labels of size at most 
+\begin_inset Formula $2-\beta_i$
+\end_inset
+
+, any neighbors among earlier positives, and any neighbors in 
+\begin_inset Formula $R$
+\end_inset
+
+. Every actual assignment appears because the new labels can be named in order of first use. Allowing some graphs without interval representations only enlarges the calculation.
+\end_layout
+
+\begin_layout Standard
+Evaluate each prefix by the exact independent-set sum for 
+\begin_inset Formula $Y_T$
+\end_inset
+
+. If it reaches 
+\begin_inset Formula $K$
+\end_inset
+
+, minimality forces it to be the endpoint. If further light vertices are prescribed, discard that possibility. Otherwise check the population directly. Below 
+\begin_inset Formula $K$
+\end_inset
+
+, either the propagation lemma or a remaining product too small to reach 
+\begin_inset Formula $K$
+\end_inset
+
+ can settle the branch. If all light vertices have been placed and neither test excludes a heavier continuation, the checker must report a failure. No endpoint or continuation remains unresolved.
+\end_layout
+
+\begin_layout Standard
+\series bold
+One terminal case by hand.
+\series default
+ Take 
+\begin_inset Formula $(r,C)=(6,5)$
+\end_inset
+
+. The sole light list reaching this stage has one vertex of weight one and no new anchor. If more positives follow, its exponent is 
+\begin_inset Formula $E=6$
+\end_inset
+
+ and the propagation lemma applies. At an endpoint the normalized mass is 
+\begin_inset Formula $M+L'/2$
+\end_inset
+
+, where 
+\begin_inset Formula $M=i(R)\le27$
+\end_inset
+
+ and 
+\begin_inset Formula $L'=i(R-A)\le M$
+\end_inset
+
+ counts the choices left when the positive vertex is used. Reaching 
+\begin_inset Formula $K=32$
+\end_inset
+
+ gives 
+\begin_inset Formula $64\le2M+L'\le81$
+\end_inset
+
+. The budget is four ones. Only 
+\begin_inset Formula $79$
+\end_inset
+
+ in this range exceeds it, forcing 
+\begin_inset Formula $M=27$
+\end_inset
+
+ and 
+\begin_inset Formula $L'=25$
+\end_inset
+
+. To get 
+\begin_inset Formula $27$
+\end_inset
+
+, the graph 
+\begin_inset Formula $R$
+\end_inset
+
+ must consist of three disjoint edges: two three-vertex paths give only 
+\begin_inset Formula $25$
+\end_inset
+
+, and adding any edge to three disjoint edges removes at least one independent pair. An induced subgraph of three disjoint edges has count a product of three numbers from 
+\begin_inset Formula $\{1,2,3\}$
+\end_inset
+
+, which cannot equal 
+\begin_inset Formula $25$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+This exhausts the possibilities for a smallest counterexample. It proves the interval theorem subject to the finite certificate, and 
+\begin_inset Formula $n=2^dP(G)$
+\end_inset
+
+ gives the claimed bound for every star chain.
+\end_layout
+
+\begin_layout Subsection
+Reproducing the finite check
+\end_layout
+
+\begin_layout Standard
+The certificate uses Python 3.10 or later with assertions enabled. It uses integer and rational arithmetic and takes no input. In the existing addition-chain archive, the scripts are in the subdirectory star-general-2026-12-08 of KS-progress-2026-11-20. Run
+\end_layout
+
+\begin_layout Standard
+\noindent
+\family typewriter
+python check_interval.py
+\end_layout
+
+\begin_layout Standard
+The output reports 64 pairs, 392,984 sorted light lists, 27 lists with specified new-anchor counts, and zero surviving endpoints or tails. A second implementation in the same directory gives a cross-check of the finite calculation:
+\end_layout
+
+\begin_layout Standard
+\noindent
+\family typewriter
+python residual_core_certificate.py
+\end_layout
+
+\begin_layout Standard
+It finishes with “All residual-core cases passed.” Both implementations use the same mathematical reductions. The primary checker is also included in the editable LyX file, in a folded note at the end of this section.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Note Note
+status collapsed
+
+\begin_layout Standard
+\begin_inset listings
+lstparams "language=Python,keepspaces=true,showstringspaces=false"
+inline false
+status open
+
+\begin_layout Plain Layout
+
+"""Exact finite part of the weighted interval graph proof (Python >=3.10).
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+Run `python check_interval.py` with assertions enabled. No dependencies.
+\end_layout
+
+\begin_layout Plain Layout
+
+The inequalities and the completeness of the enumeration are in proof.md.
+\end_layout
+
+\begin_layout Plain Layout
+
+"""
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+from collections import Counter
+\end_layout
+
+\begin_layout Plain Layout
+
+from fractions import Fraction
+\end_layout
+
+\begin_layout Plain Layout
+
+from functools import cache
+\end_layout
+
+\begin_layout Plain Layout
+
+from itertools import combinations, combinations_with_replacement
+\end_layout
+
+\begin_layout Plain Layout
+
+from math import prod
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+def power(exponent):
+\end_layout
+
+\begin_layout Plain Layout
+
+    return Fraction(2) ** exponent
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+def bits_cap(integer):
+\end_layout
+
+\begin_layout Plain Layout
+
+    """Largest possible binary population of an integer at most integer."""
+\end_layout
+
+\begin_layout Plain Layout
+
+    return (integer + 1).bit_length() - 1
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+def packing_cap(r):
+\end_layout
+
+\begin_layout Plain Layout
+
+    if r % 2 == 0:
+\end_layout
+
+\begin_layout Plain Layout
+
+        return 3 ** (r // 2)
+\end_layout
+
+\begin_layout Plain Layout
+
+    assert r >= 3
+\end_layout
+
+\begin_layout Plain Layout
+
+    return 5 * 3 ** ((r - 3) // 2)
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+def canonical_candidate(r, C):
+\end_layout
+
+\begin_layout Plain Layout
+
+    H = packing_cap(r)
+\end_layout
+
+\begin_layout Plain Layout
+
+    allowance = power(r - C)
+\end_layout
+
+\begin_layout Plain Layout
+
+    if allowance >= bits_cap(H):
+\end_layout
+
+\begin_layout Plain Layout
+
+        return False
+\end_layout
+
+\begin_layout Plain Layout
+
+    product_bound = Fraction(H)
+\end_layout
+
+\begin_layout Plain Layout
+
+    previous_count = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+    for grade in range(1, 49):
+\end_layout
+
+\begin_layout Plain Layout
+
+        factor = 6 if grade == 1 else 1 << (grade + 2)
+\end_layout
+
+\begin_layout Plain Layout
+
+        count = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+        while allowance * (1 << count) < bits_cap(H * factor ** count):
+\end_layout
+
+\begin_layout Plain Layout
+
+            count += 1
+\end_layout
+
+\begin_layout Plain Layout
+
+        upper_count = count - 1
+\end_layout
+
+\begin_layout Plain Layout
+
+        assert upper_count >= previous_count
+\end_layout
+
+\begin_layout Plain Layout
+
+        product_bound *= (1 + power(-grade)) ** (upper_count - previous_count)
+\end_layout
+
+\begin_layout Plain Layout
+
+        previous_count = upper_count
+\end_layout
+
+\begin_layout Plain Layout
+
+    omitted_log_bound = Fraction(64, 1 << 48)
+\end_layout
+
+\begin_layout Plain Layout
+
+    return product_bound >= (1 << C) * (1 - omitted_log_bound)
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+def scalar_stage(r, C):
+\end_layout
+
+\begin_layout Plain Layout
+
+    target = 1 << C
+\end_layout
+
+\begin_layout Plain Layout
+
+    M = min(packing_cap(r), target - 1)
+\end_layout
+
+\begin_layout Plain Layout
+
+    allowance = power(r - C)
+\end_layout
+
+\begin_layout Plain Layout
+
+    log_upper = (M - 1).bit_length()
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+    @cache
+\end_layout
+
+\begin_layout Plain Layout
+
+    def rank(t):
+\end_layout
+
+\begin_layout Plain Layout
+
+        return max(1, int((allowance * (1 << t) - log_upper) // t) - 2)
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+    @cache
+\end_layout
+
+\begin_layout Plain Layout
+
+    def raw_product(weights):
+\end_layout
+
+\begin_layout Plain Layout
+
+        return prod(1 + power(-w) for w in weights)
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+    @cache
+\end_layout
+
+\begin_layout Plain Layout
+
+    def tail(q):
+\end_layout
+
+\begin_layout Plain Layout
+
+        # The tail starting at index 13 may be included even when q>=13.
+\end_layout
+
+\begin_layout Plain Layout
+
+        head = prod(1 + power(-max(8, rank(i))) for i in range(q + 1, 13))
+\end_layout
+
+\begin_layout Plain Layout
+
+        remaining_log_bound = power(1 - rank(13))
+\end_layout
+
+\begin_layout Plain Layout
+
+        assert remaining_log_bound < 1 and C - r <= 6
+\end_layout
+
+\begin_layout Plain Layout
+
+        return head / (1 - remaining_log_bound)
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+    @cache
+\end_layout
+
+\begin_layout Plain Layout
+
+    def conditional_cap(weights, touched):
+\end_layout
+
+\begin_layout Plain Layout
+
+        upper = M * (1 << touched) * prod((1 << w) + 1 for w in weights)
+\end_layout
+
+\begin_layout Plain Layout
+
+        return bits_cap(upper)
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+    def seed(exponent, t):
+\end_layout
+
+\begin_layout Plain Layout
+
+        return 6 <= exponent <= allowance * (1 << (t + 1))
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+    traces = []
+\end_layout
+
+\begin_layout Plain Layout
+
+    counts = Counter()
+\end_layout
+
+\begin_layout Plain Layout
+
+    q_max = next(t for t in range(1, 31) if rank(t) > 7) - 1
+\end_layout
+
+\begin_layout Plain Layout
+
+    for q in range(q_max + 1):
+\end_layout
+
+\begin_layout Plain Layout
+
+        for weights in combinations_with_replacement(range(1, 8), q):
+\end_layout
+
+\begin_layout Plain Layout
+
+            counts['spectra'] += 1
+\end_layout
+
+\begin_layout Plain Layout
+
+            if any(w < rank(i) for i, w in enumerate(weights, 1)):
+\end_layout
+
+\begin_layout Plain Layout
+
+                continue
+\end_layout
+
+\begin_layout Plain Layout
+
+            if M * raw_product(weights) * tail(q) < target:
+\end_layout
+
+\begin_layout Plain Layout
+
+                continue
+\end_layout
+
+\begin_layout Plain Layout
+
+            if any(conditional_cap(weights[:i], 2 * i) <= allowance * (1 << i)
+\end_layout
+
+\begin_layout Plain Layout
+
+                   for i in range(1, q + 1)):
+\end_layout
+
+\begin_layout Plain Layout
+
+                continue
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+            def visit(betas, mass_upper):
+\end_layout
+
+\begin_layout Plain Layout
+
+                t = len(betas)
+\end_layout
+
+\begin_layout Plain Layout
+
+                touched = sum(betas)
+\end_layout
+
+\begin_layout Plain Layout
+
+                exponent = C + sum(weights[:t]) + touched
+\end_layout
+
+\begin_layout Plain Layout
+
+                if t and conditional_cap(weights[:t], touched) <= allowance * (1 << t):
+\end_layout
+
+\begin_layout Plain Layout
+
+                    return
+\end_layout
+
+\begin_layout Plain Layout
+
+                if (t < q or q == 0) and seed(exponent, t):
+\end_layout
+
+\begin_layout Plain Layout
+
+                    return  # proper prefix; p>=1 covers q=0
+\end_layout
+
+\begin_layout Plain Layout
+
+                if t == q:
+\end_layout
+
+\begin_layout Plain Layout
+
+                    if seed(exponent, q):
+\end_layout
+
+\begin_layout Plain Layout
+
+                        # Propagation excludes p>q. Apply upper bounds for p=q.
+\end_layout
+
+\begin_layout Plain Layout
+
+                        if mass_upper < target:
+\end_layout
+
+\begin_layout Plain Layout
+
+                            return
+\end_layout
+
+\begin_layout Plain Layout
+
+                        max_excess = int((mass_upper - target) * (1 << (exponent - C)))
+\end_layout
+
+\begin_layout Plain Layout
+
+                        if 1 + bits_cap(max_excess) <= allowance * (1 << q):
+\end_layout
+
+\begin_layout Plain Layout
+
+                            return
+\end_layout
+
+\begin_layout Plain Layout
+
+                        if exponent - weights[-1] - betas[-1] <= allowance * (1 << q):
+\end_layout
+
+\begin_layout Plain Layout
+
+                            return
+\end_layout
+
+\begin_layout Plain Layout
+
+                    traces.append((weights, betas))
+\end_layout
+
+\begin_layout Plain Layout
+
+                    return
+\end_layout
+
+\begin_layout Plain Layout
+
+                # At least one light positive remains, so this prefix is proper.
+\end_layout
+
+\begin_layout Plain Layout
+
+                clipped = min(mass_upper, target - power(C - exponent))
+\end_layout
+
+\begin_layout Plain Layout
+
+                for new_anchors in range(3):
+\end_layout
+
+\begin_layout Plain Layout
+
+                    following = clipped * (1 + power(-weights[t] - new_anchors))
+\end_layout
+
+\begin_layout Plain Layout
+
+                    if following * raw_product(weights[t+1:]) * tail(q) >= target:
+\end_layout
+
+\begin_layout Plain Layout
+
+                        visit(betas + (new_anchors,), following)
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+            visit((), Fraction(M))
+\end_layout
+
+\begin_layout Plain Layout
+
+    return traces, counts, tail, seed
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+def residual_tables(r):
+\end_layout
+
+\begin_layout Plain Layout
+
+    """Every spanning K2/P3 arrangement, modulo an initial relabeling."""
+\end_layout
+
+\begin_layout Plain Layout
+
+    for triples in range(r // 3 + 1):
+\end_layout
+
+\begin_layout Plain Layout
+
+        if (r - 3 * triples) % 2:
+\end_layout
+
+\begin_layout Plain Layout
+
+            continue
+\end_layout
+
+\begin_layout Plain Layout
+
+        required = {(3*i, 3*i+1) for i in range(triples)}
+\end_layout
+
+\begin_layout Plain Layout
+
+        required |= {(3*i+1, 3*i+2) for i in range(triples)}
+\end_layout
+
+\begin_layout Plain Layout
+
+        required |= {(i, i+1) for i in range(3 * triples, r, 2)}
+\end_layout
+
+\begin_layout Plain Layout
+
+        free = sorted(set(combinations(range(r), 2)) - required)
+\end_layout
+
+\begin_layout Plain Layout
+
+        for pattern in range(1 << len(free)):
+\end_layout
+
+\begin_layout Plain Layout
+
+            adjacent = [0] * r
+\end_layout
+
+\begin_layout Plain Layout
+
+            for i, j in list(required) + [e for k, e in enumerate(free) if pattern & (1 << k)]:
+\end_layout
+
+\begin_layout Plain Layout
+
+                adjacent[i] |= 1 << j
+\end_layout
+
+\begin_layout Plain Layout
+
+                adjacent[j] |= 1 << i
+\end_layout
+
+\begin_layout Plain Layout
+
+            independent = [1] * (1 << r)
+\end_layout
+
+\begin_layout Plain Layout
+
+            for mask in range(1, 1 << r):
+\end_layout
+
+\begin_layout Plain Layout
+
+                bit = mask & -mask
+\end_layout
+
+\begin_layout Plain Layout
+
+                other = mask ^ bit
+\end_layout
+
+\begin_layout Plain Layout
+
+                independent[mask] = (independent[other]
+\end_layout
+
+\begin_layout Plain Layout
+
+                                     + independent[other & ~adjacent[bit.bit_length()-1]])
+\end_layout
+
+\begin_layout Plain Layout
+
+            # Lookup uses the deleted mask, the complement of the induced mask.
+\end_layout
+
+\begin_layout Plain Layout
+
+            yield tuple(reversed(independent))
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+def prefix_mass(weights, anchors, clashes, residual, table):
+\end_layout
+
+\begin_layout Plain Layout
+
+    numerator = Fraction(0)
+\end_layout
+
+\begin_layout Plain Layout
+
+    for mask in range(1 << len(anchors)):
+\end_layout
+
+\begin_layout Plain Layout
+
+        touched = blocked = weight = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+        for j in range(len(anchors)):
+\end_layout
+
+\begin_layout Plain Layout
+
+            if mask & (1 << j):
+\end_layout
+
+\begin_layout Plain Layout
+
+                if clashes[j] & mask:
+\end_layout
+
+\begin_layout Plain Layout
+
+                    break
+\end_layout
+
+\begin_layout Plain Layout
+
+                touched |= anchors[j]
+\end_layout
+
+\begin_layout Plain Layout
+
+                blocked |= residual[j]
+\end_layout
+
+\begin_layout Plain Layout
+
+                weight += weights[j]
+\end_layout
+
+\begin_layout Plain Layout
+
+        else:
+\end_layout
+
+\begin_layout Plain Layout
+
+            numerator += Fraction(table[blocked], 1 << (weight + touched.bit_count()))
+\end_layout
+
+\begin_layout Plain Layout
+
+    return numerator
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+def check_trace(r, C, weights, betas, tables, tail, seed):
+\end_layout
+
+\begin_layout Plain Layout
+
+    target = 1 << C
+\end_layout
+
+\begin_layout Plain Layout
+
+    allowance = power(r - C)
+\end_layout
+
+\begin_layout Plain Layout
+
+    q = len(weights)
+\end_layout
+
+\begin_layout Plain Layout
+
+    suffix = [prod(1 + power(-w-b) for w, b in zip(weights[t:], betas[t:])) * tail(q)
+\end_layout
+
+\begin_layout Plain Layout
+
+              for t in range(q+1)]
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+    def visit(anchors, clashes, residual, actual):
+\end_layout
+
+\begin_layout Plain Layout
+
+        t = len(anchors)
+\end_layout
+
+\begin_layout Plain Layout
+
+        if actual >= target:
+\end_layout
+
+\begin_layout Plain Layout
+
+            if t == q:
+\end_layout
+
+\begin_layout Plain Layout
+
+                assert actual.numerator.bit_count() <= allowance * (1 << t), (
+\end_layout
+
+\begin_layout Plain Layout
+
+                    'endpoint', r, C, weights, betas, anchors, clashes, residual, actual)
+\end_layout
+
+\begin_layout Plain Layout
+
+            return  # any other positive contradicts essentiality
+\end_layout
+
+\begin_layout Plain Layout
+
+        exponent = C + sum(weights[:t]) + sum(betas[:t])
+\end_layout
+
+\begin_layout Plain Layout
+
+        if seed(exponent, t) or actual * suffix[t] < target:
+\end_layout
+
+\begin_layout Plain Layout
+
+            return
+\end_layout
+
+\begin_layout Plain Layout
+
+        assert t < q, ('open tail', r, C, weights, betas, anchors, clashes, residual, actual)
+\end_layout
+
+\begin_layout Plain Layout
+
+        old = sum(betas[:t])
+\end_layout
+
+\begin_layout Plain Layout
+
+        new = ((1 << betas[t]) - 1) << old
+\end_layout
+
+\begin_layout Plain Layout
+
+        for shared in range(1 << old):
+\end_layout
+
+\begin_layout Plain Layout
+
+            if shared.bit_count() + betas[t] > 2:
+\end_layout
+
+\begin_layout Plain Layout
+
+                continue
+\end_layout
+
+\begin_layout Plain Layout
+
+            for prior in range(1 << t):
+\end_layout
+
+\begin_layout Plain Layout
+
+                for extra in range(1 << r):
+\end_layout
+
+\begin_layout Plain Layout
+
+                    aa = anchors + (new | shared,)
+\end_layout
+
+\begin_layout Plain Layout
+
+                    cc = clashes + (prior,)
+\end_layout
+
+\begin_layout Plain Layout
+
+                    rr = residual + (extra,)
+\end_layout
+
+\begin_layout Plain Layout
+
+                    visit(aa, cc, rr, prefix_mass(weights, aa, cc, rr, table))
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+    for table in tables:
+\end_layout
+
+\begin_layout Plain Layout
+
+        if table[0] < target:
+\end_layout
+
+\begin_layout Plain Layout
+
+            visit((), (), (), Fraction(table[0]))
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+def main():
+\end_layout
+
+\begin_layout Plain Layout
+
+    if not __debug__:
+\end_layout
+
+\begin_layout Plain Layout
+
+        raise RuntimeError('Run this certificate with assertions enabled (omit -O).')
+\end_layout
+
+\begin_layout Plain Layout
+
+    assert 2**113 > 49**20 and 2**101 > 33**20
+\end_layout
+
+\begin_layout Plain Layout
+
+    pairs = [(r, C) for r in (0, *range(2, 32)) for C in range(27)
+\end_layout
+
+\begin_layout Plain Layout
+
+             if canonical_candidate(r, C)]
+\end_layout
+
+\begin_layout Plain Layout
+
+    assert len(pairs) == 64 and max(r for r, C in pairs) == 15 and max(C for r,C in pairs) == 13
+\end_layout
+
+\begin_layout Plain Layout
+
+    layouts = {}
+\end_layout
+
+\begin_layout Plain Layout
+
+    total = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+    checked = 0
+\end_layout
+
+\begin_layout Plain Layout
+
+    for r, C in pairs:
+\end_layout
+
+\begin_layout Plain Layout
+
+        traces, counts, tail, seed = scalar_stage(r, C)
+\end_layout
+
+\begin_layout Plain Layout
+
+        total += counts['spectra']
+\end_layout
+
+\begin_layout Plain Layout
+
+        if traces:
+\end_layout
+
+\begin_layout Plain Layout
+
+            layouts[r, C] = len(traces)
+\end_layout
+
+\begin_layout Plain Layout
+
+            # A large table is never needed: a failure here is not a certificate.
+\end_layout
+
+\begin_layout Plain Layout
+
+            assert r <= 6, (r, C, 'unresolved scalar traces')
+\end_layout
+
+\begin_layout Plain Layout
+
+            tables = set(residual_tables(r))
+\end_layout
+
+\begin_layout Plain Layout
+
+            for weights, betas in traces:
+\end_layout
+
+\begin_layout Plain Layout
+
+                check_trace(r, C, weights, betas, tables, tail, seed)
+\end_layout
+
+\begin_layout Plain Layout
+
+                checked += 1
+\end_layout
+
+\begin_layout Plain Layout
+
+    assert (total, checked) == (392984, 27)
+\end_layout
+
+\begin_layout Plain Layout
+
+    print('Canonical pairs:', len(pairs))
+\end_layout
+
+\begin_layout Plain Layout
+
+    print('Sorted light spectra examined:', total)
+\end_layout
+
+\begin_layout Plain Layout
+
+    print('Scalar traces requiring exact layouts:', layouts)
+\end_layout
+
+\begin_layout Plain Layout
+
+    print('Verified traces:', checked, '; surviving endpoints or tails: 0')
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+if __name__ == '__main__':
+\end_layout
+
+\begin_layout Plain Layout
+
+    main()
+\end_layout
+
+\end_inset
+\end_layout
+
+\end_inset
+\end_layout
+
+\begin_layout Section
+\start_of_appendix
+Why only 64 size pairs remain
+\end_layout
+
+\begin_layout Standard
+Return to the intervals before any contained anchors were charged to their neighbors. We prove the size lemma used in the finite check. The data are the zero anchors 
+\begin_inset Formula $Z$
+\end_inset
+
+, the remaining zero graph 
+\begin_inset Formula $R$
+\end_inset
+
+, and the vertices 
+\begin_inset Formula $U$
+\end_inset
+
+ outside both. The normalized mass 
+\begin_inset Formula $Y=P(G)/2^m$
+\end_inset
+
+ must reach 
+\begin_inset Formula $K=2^C$
+\end_inset
+
+. The graph 
+\begin_inset Formula $R$
+\end_inset
+
+ permits at most 
+\begin_inset Formula $H_r$
+\end_inset
+
+ independent sets.
+\end_layout
+
+\begin_layout Subsection
+Two restrictions on the small weights
+\end_layout
+
+\begin_layout Standard
+For 
+\begin_inset Formula $i\in U$
+\end_inset
+
+ set 
+\begin_inset Formula $d_i=|N_Z(i)|$
+\end_inset
+
+. Assign it the grade 
+\begin_inset Formula $g_i=w_i+\max(0,d_i-1)$
+\end_inset
+
+. This counts its raw weight plus the number of anchors, beyond the first, that selecting it is certain to cost. Indeed, order any independent 
+\begin_inset Formula $J$
+\end_inset
+
+ from left to right. An anchor meeting the current interval and an earlier one must contain the leftmost site of the current interval. At most one anchor can do that. The current interval therefore introduces at least 
+\begin_inset Formula $\max(0,d_i-1)$
+\end_inset
+
+ new anchors. This proves 
+\begin_inset Formula $w(J)+|N_Z(J)|\ge\sum_{i\in J}g_i$
+\end_inset
+
+. Every grade is positive, since a vertex of weight zero in 
+\begin_inset Formula $U$
+\end_inset
+
+ belongs to 
+\begin_inset Formula $S$
+\end_inset
+
+ and meets at least three anchors.
+\end_layout
+
+\begin_layout Standard
+The first restriction concerns mass. Bound each residual count by 
+\begin_inset Formula $H_r$
+\end_inset
+
+ in the identity for 
+\begin_inset Formula $Y$
+\end_inset
+
+, and allow all subsets of 
+\begin_inset Formula $U$
+\end_inset
+
+. This gives
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+K\le Y\le H_r\prod_{i\in U}(1+2^{-g_i}).
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+The second restriction concerns population. Let 
+\begin_inset Formula $a_j$
+\end_inset
+
+ be the number of vertices of grade at most 
+\begin_inset Formula $j$
+\end_inset
+
+. Choose any 
+\begin_inset Formula $t$
+\end_inset
+
+ of them, 
+\begin_inset Formula $0\le t\le a_j$
+\end_inset
+
+, and fix the choice among all the other vertices of 
+\begin_inset Formula $U$
+\end_inset
+
+. Its contribution to 
+\begin_inset Formula $Y$
+\end_inset
+
+ has a common binary shift coming from those outside vertices and the anchors they already touch. After taking out that shift, a denominator 
+\begin_inset Formula $2^{\sum_i(w_i+d_i)}$
+\end_inset
+
+ suffices for the remaining terms, with sums and products here over the chosen 
+\begin_inset Formula $t$
+\end_inset
+
+ vertices. Dropping all restrictions on these vertices and bounding each residual count by 
+\begin_inset Formula $H_r$
+\end_inset
+
+ bounds the resulting integer numerator by
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+H_r\prod_i 2^{d_i}(2^{w_i}+1)\le H_r F_j^t,\qquad F_1=6,\quad F_j=2^{j+2}\quad(j\ge2).
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+For grade one, 
+\begin_inset Formula $w_i=1$
+\end_inset
+
+ and 
+\begin_inset Formula $d_i\le1$
+\end_inset
+
+. For grade at most 
+\begin_inset Formula $j$
+\end_inset
+
+, we always have 
+\begin_inset Formula $w_i+d_i\le j+1$
+\end_inset
+
+. These facts give the two bounds on a single factor. The least integer with 
+\begin_inset Formula $b$
+\end_inset
+
+ ones is 
+\begin_inset Formula $2^b-1$
+\end_inset
+
+, so an integer at most 
+\begin_inset Formula $B$
+\end_inset
+
+ has at most 
+\begin_inset Formula $\lfloor \log_2(B+1)\rfloor$
+\end_inset
+
+ ones. There are at most 
+\begin_inset Formula $2^{p-t}$
+\end_inset
+
+ outside choices and binary population is subadditive. If the budget 
+\begin_inset Formula $2^{p+r-C}$
+\end_inset
+
+ is exceeded, it follows that
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+2^{t+r-C}<\lfloor \log_2(H_r F_j^t+1)\rfloor\qquad(0\le t\le a_j).
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Subsection
+Why only finitely many pairs can occur
+\end_layout
+
+\begin_layout Standard
+The left side of the population restriction doubles with each extra vertex. The logarithm on the right grows at most linearly. We use their first crossing to bound the product in the mass restriction.
+\end_layout
+
+\begin_layout Standard
+Let 
+\begin_inset Formula $n\ge2$
+\end_inset
+
+ be the least integer for which 
+\begin_inset Formula $2^{n+r-C}\ge h+1+3n$
+\end_inset
+
+, and put 
+\begin_inset Formula $k=n-1$
+\end_inset
+
+. For grade one this rules out 
+\begin_inset Formula $t=n$
+\end_inset
+
+, since 
+\begin_inset Formula $h+1+3t$
+\end_inset
+
+ bounds the logarithm. For every 
+\begin_inset Formula $j\ge1$
+\end_inset
+
+, 
+\begin_inset Formula $h+1+(j+2)t$
+\end_inset
+
+ is an upper bound. If the exponential reaches this upper bound at 
+\begin_inset Formula $(j,t)$
+\end_inset
+
+, it also reaches the corresponding upper bound at 
+\begin_inset Formula $(j+1,t+1)$
+\end_inset
+
+, since 
+\begin_inset Formula $(j+3)(t+1)\le2(j+2)t$
+\end_inset
+
+ for 
+\begin_inset Formula $t\ge2$
+\end_inset
+
+. Starting at 
+\begin_inset Formula $(1,n)$
+\end_inset
+
+ gives 
+\begin_inset Formula $a_j\le k+j-1$
+\end_inset
+
+ for every 
+\begin_inset Formula $j$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Sort the grades increasingly. These bounds allow at most 
+\begin_inset Formula $k$
+\end_inset
+
+ copies of grade one, at most 
+\begin_inset Formula $k+1$
+\end_inset
+
+ grades up to two, and so on. Since each factor decreases with grade, the mass product is at most the product for 
+\begin_inset Formula $k$
+\end_inset
+
+ ones followed by one copy of each grade 
+\begin_inset Formula $2,3,\ldots$
+\end_inset
+
+. Using 
+\begin_inset Formula $\ln(1+x)\le x$
+\end_inset
+
+ and 
+\begin_inset Formula $\sum_{j\ge2}2^{-j}=1/2$
+\end_inset
+
+ yields
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+C\le h+\alpha k+\beta,\qquad \alpha=\log_2(3/2)<3/5,\qquad \beta=1/(2\ln 2)<3/4.
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+If 
+\begin_inset Formula $k\ge2$
+\end_inset
+
+, the test defining 
+\begin_inset Formula $n$
+\end_inset
+
+ failed at 
+\begin_inset Formula $k$
+\end_inset
+
+. Thus 
+\begin_inset Formula $k+r-C<\log_2(1+h+3k)$
+\end_inset
+
+. Substituting the bound on 
+\begin_inset Formula $C$
+\end_inset
+
+ gives 
+\begin_inset Formula $(r-h)+(1-\alpha)k<\log_2(1+h+3k)+\beta$
+\end_inset
+
+. Since 
+\begin_inset Formula $h\le4r/5$
+\end_inset
+
+, putting 
+\begin_inset Formula $T=r+2k$
+\end_inset
+
+ gives
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+T/5<\log_2(1+3T/2)+3/4.
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+It already fails at 
+\begin_inset Formula $T=32$
+\end_inset
+
+ because 
+\begin_inset Formula $2^{113}>49^{20}$
+\end_inset
+
+, and the derivative on the right is below 
+\begin_inset Formula $1/5$
+\end_inset
+
+ for 
+\begin_inset Formula $T\ge32$
+\end_inset
+
+. Therefore 
+\begin_inset Formula $r+2k\le31$
+\end_inset
+
+. If 
+\begin_inset Formula $k=1$
+\end_inset
+
+, the population restriction at 
+\begin_inset Formula $t=0$
+\end_inset
+
+ gives 
+\begin_inset Formula $2^{r-C}<\log_2(H_r+1)\le1+h$
+\end_inset
+
+. The bound on 
+\begin_inset Formula $C$
+\end_inset
+
+ then gives 
+\begin_inset Formula $r/5<\log_2(1+r)+27/20$
+\end_inset
+
+. This fails for 
+\begin_inset Formula $r\ge32$
+\end_inset
+
+ by the same derivative comparison and 
+\begin_inset Formula $2^{101}>33^{20}$
+\end_inset
+
+ at 
+\begin_inset Formula $32$
+\end_inset
+
+. In either case 
+\begin_inset Formula $r\le31$
+\end_inset
+
+ and 
+\begin_inset Formula $k\le15$
+\end_inset
+
+. For 
+\begin_inset Formula $k\ge2$
+\end_inset
+
+ use 
+\begin_inset Formula $r\le31-2k$
+\end_inset
+
+ in 
+\begin_inset Formula $C<4r/5+3k/5+3/4$
+\end_inset
+
+. For 
+\begin_inset Formula $k=1$
+\end_inset
+
+ use 
+\begin_inset Formula $r\le31$
+\end_inset
+
+. Both give 
+\begin_inset Formula $C\le26$
+\end_inset
+
+ since 
+\begin_inset Formula $C$
+\end_inset
+
+ is an integer.
+\end_layout
+
+\begin_layout Standard
+\series bold
+The first finite calculation.
+\series default
+ For each pair in this rectangle and each 
+\begin_inset Formula $j=1,\ldots,48$
+\end_inset
+
+, find the least 
+\begin_inset Formula $t\ge0$
+\end_inset
+
+ at which the necessary population inequality fails. If it fails at zero, discard the pair. Otherwise 
+\begin_inset Formula $t-1$
+\end_inset
+
+ bounds 
+\begin_inset Formula $a_j$
+\end_inset
+
+. These caps are nondecreasing with 
+\begin_inset Formula $j$
+\end_inset
+
+. Their successive differences give the largest product allowed through grade 48, by assigning as many vertices as possible to the earliest grades. Denote that product, including 
+\begin_inset Formula $H_r$
+\end_inset
+
+, by 
+\begin_inset Formula $Q$
+\end_inset
+
+. The bound 
+\begin_inset Formula $a_j\le j+14$
+\end_inset
+
+ shows that the natural logarithm of all factors beyond grade 48 is at most
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula
+\[
+x=\sum_{j=49}^{\infty}(j+14)2^{-j}=64/2^{48}.
+\]
+\end_inset
+
+\end_layout
+
+\begin_layout Standard
+Since 
+\begin_inset Formula $e^x\le(1-x)^{-1}$
+\end_inset
+
+ for 
+\begin_inset Formula $0\le x<1$
+\end_inset
+
+, discard the pair if 
+\begin_inset Formula $Q<K(1-x)$
+\end_inset
+
+. This test needs only integers and rational numbers. Exactly 64 pairs survive. They satisfy 
+\begin_inset Formula $r\le15$
+\end_inset
+
+, 
+\begin_inset Formula $C\le13$
+\end_inset
+
+ and 
+\begin_inset Formula $C-r\le6$
+\end_inset
+
+. All grades in this calculation refer to the original intervals.
+\end_layout
+
+\begin_layout Section*
+Reference
+\end_layout
+
+\begin_layout Standard
+A. Amahashi and M. Kano, “On factors with given components,” Discrete Mathematics 42 (1982), 1–6. The spanning-factor criterion used in the zero-weight reduction is also stated as Theorem 1.1 in S. Zhou, Y. Xu and Z. Sun, “Some results about star-factors in graphs,” p. 155.
+ \begin_inset CommandInset href
+LatexCommand href
+name "Original article"
+target "https://doi.org/10.1016/0012-365X(82)90048-6"
+literal "false"
+\end_inset
+. \begin_inset CommandInset href
+LatexCommand href
+name "Theorem 1.1"
+target "https://cdm.ucalgary.ca/article/download/72597/57694/256625#page=2"
+literal "false"
+\end_inset
+.
+\end_layout
+
+\end_body
+\end_document

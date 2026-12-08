@@ -1,0 +1,156 @@
+NONCONSECUTIVE MINOR CHOICES WITH TWO ZERO GAPS
+Research deduction and reproducible certificate, 8 December 2026
+
+Theorem. Let F be any nonempty family of distinct subsets of [1,f],
+each containing no two consecutive integers. Let w_i be nonnegative
+integers of which at most two are zero. Write
+
+ P = sum_{S in F} 2^{-sum_{i in S}w_i},       c = floor(log2 P).
+
+Then the population of the terminating binary expansion of P is at
+most 2^{f-c}. We use the already established positive-gap lemma when
+there are zero zero-gaps. The new cases have one and two zero-gaps.
+These conclusions hold for arbitrary labels and unbounded gaps and
+require no hereditary condition on F. See extension.txt, section 2,
+for separate results at positive densities of zero and consecutive
+exceptions.
+
+Chain corollary. Suppose a given chain has f nondoublings and D
+doublings. Suppose expanding its endpoint gives n=2^E P, E<=D,
+with the indicated label conditions and no repeated subset. Then
+pop(n)<=2^{f+D-floor(log2 n)}. If the represented chain is optimal,
+the exponent is s(n). For example 1,2,4,8,9,12,21,33 is nonstar at
+12=8+4, with weights (3,1,0,0). Its successive normalized operands
+are 1, 1+1/8, 1+1/2, 21/8, 33/8; the last two are sums of the
+preceding two. Its seven physically performed operations contain three
+doublings. No optimality assertion about this example is needed.
+
+Large lengths. Write z for the number of zeros, r for the number of
+gaps >=5, k=f-r. Group by the subset of heavy labels actually chosen.
+After removing its common shift, each group has numerator <=17^k at
+scale 2^{sum of all light weights}. Set B(N)=floor(log2(N+1)), the
+largest number of one bits possible for an integer <=N. Thus
+  pop(P)<=2^r B(17^k),
+  P<=(3/2)^k (33/32)^r (4/3)^z.
+Also pop(P)<=I_f, the Fibonacci count of nonconsecutive subsets of
+[1,f]. The recurrence gives I_f<=2(13/8)^f since (13/8)^2>=13/8+1.
+For r<=2f/3 the joint estimate is
+  pop(P) P / 2^f <= (5f+1)(4/3)^z (4/5)^{f/3},
+because B(17^k)<=5f+1 and (3/4)(33/32)^2<4/5. For r>=2f/3 replace
+the population estimate by I_f and use the monotone decrease of the
+mass bound in r to obtain
+  pop(P) P / 2^f <= 2(4/3)^z (7/8)^{f/3},
+since (13/16)^3(3/2)(33/32)^2<7/8. Both bounds are below one at f=96
+even for z=2, by direct integer arithmetic, and both then decrease
+(((486/481)^3)(4/5)<1 for the first bound). This proves the theorem
+for every f>=96, with the stronger conclusion pop(P)P<=2^f.
+
+Finite part. Run Python 3.10 or later, without -O:
+
+  python check_nonstar_two_zeros.py
+
+The file uses standard-library integer arithmetic. Its verification is
+exhaustive over zero placements, finite labels, unbounded labels, binades
+and subfamilies. The following reductions describe its coverage.
+
+1. For c<0 the number 2^f of possible subsets suffices. For c>=0,
+trace the leading bit backwards through binary carries. Its component
+uses at least 2^c summands, because each is at most 1, and at least
+2^(c+1)-2^z because at most 2^z summands can equal 1 and all remaining
+ones are at most 1/2. Each such component of size q costs q-1 carries.
+Consequently I_f-max(2^c,2^(c+1)-2^z)+1 bounds the final population.
+raw(C) checks each c from 0 through an upper bound C on the binade.
+
+2. Enumerate histograms of the zeros and of weights 1,2,3,4 and >=5.
+Ignoring all exclusions gives upper bounds on the mass by replacing
+each heavy weight by 5. For each cutoff t=0,..,4, grouping by chosen
+above-cutoff labels bounds population by
+  2^{#(w_i>t)} B(product_{w_i<=t}(1+2^{w_i})).
+This remains valid at all actual heavy weights: the shifts were removed
+exactly. For a tighter uniform mass bound use the full independent-set
+polynomial of the path. At the common scale 2^{sum w}, its total a and
+mass b without last label are transformed on appending a label w by
+  (a,b) -> ((a<<w)+b, a<<w),  starting from (1,1).
+For a histogram retain only componentwise maximal terminal pairs,
+because both formulas are increasing. This computes the maximum over
+orders. Lowering all nonzero gaps to 1 gives a uniform mass bound for a
+fixed f,z; replacing only heavy gaps by 5 refines it.
+
+3. Pair adjacent labels in positions (1,2),(3,4),... with a final
+singleton if f is odd. Enumerate all possible partitions of the
+histogram into such unordered blocks, using a dummy for the singleton.
+Ignoring exclusions between blocks gives a clamped mass bound
+  product_B(1+sum_{i in B} 2^{-w_i}).
+For a separate population bound choose a threshold t<=4. In a block
+choose no heavy site, with allowed light numerator at most
+  2^e + sum_{i in B,w_i<=t} 2^{e-w_i}, e=max({0} union light weights);
+or choose one of its h above-threshold sites and obtain the numerator
+1 after extracting the shift. For each heavy assignment independently
+multiply the block numerator bounds, apply B to the product, and sum.
+This is valid because every admissible path must obey the within-pair
+exclusion. Products count possibilities allowed by the relaxation.
+
+4. For an open block partition, enumerate every permutation of the
+pairs, both orientations, and the prescribed final singleton. Use the
+full path recurrence to tighten the clamped mass for that exact word.
+For each independent subset of above-cutoff sites, remove its
+neighbors as well as all above-cutoff sites. Compute the full light
+path mass W of the remaining light sites and the maximum attainable
+weight e of a light path. The chosen subfamily of this group has
+integer numerator <=2^e W at scale 2^e. Sum B(2^e W) over groups.
+If this or any preceding bound proves the inequality, it applies at
+all actual heavy weights. The finite profile weight 5 is used only for
+mass and for identifying which weights exceed t. It never overwrites
+the unknown shift in a population calculation.
+
+5. At the remaining words, fix the values at some heavy sites. Let H
+be the still unknown sites, each of weight at least L. Partition all
+nonconsecutive masks by their exact subset A of H. In a group let e_A
+be the maximum sum of the fixed weights on its masks. Each mask whose
+fixed weight is b contributes one coin 2^{e_A-b}. Write N_A for the
+sum of these coins. The selected masks contribute numerator u_A, an
+arbitrary subset sum of these coins, and group value
+  u_A 2^{-e_A-sum_{i in A} w_i}.
+For proposed binade c let d=max_A(e_A+|A|L), q_A=2^{d-e_A-|A|L},
+and Q=sum_A N_A q_A. Since all true weights on H are >=L, attaining
+2^c requires sum_A u_A q_A >=2^{d+c}. Consequently
+  u_A >= max(0, N_A-floor((Q-2^{d+c})/q_A)).
+When Q<2^{d+c} nothing reaches this binade. Otherwise compute the
+maximum attainable popcount in that interval up to N_A. With H empty
+add the true upper binade bound u_empty<2^{e_empty+c+1}. The sum of the
+individual maximum populations bounds pop(P) by subadditivity even
+when the shifts or coefficients are correlated.
+
+feasible_cap is an exact bounded-coin digit DP. At bit j choose
+d=0,...,m_j of the m_j available coins of denomination 2^j. Its
+output bit is (carry+d) mod 2 and its next carry floor((carry+d)/2).
+The state stores the carry and the signs of the comparisons of the
+processed low digits with the two bounds; the next bit overrides an
+old comparison whenever unequal. Store the largest popcount for each
+state. After all coin and bound digits, require zero carry and both
+inequalities. Selecting several masks bearing the same coin value is
+equivalent to choosing their count, so no attainable coefficient is
+lost.
+
+6. For any binade that still survives, put T=e_empty+f+2. Split on
+each possible least unknown weight m in [L,T), fixing each eligible
+index in turn and imposing lower bound m on all others, plus a single
+box where all values are >=T. Ties cause repetition, never omission.
+T is a partition point, not an assumption on maximum gap. If a binade
+remains open at the large-tail box or a fully specified word, the
+verifier raises an exception. All checks finish.
+
+Lengths 1..95, one zero: 72 open multisets after the first estimates,
+1,576 pairings, 80 open pairings, 16,422 orders, 2,311 tested by the
+word-level group bound; no calls to the coefficient check.
+Two zeros: 416 open multisets, 23,468 pairings, 1,157 open pairings,
+643,696 orders, 187,830 tested by the word-level group bound. The
+1,940 remaining words are certified in 24,551 coefficient boxes.
+
+The known six-label subfamily with w=(1,0,2,0,4,0) takes every
+nonconsecutive subset except {2,5},{3,6},{1,3,6},{1,4,6} (one-based).
+Its mass is 1279/128, with c=3 and nine one bits, exceeding the budget
+eight. Thus replacing two by three for arbitrary subfamilies would be
+false. The explicit sets and weights above determine the example. Real derivative
+path families have additional restrictions; this is no counterexample
+to KS for addition chains.

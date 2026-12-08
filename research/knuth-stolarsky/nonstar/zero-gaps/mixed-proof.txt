@@ -1,0 +1,117 @@
+MIXED SIGNS AND ZERO GAPS IN NONCONSECUTIVE MINOR CHOICES
+Research calculation, 8 December 2026
+
+Let F be any nonempty subfamily of the nonconsecutive subsets of
+[1,f]. For integers g_i of arbitrary sign let w_i=abs(g_i), let
+N={i:g_i<0}, and define
+  P = sum_{J in F} 2^{-sum_{i in J xor N} w_i},  c=floor(log2 P).
+Here xor is symmetric difference. Compared with sum 2^{-sum_{J}g_i},
+this P has been multiplied by 2^{-sum_{i in N}w_i}. Write z for the
+number of zero weights. The target inequality is pop(P)<=2^{f-c}.
+In a physical chain n=2^rho sum_J 2^{-sum_{J}g_i}, put
+E=rho+sum_{i in N}w_i. When E<=D, the total number of doublings, this
+inequality gives pop(n)<=2^{f+D-floor(log2 n)}. Scalar KS follows
+for n if the displayed physical chain is optimal.
+
+Three sign-invariant estimates. The large-f proof in two-zero-proof.txt
+uses only the number of allowable subsets, the full cube mass and
+grouping the cube by above-cutoff bits. Flipping arbitrary coordinates
+permutes the cube and so preserves its mass and its within-group
+numerator cap after removing the group shift. The bound of 2^z on
+the number of unit summands also survives (the nonzero bits of J must
+agree with N). For the exact full nonconsecutive-family clamped mass,
+an individual sign flip can only decrease this mass from the unsigned
+case: let A, B be masses on all other sites for the absence and
+presence of index i respectively. Erasing i injects the latter family
+into the former while preserving every other coordinate, regardless
+of their signs. Thus A>=B and (A+hB)-(hA+B)=(1-h)(A-B)>=0 for
+h=2^{-w_i}. This argument is applied to the full path (or pair) upper
+bound, even when the target subfamily F is not downward closed.
+
+After clipping heavy weights to 5 for the binade alone, one zero
+leaves only 72 multisets and two zeros leave 416 before matching.
+To run the matching test with arbitrary signs, when a heavy site
+in the pair is chosen the light contribution is one monomial. When
+none is chosen, possible signed light exponents, after translating
+by a common exponent, are 0 and plus or minus w_i for each light
+site. Use the largest numerator across all signs, at the smallest
+common denominator for the exponents. For every possible heavy
+assignment multiply these integer bounds and take B as in
+two-zero-proof.txt. The binade bound uses positive clamped mass by the
+argument above. Every profile/partition is generated in mixed_coarse.py.
+This already proves all f>=16 for z=2 and f>=14 for z=1.
+
+For the finer word-level phase fix the above-cutoff *chosen* subset
+and discard its blocked light neighbors (their exponents are common
+shifts). Each remaining component is an ordinary path. The exact
+largest possible integer numerator after removing common shifts over
+all signs on a component of weights w is
+  M = max_{U independent} sum_{T independent} 2^{w(U xor T)}.
+Indeed for any fixed signs the numerator is the sum of
+  2^{sum_i sigma_i w_i (1_{i in U}-1_{i in T})},
+where U maximizes signed weight among all allowed subsets, and
+sigma_i is +1 or -1. This is bounded by the displayed expression with
+positive absolute differences. For a selected U giving the maximum
+in M, set sigma_i positive on U and negative elsewhere. This U has
+maximum signed weight and achieves equality term by term. Components
+factor. Multiplying M over components and summing the B caps over heavy
+choices bounds each actual signed subfamily. No exponent is clipped
+in computing any population cap. For fixed U, mixed_orders.py
+computes its sum by a two-state integer path recurrence, accounting
+for mismatch on each site separately.
+
+In the final stage enumerate all sign patterns on nonzero sites of
+each still open word, using the exact clamped signed mass to bound the
+binade. Then apply the integer coefficient-box method proved in
+two-zero-proof.txt. The sole structural modification to the groups is
+important: group masks J by (J xor N) restricted to H, the unknown
+sites. The size of this set gives the exact factor count in the
+clamped mass, and the fixed light exponents are the weighted sum on
+the remaining bits of J xor N. The bound Q and integer coefficient
+intervals are then identical to the unsigned proof. The box-splitting
+point e_empty+f+2 uses e_empty=0 if no empty group exists. This
+choice controls how the domain is partitioned and cannot create a pass.
+
+The replay requires only four adjacent standard-library Python files
+  check_nonstar_two_zeros.py, mixed_coarse.py, mixed_orders.py,
+  mixed_residual.py.
+Specify Python 3.10 or later with assertions enabled. The scripts
+reconstruct every multiset directly and require no input data.
+Run:
+  python mixed_residual.py
+This replays all three finite mixed-sign certificates. A false result or
+unresolved fully fixed word/large tail makes the final assertion fail.
+
+Result: all f, with any number of negative gaps and at most two zero
+gaps, satisfy the stated inequality. With no zeros, 80 paired words
+are inspected and five reach the signed group bound, which closes
+them all. With one zero, 33 unsigned words reach final sign expansion,
+3,264 signed words are examined and all 43 surviving coefficient-box
+roots pass. With two zeros, 4,611 unsigned words reach final sign
+expansion, 274,860 signed words are examined, and all 17,813 surviving
+coefficient roots pass in 60,674 boxes. These computations concern the
+stated class of arbitrary path subfamilies. The zero threshold is sharp
+in this class, as witnessed by the unsigned example at the end of
+two-zero-proof.txt.
+
+Optimal physical example. In 1,2,4,8,9,16,17,33,66,75,141, the sums
+that are not doublings are 9=8+1, 17=9+8, 33=17+16, 75=66+9,
+141=75+66. Their minor derivative parents are 0,0,0,1,3, so no two
+consecutive labels occur in a minor-choice set. Their signed gaps
+are (3,0,-1,1,0). Here D=5, rho=4, S=1 and E=5. The step from 9 to
+16 is necessarily nonstar because 7 is absent. The terminating
+normalized mass is 141/32, with c=2 and popcount 4. The chain has
+length ten, lambda(141)=7, and hence small-step count three. Direct
+enumeration of every increasing sequence of unordered parent pairs
+through ten operations independently verifies l(141)=10. To reproduce
+the example and its minimality run node physical-control.cjs 10;
+86,211,954 nonempty parent-pair prefixes are enumerated.
+
+Independent arithmetic controls. Run python check_primitives.py.
+Direct enumeration of all reachable
+integer coefficients in each enclosed interval for all 256 four-place
+coin systems having 0..3 coins per denomination agreed with the digit
+DP in 87,296 comparisons. A separate comparison of the expression M
+with the full path numerator for each sign pattern on every path of
+length 1..5 and every assignment of weights 0..3, taking the actual
+maximum over signs, agreed in each case (37,448 sign assignments).

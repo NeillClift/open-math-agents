@@ -1,0 +1,171 @@
+Nonstar addition chains as interval covers
+8 December 2026. Research deduction, conditional on the candidate weighted
+interval theorem in ../star/README.md. Construction statements use the
+length of the given chain; an optimal chain gives the scalar KS exponent.
+
+1. Encode the actual paths.
+
+Fix the specified summands of a strictly increasing addition chain of length
+L. On the chronological line use the integer sites 1,...,L. Mark the d
+steps with both parents i-1. Write f=L-d. A step with both parents < i-1
+has no unit backward move. Call its site mandatory, and let h be the count.
+Create a jump interval (j,i] for each parent occurrence j<i-1. Equal
+parents at a mandatory site give two distinct but identical intervals.
+The weight w(I) is the number of marked sites in I. There are F=f+h
+intervals: one at an ordinary star addition and two at a mandatory site.
+
+A backward path through the given graph chooses disjoint jump intervals.
+They cover every mandatory site: one must either jump out of that site or
+have jumped across it already. Conversely, any disjoint selected intervals
+covering the mandatory sites give the path by taking those jumps and using
+unit moves elsewhere. Each unskipped mark contributes a factor two. Hence
+n/2^d is the sum of 2^{-w(J)} over all such selections J. This statement
+does not insert any invalid backward path.
+
+2. The completion with the chosen covering intervals held fixed.
+
+Let X be the k intervals meeting at least one mandatory site. Let H be
+the interval graph on the other F-k intervals, with mass
+P(H)=sum_I 2^{-w(I)} over independent sets, including the empty set.
+Enumerate only the disjoint subsets J of X that cover every mandatory site.
+Write b for their number and W=sum_J 2^{-w(J)}. For a fixed J let H_J
+delete from H all intervals intersecting J. The remaining intervals can
+now be freely chosen subject solely to disjointness. Exactly,
+
+    B = n/2^d = sum_J 2^{-w(J)} P(H_J).
+
+By binary subadditivity, invariance of binary population under binary shift,
+and the weighted interval theorem, the following number bounds v(n):
+
+    T = sum_J 2^{ |H_J| - lambda(P(H_J)) }.
+
+Here and below lambda(x)=floor(log2 x). Whenever T <= 2^{f-lambda(B)},
+the construction satisfies KS. This check does not evaluate v(n). For the
+number 21 in the chain 1,2,4,8,9,12,21 the three choices of jump across
+the mandatory site at 12 leave graphs of size 0,0,1 and masses 1,1,9/8.
+They give T=1+1+2=4, exactly the budget for this optimal chain.
+
+A useful coarser test needs no separate H_J computations. Put A=P(H).
+Deleting m vertices from H leaves mass at least 2^{-m}A, since the
+activities are at most one. Thus
+
+    T <= b 2^{F-k-lambda(A)},       B <= W A .
+
+It follows that any of the following proves KS for the chain:
+
+    b 2^{h+lambda(B)-lambda(A)} <= 2^k ,
+    b 2^{h+ceil(log2 W)} <= 2^k .
+
+In the second test the actual n is not needed. With a single mandatory
+site, all k crossing intervals form a clique and b=k, W<=k. All k>=7
+pass, independently of every weight and of the number of other vertices:
+at k=7, 7*8<=64, at k=8, 8*8<=128; for k>=9, k 2^ceil(log2 k)<2k^2
+and 2k^2<=2^{k-1} at 9 and thereafter. With h mandatory sites, if no
+interval covers two sites and each site has at least seven crossing arcs,
+then b<=product k_i, k=sum k_i, W<=b. Multiply the preceding one-site
+inequalities, using ceil(log2 product k_i)<=sum ceil(log2 k_i).
+Each conditional family may retain arbitrarily many zero-weight intervals.
+
+The opposite, thin extreme for a single mandatory site has a direct
+exchange. Suppose the fixed chain is live (each step is an ancestor of the
+endpoint) and contains just one mandatory site t. If its major parent has
+index p<t-1, the two crossing arcs at t go back no further forward than
+p. The bypassed last value a_{t-1} must therefore have an exterior use,
+so k>=3. If k=3, this is the only exterior use of the entire bypassed
+block a_{p+1},...,a_{t-1}. It occurs as a_r=a_{r-1}+a_{t-1}, r>t.
+Each step of that block is star and satisfies a_{i-1}>=a_p and
+a_i<a_t<=2a_p, so its side addend is strictly below a_p. Telescoping
+gives a_{t-1}=a_p+u_1+...+u_{t-1-p}, all u in the retained prefix.
+Delete that block and, at r, add a_p and the u's in succession to the
+current top. These new intermediate values lie strictly between a_{r-1}
+and a_r. The step making a_t now follows a_p and hence is star. The new
+chain has the same length and all steps are star. This exchange and the
+large-k estimate leave k=4,5,6. The companion proof in six-crossings.md
+settles k=6. Non-live vertices can first be discarded, and in an
+optimal chain all selected parent assignments are live.
+
+One illustration with k=7 is 1,2,4,8,9,12,21,30,39,48,57, where the
+five steps after 12 all add 9. Exactly the two edges out of step 12 and
+the five later edges to 9 cross the mandatory site. A family with unbounded
+additional length follows by appending ordinary doublings. Multiple such
+blocks also compose by the usual concatenation of scaled addition chains.
+
+Optional strengthening. If several J leave the identical graph H_J on the
+same labeled vertices, collect their weights into Z=sum_J 2^{-w(J)}.
+For that group use v(Z) times the interval bound for the link because
+v(ZP)<=v(Z)v(P). This refinement is not used in the measurements below.
+
+3. Tests and limitations.
+
+Run python cover.py to reproduce the length-nine census with the Python
+standard library. For each prescribed value list first use a
+star representation at every possible step; otherwise choose the largest
+admissible major parent. The code independently traces the original
+backward paths, grouping by their crossing arc occurrences, and compares
+the sorted multiset of exact dyadic group masses against the interval-J
+calculation. It also checks their total against the actual endpoint.
+
+All strictly increasing addition chains through length 9 were generated,
+by trying every distinct sum of earlier entries greater than the latest.
+Only sequences of minimal length for their endpoint are counted below.
+Counts concern numerical sequences with the above canonical parents.
+
+ Length  Nonstar  Coarse test  Termwise T  T succeeds while raw rows exceed budget
+     5       1        0             1                    0
+     6       8        0             6                    1
+     7      59        9            49                   11
+     8     282       54           244                   83
+     9    1460      209           975                  422
+ Total    1810      272          1275                  517
+
+Example: 1,2,4,5,8,13,21 has six raw rows, but budget four. The conditional
+masses including their jump factors are 5/4,2,2 and give T=4. The small
+unclosed chain 1,2,3,6,7,12,19 has its three contributions 3/2,3/2,7/4;
+B=19/4 and T=8 while the budget is four. The actual endpoint has three
+ones. This is a failure of the certificate, not of the conjecture.
+
+The original study checked five endpoints with no optimal star chain using
+Crouton -a n s (s=4 for the first four and 3 for 16537). The checks below
+replay the 28 bundled chains for 12509. The four other rows are historical
+results from that separate enumeration. Sources for the
+nonstar status include Flammenkamp's Calculations on addition chains,
+https://wwwhomes.uni-bielefeld.de/achim/CalculationsOnAdditionChains.pdf .
+
+ Target    Obtained chains  Coarse test  Termwise T  Raw rows exceed budget
+ 12509           28             26          28                 12
+ 13207            8              8           8                  6
+ 13705            8              8           8                  4
+ 15473           44             42          44                 20
+ 16537            8              8           8                  4
+
+For 12509 one representative is 1,2,3,6,12,13,24,48,96,192,384,768,781,
+1562,3124,6248,12496,12509. It has d=12,h=1,k=b=4,A=13/8,B=12509/4096.
+Thus lambda(B)-lambda(A)=1, giving equality in the coarser test.
+These fixed-chain results are corroboration of a sufficient inequality;
+the general proof requires a new uniform way to treat small crossing
+families when the populations from different choices must carry together.
+
+4. Portable controls and combined tests.
+
+Run python check_controls.py to verify the bundled 28 records for 12509.
+Run python check_controls.py --depth 8 or --depth 9 --quick alongside the
+adjacent check_spines.py to reproduce these counts.
+All live strictly increasing parent-labelled nonstar graphs are included,
+without an optimality restriction, so this sample differs from section 3.
+At length 8: both proofs pass 28,630, only the extended spine proof passes
+4,497, only T passes 8, neither passes 0. All eight spine failures have
+endpoint 47 and T=6 versus budget 8. At length 9: T passes 414,387 of
+459,567 and the extended spine passes the other 45,180.
+
+The ungrouped T and the extended spine both fail on the fixed chain
+1,2,3,4,8,11,22,44,47,88,135,182,317. The step 4=2+2 bypasses 3,
+88=44+44 bypasses 47, and 182=135+47. The spine cost is 13 for length
+12 and T=20 exceeds 16. Grouping identical H_J improves T to 13.
+
+For the single-mandatory-site cases at length 9, grouping identical
+remaining H_J (or equal evaluated P(H_J) values, with the best of their
+certified budgets) closes 77,411/79,221 at k=4, 83,427/83,443 at k=5
+and 41,885/41,885 at k=6. This is only a finite observation. At length
+8 the corresponding results are 7,730/7,923, 6,273/6,275 and 2,025/2,025.
+The chain 1,2,3,6,7,12,19,26,33 at k=5 yields grouped bound 10, over
+the budget 8. Here 12=6+6 and each of 19,26,33 adds 7.
