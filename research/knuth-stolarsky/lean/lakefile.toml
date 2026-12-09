@@ -11,4 +11,6 @@ rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 name = "KSFormal"
 roots = ["KSFormal", "Endpoint", "StarPaths", "Blocks", "MarkedBranches", "DeletionLinks", "PortGeometry", "PrefixMass", "Propagation", "Roles", "Layouts", "Scalar", "ZeroPacking", "CommonGate", "HeavyRanks", "Absorption", "LayoutCoverage", "Rectangle", "MarkedRegression", "FactorMap", "FactorCover", "ZeroCore", "GraphRank", "ResidualBridge", "Grades", "Crossings",
          "GradeProduct", "GradeCounts", "Escape", "BinAdmission", "Admission", "AbsorbedMass", "WeightAdmission", "AnchorAdmission", "GraphWords", "ProperCuts", "TraceAdmission", "Coverage", "Simplicial",
-         "LayoutTerms", "LayoutLabels", "LayoutMass", "LayoutRows", "LayoutVerdict", "LayoutDescent", "LayoutStep", "LayoutExtremal", "LayoutExclusion", "OrdinaryCoverage", "OrdinarySplit", "LayoutMarginal", "OrdinaryMinimal", "OrdinaryPositive", "OrdinaryInterval", "StarInterval"]
+"LayoutTerms", "LayoutLabels", "LayoutMass", "LayoutRows", "LayoutVerdict", "LayoutDescent", "LayoutStep", "LayoutExtremal", "LayoutExclusion", "OrdinaryCoverage", "OrdinarySplit", "LayoutMarginal", "OrdinaryMinimal", "OrdinaryPositive", "OrdinaryInterval", "StarInterval",
+"MarkedLayoutStep", "MarkedMinimal", "MarkedPrefixCases", "MarkedVerdicts", "PhysicalReduction",
+         "MarkedUnary", "MarkedOwnership", "MarkedClass", "MarkedCoverage", "MarkedPositive", "MarkedInterval", "PhysicalCrossingBounds"]

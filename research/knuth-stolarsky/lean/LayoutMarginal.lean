@@ -1,7 +1,7 @@
-import LayoutMass
+import MarkedLayoutStep
 import Simplicial
 
-/-! Summing out labelled independent zero anchors in an ordinary weighted
+/-! Summing out labelled independent zero anchors in a weighted
 graph. For every available vertex list, an untouched anchor has two choices
 and a touched anchor has one. Shared anchor payments are counted once. -/
 namespace KS.LayoutMarginal
@@ -74,15 +74,11 @@ private theorem filter_sum (xs : List X) (p : X → Prop) [DecidablePred p] (f :
   | cons x xs ih => by_cases h : p x <;> simp [h,ih]
 
 private theorem integrated_sum (r : Rules V) (w : V → Nat) (as av : List V) (touch : V → V → Prop)
-    (e : Nat) (free : ∀ x∈av, ∀ y∈av, ¬r.requires x y) :
-    mass (integrated r w as touch) e av = ((families (ordinary r w) av).map
+    (e : Nat) :
+    mass (integrated r w as touch) e av = ((KS.MarkedLayoutStep.markedFamilies (ordinary r w) av).map
       (fun s => 2^(e-cost (integrated r w as touch) s))).sum := by
-  rw [families,filter_sum]; unfold mass
-  apply congrArg List.sum; apply List.map_congr_left; intro s hs
-  have h : relaxed (integrated r w as touch) av s ↔ Independent (ordinary r w) s := by
-    exact ⟨And.left,fun independent => ⟨independent,fun x hx y hy rq =>
-      False.elim (free _ ((sublist_of_choice hs).mem hx) _ hy rq)⟩⟩
-  simp only [term,h,KS.Propagation.units]
+  rw [KS.MarkedLayoutStep.markedFamilies,filter_sum]; unfold mass
+  rfl
 
 private theorem scale_sum (xs : List X) (f : X → Nat) (k : Nat) :
     (xs.map (fun x => k*f x)).sum = k*(xs.map f).sum := by
@@ -93,14 +89,14 @@ private theorem scale_sum (xs : List X) (f : X → Nat) (k : Nat) :
 /-- On a shared sufficiently fine dyadic scale, summing out every labelled
 zero anchor divides the mass by exactly two per anchor. The incidence test
 only needs to be correct on the available/anchor pairs. -/
-theorem marginal (r : Rules V) (w : V → Nat) (as av : List V) (touch : V → V → Prop)
+theorem marginal_marked (r : Rules V) (w : V → Nat) (as av : List V) (touch : V → V → Prop)
     (e : Nat) (fits : cost (integrated r w as touch) av ≤ e)
     (zero : ∀ a∈as, w a=0) (ind : Independent (ordinary r w) as)
     (inc : ∀ x ∈ av, ∀ a ∈ as, touch x a ↔ r.conflict x a)
-    (free : ∀ x∈av++as, ∀ y∈av++as, ¬r.requires x y) :
+    (silent : KS.MarkedLayoutStep.SilentResidual (ordinary r w) av as) :
     mass (ordinary r w) e (av++as) = 2^as.length * mass (integrated r w as touch) e av := by
-  rw [mass_decomposes (ordinary r w) av as e (zero_ordinary r w as zero) free,
-      integrated_sum r w as av touch e (fun x hx y hy => free _ (List.mem_append_left _ hx) _ (List.mem_append_left _ hy)),
+  rw [KS.MarkedLayoutStep.mass_decomposes (ordinary r w) av as e (zero_ordinary r w as zero) silent,
+      integrated_sum r w as av touch e,
       ←scale_sum]
   apply congrArg List.sum; apply List.map_congr_left; intro s hs
   have sub := sublist_of_choice (List.mem_filter.mp hs).1
@@ -114,10 +110,10 @@ theorem marginal (r : Rules V) (w : V → Nat) (as av : List V) (touch : V → V
 /-- On each graph's own integral grid the surviving factor counts only
 anchors that are untouched by the whole available set. In particular the
 two numerators have identical binary population for every subfamily. -/
-theorem marginal_tight (r : Rules V) (w : V → Nat) (as av : List V) (touch : V → V → Prop)
+theorem marginal_tight_marked (r : Rules V) (w : V → Nat) (as av : List V) (touch : V → V → Prop)
     (zero : ∀ a∈as, w a=0) (ind : Independent (ordinary r w) as)
     (inc : ∀ x ∈ av, ∀ a ∈ as, touch x a ↔ r.conflict x a)
-    (free : ∀ x∈av++as, ∀ y∈av++as, ¬r.requires x y) :
+    (silent : KS.MarkedLayoutStep.SilentResidual (ordinary r w) av as) :
     tightMass (ordinary r w) (av++as) =
       2^(as.length-number (hit (integrated r w as touch) av) as) * tightMass (integrated r w as touch) av := by
   let natural := ordinary r w
@@ -128,7 +124,7 @@ theorem marginal_tight (r : Rules V) (w : V → Nat) (as av : List V) (touch : V
     simpa [natural,ordinary,cost,number] using (show (av.map w).sum + (as.map w).sum =
       (av.map w).sum from by simpa [ordinary,cost,number] using congrArg ((av.map w).sum + ·) z)
   have lattice : cost natural (av++as)+h=cost g av := by rw [raw]; rfl
-  have exact_ := marginal r w as av touch (cost g av) (Nat.le_refl _) zero ind inc free
+  have exact_ := marginal_marked r w as av touch (cost g av) (Nat.le_refl _) zero ind inc silent
   have scale := mass_scale natural (av++as) (B:=cost natural (av++as)) h (Nat.le_refl _)
   rw [lattice] at scale
   change mass natural (cost g av) (av++as) = 2^as.length*tightMass g av at exact_
@@ -141,13 +137,13 @@ theorem marginal_tight (r : Rules V) (w : V → Nat) (as av : List V) (touch : V
     _ = (2^(as.length-h)*2^h)*tightMass g av := exact_
     _ = _ := by ac_rfl
 
-theorem marginal_population (r : Rules V) (w : V → Nat) (as av : List V) (touch : V → V → Prop)
+theorem marginal_population_marked (r : Rules V) (w : V → Nat) (as av : List V) (touch : V → V → Prop)
     (zero : ∀ a∈as, w a=0) (ind : Independent (ordinary r w) as)
     (inc : ∀ x ∈ av, ∀ a ∈ as, touch x a ↔ r.conflict x a)
-    (free : ∀ x∈av++as, ∀ y∈av++as, ¬r.requires x y) :
+    (silent : KS.MarkedLayoutStep.SilentResidual (ordinary r w) av as) :
     Propagation.population (tightMass (ordinary r w) (av++as)) =
       Propagation.population (tightMass (integrated r w as touch) av) := by
-  rw [marginal_tight r w as av touch zero ind inc free,Propagation.population_scale]
+  rw [marginal_tight_marked r w as av touch zero ind inc silent,Propagation.population_scale]
 
 private theorem common_threshold (r : Rules V) (w : V → Nat) (as av : List V) (touch : V → V → Prop)
     (zero : ∀ a∈as, w a=0) (c : Nat) :
@@ -162,13 +158,13 @@ private theorem common_threshold (r : Rules V) (w : V → Nat) (as av : List V) 
 /-- A single threshold comparison transfers on every proper subfamily, with
 its own tight scale. This statement also transfers strict non-entry by
 negating the equivalence. -/
-theorem binade_enters_iff (r : Rules V) (w : V → Nat) (as av : List V) (touch : V → V → Prop)
+theorem binade_enters_iff_marked (r : Rules V) (w : V → Nat) (as av : List V) (touch : V → V → Prop)
     (zero : ∀ a∈as, w a=0) (ind : Independent (ordinary r w) as)
     (inc : ∀ x ∈ av, ∀ a ∈ as, touch x a ↔ r.conflict x a)
-    (free : ∀ x∈av++as, ∀ y∈av++as, ¬r.requires x y) (c : Nat) :
+    (silent : KS.MarkedLayoutStep.SilentResidual (ordinary r w) av as) (c : Nat) :
     2^(cost (ordinary r w) (av++as)+as.length+c) ≤ tightMass (ordinary r w) (av++as) ↔
     2^(cost (integrated r w as touch) av+c) ≤ tightMass (integrated r w as touch) av := by
-  rw [common_threshold r w as av touch zero c,marginal_tight r w as av touch zero ind inc free]
+  rw [common_threshold r w as av touch zero c,marginal_tight_marked r w as av touch zero ind inc silent]
   exact Nat.mul_le_mul_left_iff (Nat.two_pow_pos _)
 
 private theorem unit_mass (g : Graph V A) (av : List V) :
@@ -196,10 +192,10 @@ private theorem unit_mass (g : Graph V A) (av : List V) :
 /-- The original binade parameter splits as one per anchor plus a
 nonnegative normalized binade. Both the upper and lower endpoints, and
 the strict population violation, transfer to the reduced graph. -/
-theorem violation_descends (r : Rules V) (w : V → Nat) (as av : List V) (touch : V → V → Prop)
+theorem violation_descends_marked (r : Rules V) (w : V → Nat) (as av : List V) (touch : V → V → Prop)
     (zero : ∀ a∈as, w a=0) (ind : Independent (ordinary r w) as)
     (inc : ∀ x ∈ av, ∀ a ∈ as, touch x a ↔ r.conflict x a)
-    (free : ∀ x∈av++as, ∀ y∈av++as, ¬r.requires x y)
+    (silent : KS.MarkedLayoutStep.SilentResidual (ordinary r w) av as)
     (d : Nat) (lo : 2^(cost (ordinary r w) (av++as)+d) ≤ tightMass (ordinary r w) (av++as))
     (hi : tightMass (ordinary r w) (av++as) < 2^(cost (ordinary r w) (av++as)+d+1))
     (viol : 2^(av.length+as.length) < Propagation.population (tightMass (ordinary r w) (av++as))*2^d) :
@@ -207,7 +203,7 @@ theorem violation_descends (r : Rules V) (w : V → Nat) (as av : List V) (touch
       tightMass (integrated r w as touch) av < 2^(cost (integrated r w as touch) av+c+1) ∧
       2^av.length < Propagation.population (tightMass (integrated r w as touch) av)*2^c := by
   let g := integrated r w as touch
-  have compare := binade_enters_iff r w as av touch zero ind inc free
+  have compare := binade_enters_iff_marked r w as av touch zero ind inc silent
   have base := (compare 0).mpr (by simpa using unit_mass g av)
   have room : as.length ≤ d := by
     apply Classical.byContradiction; intro lack
@@ -222,9 +218,60 @@ theorem violation_descends (r : Rules V) (w : V → Nat) (as av : List V) (touch
     have := (compare (c+1)).mpr (by simpa only [Nat.add_assoc] using crosses)
     rw [eq] at hi
     simp only [Nat.add_assoc] at hi this; omega
-  · rw [Nat.pow_add,eq,Nat.pow_add,marginal_population r w as av touch zero ind inc free] at viol
+  · rw [Nat.pow_add,eq,Nat.pow_add,marginal_population_marked r w as av touch zero ind inc silent] at viol
     apply Nat.lt_of_mul_lt_mul_right (a:=2^as.length)
     simpa only [Nat.mul_assoc,Nat.mul_comm,Nat.mul_left_comm] using viol
+
+/-- The ordinary specializations retain their original public signatures. -/
+private theorem silent_of_free (r : Rules V) (w : V → Nat) (av as : List V)
+    (h : ∀ x∈av++as, ∀ y∈av++as, ¬r.requires x y) :
+    KS.MarkedLayoutStep.SilentResidual (ordinary r w) av as := by
+  intro x hx y hy
+  exact ⟨h x (List.mem_append_right _ hx) y hy, h y hy x (List.mem_append_right _ hx)⟩
+
+theorem marginal (r : Rules V) (w : V → Nat) (as av : List V) (touch : V → V → Prop)
+    (e : Nat) (fits : cost (integrated r w as touch) av ≤ e)
+    (zero : ∀ a∈as, w a=0) (ind : Independent (ordinary r w) as)
+    (inc : ∀ x ∈ av, ∀ a ∈ as, touch x a ↔ r.conflict x a)
+    (free : ∀ x∈av++as, ∀ y∈av++as, ¬r.requires x y) :
+    mass (ordinary r w) e (av++as) = 2^as.length * mass (integrated r w as touch) e av :=
+  marginal_marked r w as av touch e fits zero ind inc (silent_of_free r w av as free)
+
+theorem marginal_tight (r : Rules V) (w : V → Nat) (as av : List V) (touch : V → V → Prop)
+    (zero : ∀ a∈as, w a=0) (ind : Independent (ordinary r w) as)
+    (inc : ∀ x ∈ av, ∀ a ∈ as, touch x a ↔ r.conflict x a)
+    (free : ∀ x∈av++as, ∀ y∈av++as, ¬r.requires x y) :
+    tightMass (ordinary r w) (av++as) =
+      2^(as.length-number (hit (integrated r w as touch) av) as) * tightMass (integrated r w as touch) av :=
+  marginal_tight_marked r w as av touch zero ind inc (silent_of_free r w av as free)
+
+theorem marginal_population (r : Rules V) (w : V → Nat) (as av : List V) (touch : V → V → Prop)
+    (zero : ∀ a∈as, w a=0) (ind : Independent (ordinary r w) as)
+    (inc : ∀ x ∈ av, ∀ a ∈ as, touch x a ↔ r.conflict x a)
+    (free : ∀ x∈av++as, ∀ y∈av++as, ¬r.requires x y) :
+    Propagation.population (tightMass (ordinary r w) (av++as)) =
+      Propagation.population (tightMass (integrated r w as touch) av) :=
+  marginal_population_marked r w as av touch zero ind inc (silent_of_free r w av as free)
+
+theorem binade_enters_iff (r : Rules V) (w : V → Nat) (as av : List V) (touch : V → V → Prop)
+    (zero : ∀ a∈as, w a=0) (ind : Independent (ordinary r w) as)
+    (inc : ∀ x ∈ av, ∀ a ∈ as, touch x a ↔ r.conflict x a)
+    (free : ∀ x∈av++as, ∀ y∈av++as, ¬r.requires x y) (c : Nat) :
+    2^(cost (ordinary r w) (av++as)+as.length+c) ≤ tightMass (ordinary r w) (av++as) ↔
+    2^(cost (integrated r w as touch) av+c) ≤ tightMass (integrated r w as touch) av :=
+  binade_enters_iff_marked r w as av touch zero ind inc (silent_of_free r w av as free) c
+
+theorem violation_descends (r : Rules V) (w : V → Nat) (as av : List V) (touch : V → V → Prop)
+    (zero : ∀ a∈as, w a=0) (ind : Independent (ordinary r w) as)
+    (inc : ∀ x ∈ av, ∀ a ∈ as, touch x a ↔ r.conflict x a)
+    (free : ∀ x∈av++as, ∀ y∈av++as, ¬r.requires x y)
+    (d : Nat) (lo : 2^(cost (ordinary r w) (av++as)+d) ≤ tightMass (ordinary r w) (av++as))
+    (hi : tightMass (ordinary r w) (av++as) < 2^(cost (ordinary r w) (av++as)+d+1))
+    (viol : 2^(av.length+as.length) < Propagation.population (tightMass (ordinary r w) (av++as))*2^d) :
+    ∃ c, d=as.length+c ∧ 2^(cost (integrated r w as touch) av+c) ≤ tightMass (integrated r w as touch) av ∧
+      tightMass (integrated r w as touch) av < 2^(cost (integrated r w as touch) av+c+1) ∧
+      2^av.length < Propagation.population (tightMass (integrated r w as touch) av)*2^c :=
+  violation_descends_marked r w as av touch zero ind inc (silent_of_free r w av as free) d lo hi viol
 
 end
 end KS.LayoutMarginal

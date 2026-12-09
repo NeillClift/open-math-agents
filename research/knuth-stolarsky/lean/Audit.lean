@@ -64,3 +64,10 @@ import KSFormal
 #print axioms KS.StarInterval.star_population
 #print axioms KS.StarInterval.star_logarithmic
 #print axioms KS.StarInterval.site_of_star_no_longer
+#print axioms KS.MarkedLayoutStep.terms_insert
+#print axioms KS.LayoutMarginal.violation_descends_marked
+#print axioms KS.MarkedMinimal.proper_tight
+#print axioms KS.MarkedUnary.seeded_role
+#print axioms KS.MarkedInterval.population_bound
+#print axioms KS.PhysicalReduction.single_use_logarithmic
+#print axioms KS.PhysicalCrossingBounds.seven_crossings

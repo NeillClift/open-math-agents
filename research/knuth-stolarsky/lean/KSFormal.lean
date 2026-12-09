@@ -52,6 +52,9 @@ import OrdinaryMinimal
 import OrdinaryPositive
 import OrdinaryInterval
 import StarInterval
+import MarkedInterval
+import PhysicalReduction
+import PhysicalCrossingBounds
 
 /-! Checked components of the proposed Knuth–Stolarsky proof.
 See README.md for the hypotheses and the remaining mathematical steps. -/
