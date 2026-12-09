@@ -3277,5 +3277,1545 @@ The one-addition construction bound has been verified for every residual prefix 
 The one-addition case remains open. The full hypotheses, labelled controls and the nearby-operand exchange are in one-side-growth.md and prefix-reduction.md. These deductions use the earlier one-site and serial construction results and their computer-assisted premises.
 \end_layout
 
+\begin_layout Section*
+Backward descent with two live values
+\end_layout
+
+\begin_layout Standard
+In the normalized one-addition case 
+\begin_inset Formula $u=w+t$
+\end_inset
+
+, the construction bound holds whenever 
+\begin_inset Formula $h\ge2$
+\end_inset
+
+. Here 
+\begin_inset Formula $h$
+\end_inset
+
+ counts the doublings after 
+\begin_inset Formula $2P$
+\end_inset
+
+ and before the first addition using the saved 
+\begin_inset Formula $S=P+u$
+\end_inset
+
+. The prefix and the rest of the suffix have arbitrary lengths. This deduction uses the one-nonstar and serial construction results with their stated dependencies. The backward descent itself needs no finite enumeration. The remaining case has 
+\begin_inset Formula $h=1$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Start with the two actual inputs 
+\begin_inset Formula $(x,y)=(w,t)$
+\end_inset
+
+. If 
+\begin_inset Formula $w$
+\end_inset
+
+ has original index 
+\begin_inset Formula $i$
+\end_inset
+
+ and 
+\begin_inset Formula $x$
+\end_inset
+
+ now has index 
+\begin_inset Formula $j$
+\end_inset
+
+, write 
+\begin_inset Formula $s=i-j$
+\end_inset
+
+ and let 
+\begin_inset Formula $d$
+\end_inset
+
+ count the additions from 
+\begin_inset Formula $y$
+\end_inset
+
+ to 
+\begin_inset Formula $x$
+\end_inset
+
+. Maintain the two rows 
+\begin_inset Formula $U=Ax+By$
+\end_inset
+
+ and 
+\begin_inset Formula $u=Cx+Ey$
+\end_inset
+
+. Initially the rows are 
+\begin_inset Formula $(2,1)$
+\end_inset
+
+ and 
+\begin_inset Formula $(1,1)$
+\end_inset
+
+, and the earlier argument gives 
+\begin_inset Formula $d\ge h$
+\end_inset
+
+. Keep the original 
+\begin_inset Formula $K=2^{\lambda(n)-(e+h+m+2)}$
+\end_inset
+
+, 
+\begin_inset Formula $Y=2^{i+g}/K$
+\end_inset
+
+ and budget 
+\begin_inset Formula $16Y$
+\end_inset
+
+. Failure of the earlier bound gives 
+\begin_inset Formula $UQ>(2-2^{-h})K$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The row coefficients maintain 
+\begin_inset Formula $1/2\le B/A\le2/3$
+\end_inset
+
+, 
+\begin_inset Formula $A/2\le C\le A$
+\end_inset
+
+, 
+\begin_inset Formula $B/2\le E\le B$
+\end_inset
+
+. Their star construction lengths are at most 
+\begin_inset Formula $s+1,s,s,s-1$
+\end_inset
+
+ for 
+\begin_inset Formula $A,B,C,E$
+\end_inset
+
+, respectively, except that initially 
+\begin_inset Formula $E=B=1$
+\end_inset
+
+. To obtain these constructions project the already removed part separately on inputs 
+\begin_inset Formula $(1,0)$
+\end_inset
+
+ and 
+\begin_inset Formula $(0,1)$
+\end_inset
+
+. Each removed block first makes 
+\begin_inset Formula $z+v$
+\end_inset
+
+, adds 
+\begin_inset Formula $z$
+\end_inset
+
+, then doubles. With inputs 
+\begin_inset Formula $(1,0)$
+\end_inset
+
+ the first copy of 1 contracts; with 
+\begin_inset Formula $(0,1)$
+\end_inset
+
+ the first two copies contract. Stop one gate earlier to compute the coefficient of 
+\begin_inset Formula $u$
+\end_inset
+
+ instead of 
+\begin_inset Formula $U$
+\end_inset
+
+. These are actual constructions of the coefficients. Appending their star chains and those for 
+\begin_inset Formula $Q$
+\end_inset
+
+ or 
+\begin_inset Formula $F$
+\end_inset
+
+ after an earlier prefix bounds the population of each resulting product. A one-binade drop for 
+\begin_inset Formula $C$
+\end_inset
+
+ or 
+\begin_inset Formula $E$
+\end_inset
+
+ is paid for by a saved gate, as is the possible drop from 
+\begin_inset Formula $Q$
+\end_inset
+
+ to 
+\begin_inset Formula $F$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The high mass gives 
+\begin_inset Formula $AxQ>K$
+\end_inset
+
+ since 
+\begin_inset Formula $y<x$
+\end_inset
+
+ and 
+\begin_inset Formula $1+B/A\le5/3<7/4$
+\end_inset
+
+. If 
+\begin_inset Formula $2^d ByQ\ge K$
+\end_inset
+
+, the products involving 
+\begin_inset Formula $Ax,Cx$
+\end_inset
+
+ cost at most 
+\begin_inset Formula $2Y$
+\end_inset
+
+ each, and those involving 
+\begin_inset Formula $By,Ey$
+\end_inset
+
+ cost at most 
+\begin_inset Formula $Y$
+\end_inset
+
+ each. There are three shifted terms from 
+\begin_inset Formula $U$
+\end_inset
+
+ and two from 
+\begin_inset Formula $u$
+\end_inset
+
+, so 
+\begin_inset Formula $15Y$
+\end_inset
+
+ suffices. Otherwise subtraction of 
+\begin_inset Formula $ByQ$
+\end_inset
+
+ from the high mass yields
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Formula \[\frac{x}{2^d y}>(2-2^{-h}-2^{-d})\frac{B}{A}\ge\frac34.\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+A departure from doubling after the first step would give growth of at most three over a two-step window and make this ratio at most 
+\begin_inset Formula $3/4$
+\end_inset
+
+. Pure doubling from 
+\begin_inset Formula $y$
+\end_inset
+
+ gives a serial cut. If the first addition omits 
+\begin_inset Formula $y$
+\end_inset
+
+, move the bypassed star block to its single later use at 
+\begin_inset Formula $x+y$
+\end_inset
+
+, retaining both 
+\begin_inset Formula $x$
+\end_inset
+
+ and 
+\begin_inset Formula $x+y$
+\end_inset
+
+; this removes the earlier missing predecessor. Otherwise 
+\begin_inset Formula $x=2^{d-1}(y+z)$
+\end_inset
+
+ for an earlier 
+\begin_inset Formula $z<y$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Set 
+\begin_inset Formula $J=2^{d-1}A+B$
+\end_inset
+
+. From 
+\begin_inset Formula $U=Jy+2^{d-1}Az$
+\end_inset
+
+, 
+\begin_inset Formula $UQ>(2-2^{-h})K$
+\end_inset
+
+ and 
+\begin_inset Formula $2^dByQ<K$
+\end_inset
+
+, we get 
+\begin_inset Formula $2^{d-1}AzQ>(2-2^{-h}-A/(2B)-2^{-d})K\ge K/2$
+\end_inset
+
+. If 
+\begin_inset Formula $b$
+\end_inset
+
+ is the distance from 
+\begin_inset Formula $z$
+\end_inset
+
+ to 
+\begin_inset Formula $y$
+\end_inset
+
+, the 
+\begin_inset Formula $Az,Cz$
+\end_inset
+
+ products cost at most 
+\begin_inset Formula $2^{1-b}Y$
+\end_inset
+
+. To build 
+\begin_inset Formula $J$
+\end_inset
+
+, double to 
+\begin_inset Formula $2^{d-1}$
+\end_inset
+
+ and replay the removed gates on inputs 
+\begin_inset Formula $(2^{d-1},1)$
+\end_inset
+
+, and stop a gate sooner for 
+\begin_inset Formula $2^{d-1}C+E$
+\end_inset
+
+. Thus 
+\begin_inset Formula $JyQ\ge K$
+\end_inset
+
+ would again give a total at most 
+\begin_inset Formula $15Y$
+\end_inset
+
+. In the remaining case 
+\begin_inset Formula $JyQ<K$
+\end_inset
+
+, so
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Formula \[\frac{z}{y}>(1-2^{-h})\frac{J}{2^{d-1}A}>1-2^{-h}.\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Now 
+\begin_inset Formula $y<2z$
+\end_inset
+
+. By liveness the intervening entries lie on a single path to 
+\begin_inset Formula $y$
+\end_inset
+
+; no later gate uses any of them except through 
+\begin_inset Formula $y$
+\end_inset
+
+. The existing spine exchange removes an earlier missing predecessor at its entrance. Otherwise 
+\begin_inset Formula $y=z+v_1+\cdots+v_b$
+\end_inset
+
+, with each increment strictly earlier than 
+\begin_inset Formula $z$
+\end_inset
+
+. From 
+\begin_inset Formula $2^{d-1}AzQ>K/2$
+\end_inset
+
+ and 
+\begin_inset Formula $B\ge A/2$
+\end_inset
+
+, the product of any of 
+\begin_inset Formula $A,B,C,E$
+\end_inset
+
+ with 
+\begin_inset Formula $z$
+\end_inset
+
+ and 
+\begin_inset Formula $Q$
+\end_inset
+
+ or 
+\begin_inset Formula $F$
+\end_inset
+
+ costs at most 
+\begin_inset Formula $2^{1-b}Y$
+\end_inset
+
+. The same cap applies to each earlier 
+\begin_inset Formula $v_a$
+\end_inset
+
+ by chronological growth. Expand 
+\begin_inset Formula $U=2^{d-1}A(2z+\sum v_a)+B(z+\sum v_a)$
+\end_inset
+
+ and use the analogous row for 
+\begin_inset Formula $u$
+\end_inset
+
+. Each of the five shifted contributions costs at most 
+\begin_inset Formula $2(b+1)2^{1-b}Y$
+\end_inset
+
+. For 
+\begin_inset Formula $b\ge2$
+\end_inset
+
+ their total is at most 
+\begin_inset Formula $15Y$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Only 
+\begin_inset Formula $b=1$
+\end_inset
+
+ remains. Write 
+\begin_inset Formula $y=z+v$
+\end_inset
+
+. The strict bound on 
+\begin_inset Formula $z/y$
+\end_inset
+
+ gives 
+\begin_inset Formula $v/z<1/(2^h-1)$
+\end_inset
+
+, so the number of additions from 
+\begin_inset Formula $v$
+\end_inset
+
+ to 
+\begin_inset Formula $z$
+\end_inset
+
+ is at least 
+\begin_inset Formula $h$
+\end_inset
+
+. Move the cut to 
+\begin_inset Formula $(z,v)$
+\end_inset
+
+. Its first row is 
+\begin_inset Formula $(2^dA+B,2^{d-1}A+B)$
+\end_inset
+
+; the second is the identical update applied to 
+\begin_inset Formula $(C,E)$
+\end_inset
+
+. Positivity preserves the componentwise bounds, and the new first-row ratio lies between 
+\begin_inset Formula $1/2$
+\end_inset
+
+ and 
+\begin_inset Formula $2/3$
+\end_inset
+
+. These are exactly the blocks used in the coefficient constructions above. The index of the larger input decreases by 
+\begin_inset Formula $d+1$
+\end_inset
+
+ while 
+\begin_inset Formula $K,Y$
+\end_inset
+
+ stay fixed. An unresolved chain would continue strictly decreasing that nonnegative index. This proves the asserted result for 
+\begin_inset Formula $h\ge2$
+\end_inset
+
+. At 
+\begin_inset Formula $h=1$
+\end_inset
+
+ the growth ratio need no longer exceed 
+\begin_inset Formula $3/4$
+\end_inset
+
+, and the bound on 
+\begin_inset Formula $2^{d-1}AzQ$
+\end_inset
+
+ can fall below 
+\begin_inset Formula $K/2$
+\end_inset
+
+. The inequalities and exchanges are detailed in descent.md.
+\end_layout
+
+\begin_layout Standard
+The same descent covers 
+\begin_inset Formula $h=1$
+\end_inset
+
+ whenever 
+\begin_inset Formula $UQ\ge7K/4$
+\end_inset
+
+. For 
+\begin_inset Formula $d\ge2$
+\end_inset
+
+ the preceding strict inequalities still follow from 
+\begin_inset Formula $2^dByQ<K$
+\end_inset
+
+ and 
+\begin_inset Formula $JyQ<K$
+\end_inset
+
+, including at equality 
+\begin_inset Formula $UQ=7K/4$
+\end_inset
+
+. The resulting new distance is at least two. For 
+\begin_inset Formula $d=1$
+\end_inset
+
+, a doubling or a gate bypassing 
+\begin_inset Formula $y$
+\end_inset
+
+ closes as before. Otherwise 
+\begin_inset Formula $x=y+z$
+\end_inset
+
+. Use 
+\begin_inset Formula $(y,z)$
+\end_inset
+
+ as the next pair, changing 
+\begin_inset Formula $(A,B)$
+\end_inset
+
+ to 
+\begin_inset Formula $(A+B,A)$
+\end_inset
+
+ and changing 
+\begin_inset Formula $(C,E)$
+\end_inset
+
+ in the same way. The first-row ratio stays between 
+\begin_inset Formula $3/5$
+\end_inset
+
+ and 
+\begin_inset Formula $2/3$
+\end_inset
+
+. Projecting the first single gate onto the larger input gives a copy; projecting it onto the smaller one gives a copy followed by a second copy at the next gate. Thus the column lengths survive the mix of single gates and longer blocks. The upper index still decreases. A residual normalized suffix must consequently satisfy 
+\begin_inset Formula $h=1$
+\end_inset
+
+ and 
+\begin_inset Formula $3K/2<UQ<7K/4$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+A shorter calculation for 
+\begin_inset Formula $h=1$
+\end_inset
+
+ gives a sharper bound. The two leading shifts combine to give 
+\begin_inset Formula $n=2^{e+m}(5UQ)+2^eUF+2^m uQ+uF$
+\end_inset
+
+. If 
+\begin_inset Formula $UQ\ge8K/5$
+\end_inset
+
+ then 
+\begin_inset Formula $5UQ\ge8K$
+\end_inset
+
+. Building 5 costs three star steps, so the population of 
+\begin_inset Formula $5UQ$
+\end_inset
+
+ is at most 
+\begin_inset Formula $4Y$
+\end_inset
+
+. The term 
+\begin_inset Formula $UF$
+\end_inset
+
+ costs at most 
+\begin_inset Formula $4Y$
+\end_inset
+
+ as above; since 
+\begin_inset Formula $uQ>3K/4$
+\end_inset
+
+ the same cap holds for 
+\begin_inset Formula $uQ$
+\end_inset
+
+ and 
+\begin_inset Formula $uF$
+\end_inset
+
+. Thus the four terms fit exactly. The outstanding range is 
+\begin_inset Formula $h=1$
+\end_inset
+
+ and 
+\begin_inset Formula $3K/2<UQ<8K/5$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Within this band, a return with 
+\begin_inset Formula $UF\ge K$
+\end_inset
+
+ is covered: the saved gate in the construction of 
+\begin_inset Formula $F$
+\end_inset
+
+ gives the four caps 
+\begin_inset Formula $8Y,2Y,4Y,2Y$
+\end_inset
+
+. If 
+\begin_inset Formula $e=m$
+\end_inset
+
+, group the middle terms as 
+\begin_inset Formula $2^e Z$
+\end_inset
+
+ with 
+\begin_inset Formula $Z=UF+uQ$
+\end_inset
+
+. Build 
+\begin_inset Formula $U+u$
+\end_inset
+
+ after 
+\begin_inset Formula $U$
+\end_inset
+
+ and replay the terminal gates on 
+\begin_inset Formula $U+u,u$
+\end_inset
+
+, giving 
+\begin_inset Formula $Z$
+\end_inset
+
+ in at most 
+\begin_inset Formula $i+3+g$
+\end_inset
+
+ additions. Then 
+\begin_inset Formula $Z\ge2K$
+\end_inset
+
+ suffices. In particular every 
+\begin_inset Formula $e=m$
+\end_inset
+
+ case without a return closes because 
+\begin_inset Formula $F=Q$
+\end_inset
+
+ and 
+\begin_inset Formula $(U+u)Q>9K/4$
+\end_inset
+
+. For either return choice, the carry into the top bit also suffices when 
+\begin_inset Formula $\min(e,m)+2\ge4Y$
+\end_inset
+
+. The grouped and carry calculations are in gemini-review.md.
+\end_layout
+
+\begin_layout Standard
+One further test uses the two adjacent live values when 
+\begin_inset Formula $h=1$
+\end_inset
+
+ and 
+\begin_inset Formula $w=t+y$
+\end_inset
+
+ immediately follows 
+\begin_inset Formula $t$
+\end_inset
+
+. Write 
+\begin_inset Formula $n=wG+tC=t(G+C)+yG$
+\end_inset
+
+ with 
+\begin_inset Formula $G=2B+s'$
+\end_inset
+
+, 
+\begin_inset Formula $C=B+s'$
+\end_inset
+
+ and 
+\begin_inset Formula $B=2^e(2r'+s')$
+\end_inset
+
+ in terms of the suffix multiplicities 
+\begin_inset Formula $r',s'$
+\end_inset
+
+. Let 
+\begin_inset Formula $\Delta$
+\end_inset
+
+ be the distance from 
+\begin_inset Formula $y$
+\end_inset
+
+ to 
+\begin_inset Formula $t$
+\end_inset
+
+, with 
+\begin_inset Formula $y<t$
+\end_inset
+
+. The factors in the two summands have serial constructions giving total lengths 
+\begin_inset Formula $L-1$
+\end_inset
+
+ and 
+\begin_inset Formula $L-\Delta-2$
+\end_inset
+
+ respectively. If 
+\begin_inset Formula $\lambda(t(G+C))=\lambda(n)$
+\end_inset
+
+, the first term fits half the allowance. Also 
+\begin_inset Formula $t(G+C)<2^{\Delta+1}yG$
+\end_inset
+
+ by 
+\begin_inset Formula $t\le2^\Delta y$
+\end_inset
+
+ and 
+\begin_inset Formula $C<G$
+\end_inset
+
+; using that same binade equality gives the second half. The construction details and scope of this comparison are in gemini-review.md.
+\end_layout
+
+\begin_layout Section*
+The remaining suffix and the first missing predecessor
+\end_layout
+
+\begin_layout Standard
+Keep the normalized construction 
+\begin_inset Formula $u=w+t$
+\end_inset
+
+, 
+\begin_inset Formula $U=w+u$
+\end_inset
+
+, 
+\begin_inset Formula $P=2^eU$
+\end_inset
+
+, 
+\begin_inset Formula $S=P+u$
+\end_inset
+
+, followed by 
+\begin_inset Formula $2P$
+\end_inset
+
+ and its star suffix. The gate at 
+\begin_inset Formula $2P$
+\end_inset
+
+ is the second nonstar addition. Let the first occur at index 
+\begin_inset Formula $r$
+\end_inset
+
+, with larger parent 
+\begin_inset Formula $p=a_j$
+\end_inset
+
+ and other parent 
+\begin_inset Formula $q\le p$
+\end_inset
+
+. Let 
+\begin_inset Formula $b=r-j-1$
+\end_inset
+
+ count the entries lying strictly between 
+\begin_inset Formula $p$
+\end_inset
+
+ and this first nonstar gate. If 
+\begin_inset Formula $b\ge2$
+\end_inset
+
+, the construction satisfies 
+\begin_inset Formula $\nu(n)\le 2^{L-\lambda(n)}$
+\end_inset
+
+ for arbitrary prefix and suffix lengths. This uses the earlier one-nonstar construction result. Write 
+\begin_inset Formula $D_0=2^{L-\lambda(n)}$
+\end_inset
+
+ for the population allowance.
+\end_layout
+
+\begin_layout Standard
+To see why the two outputs matter, write 
+\begin_inset Formula $z_0=p$
+\end_inset
+
+ and let 
+\begin_inset Formula $z_1,\ldots,z_b$
+\end_inset
+
+ be the skipped entries. Each is 
+\begin_inset Formula $z_s=z_{s-1}+v_s$
+\end_inset
+
+, where 
+\begin_inset Formula $v_s=a_{l_s}<p$
+\end_inset
+
+, since 
+\begin_inset Formula $z_b<a_r=p+q\le2p$
+\end_inset
+
+. At the cut after 
+\begin_inset Formula $a_r$
+\end_inset
+
+, replace every 
+\begin_inset Formula $z_s$
+\end_inset
+
+ by 
+\begin_inset Formula $p$
+\end_inset
+
+, keeping the earlier inputs and 
+\begin_inset Formula $a_r$
+\end_inset
+
+. Replay every subsequent addition and call the result 
+\begin_inset Formula $n_*$
+\end_inset
+
+. For each 
+\begin_inset Formula $s$
+\end_inset
+
+, instead assign 1 to the cut inputs 
+\begin_inset Formula $z_s,\ldots,z_b$
+\end_inset
+
+ and 0 to all other cut inputs. Replaying gives a coefficient 
+\begin_inset Formula $c_s$
+\end_inset
+
+. These assignments reconstruct every original input at the cut. Linearity then reconstructs both 
+\begin_inset Formula $t,w$
+\end_inset
+
+ and gives
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Formula \[n=n_*+\sum_{s=1}^b v_s c_s.\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The base construction omits 
+\begin_inset Formula $b$
+\end_inset
+
+ gates. The gate 
+\begin_inset Formula $p+q$
+\end_inset
+
+ now follows 
+\begin_inset Formula $p$
+\end_inset
+
+, and only the addition 
+\begin_inset Formula $2P$
+\end_inset
+
+ can omit its predecessor. Every original value at the cut is strictly less than twice its base value, so 
+\begin_inset Formula $n<2n_*$
+\end_inset
+
+. The base costs at most 
+\begin_inset Formula $2^{1-b}D_0$
+\end_inset
+
+ in population.
+\end_layout
+
+\begin_layout Standard
+For 
+\begin_inset Formula $c_s>0$
+\end_inset
+
+ let 
+\begin_inset Formula $H$
+\end_inset
+
+ count later gates with at least one zero projected input. Start with a single 1; omit projected zeros and copies. Before the second nonstar addition, strict increases are star additions. At that exception 
+\begin_inset Formula $P'=2^e(w'+u')$
+\end_inset
+
+ and 
+\begin_inset Formula $S'=P'+u'$
+\end_inset
+
+, so 
+\begin_inset Formula $2P'>S'$
+\end_inset
+
+ when 
+\begin_inset Formula $P'>0$
+\end_inset
+
+; if 
+\begin_inset Formula $P'=0$
+\end_inset
+
+ all three are zero. Hence 
+\begin_inset Formula $c_s$
+\end_inset
+
+ has a construction with at most one missing predecessor and at most 
+\begin_inset Formula $L-r-H$
+\end_inset
+
+ additions. The prefix through 
+\begin_inset Formula $v_s$
+\end_inset
+
+ is star. In the replay, after 
+\begin_inset Formula $H'$
+\end_inset
+
+ zero-input gates every physical value is at most 
+\begin_inset Formula $2p\,2^{H'}\max(1,c')$
+\end_inset
+
+, where 
+\begin_inset Formula $c'$
+\end_inset
+
+ is its projected value. Initially all inputs are at most 
+\begin_inset Formula $2p$
+\end_inset
+
+; a gate with two positive projections adds the two bounds, and any other gate costs at most a factor of two. Thus 
+\begin_inset Formula $n\le 2^{1+j-l_s+H}v_s c_s$
+\end_inset
+
+. Applying the one-site result at length 
+\begin_inset Formula $l_s+L-r-H$
+\end_inset
+
+ gives each nonzero summand at most 
+\begin_inset Formula $2^{-b}D_0$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Adding the base and increments gives 
+\begin_inset Formula $(b+2)2^{-b}D_0\le D_0$
+\end_inset
+
+ as soon as 
+\begin_inset Formula $b\ge2$
+\end_inset
+
+. For 
+\begin_inset Formula $b=1$
+\end_inset
+
+ the same argument gives 
+\begin_inset Formula $3D_0/2$
+\end_inset
+
+. If the base stays in the endpoint binade its share drops to 
+\begin_inset Formula $D_0/2$
+\end_inset
+
+. If the base is in the preceding binade, adding 
+\begin_inset Formula $v_1c_1$
+\end_inset
+
+ forces at least 
+\begin_inset Formula $\lambda(n)-\lambda(v_1c_1)$
+\end_inset
+
+ carries. Either test may close a particular chain. The general one-skipped-entry case remains open. The complete proof and labelled checks are in suffix-layers.md.
+\end_layout
+
+\begin_layout Standard
+A related cut absorbs several nearby gates, including the first nonstar one. Choose indices 
+\begin_inset Formula $c\le j$
+\end_inset
+
+ and 
+\begin_inset Formula $r\le k\le i$
+\end_inset
+
+, where 
+\begin_inset Formula $i$
+\end_inset
+
+ is the index of 
+\begin_inset Formula $w$
+\end_inset
+
+. If 
+\begin_inset Formula $a_k\le2a_c$
+\end_inset
+
+ and 
+\begin_inset Formula $k-c\ge3$
+\end_inset
+
+, the construction is covered. At each gate in this range choose the chronological predecessor, except at 
+\begin_inset Formula $r$
+\end_inset
+
+, where we choose the larger parent 
+\begin_inset Formula $p$
+\end_inset
+
+. The other operand at every gate is an increment of size at most 
+\begin_inset Formula $a_c$
+\end_inset
+
+. Following the chosen parents back expresses each entry as 
+\begin_inset Formula $a_c$
+\end_inset
+
+ plus the increments on its path. Replace the 
+\begin_inset Formula $k-c$
+\end_inset
+
+ entries by 
+\begin_inset Formula $a_c$
+\end_inset
+
+ and project each labelled increment along the paths that use it. The base and each increment cost at most 
+\begin_inset Formula $2^{1-(k-c)}D_0$
+\end_inset
+
+; their total fits because 
+\begin_inset Formula $(k-c+1)2^{1-(k-c)}\le1$
+\end_inset
+
+. Thus when 
+\begin_inset Formula $b=1$
+\end_inset
+
+, a survivor requires 
+\begin_inset Formula $a_r>2a_{j-1}$
+\end_inset
+
+ if 
+\begin_inset Formula $j\ge1$
+\end_inset
+
+, and 
+\begin_inset Formula $a_{r+1}>2a_j$
+\end_inset
+
+ if 
+\begin_inset Formula $r+1\le i$
+\end_inset
+
+. Full details are in crowded-window.md.
+\end_layout
+
+\begin_layout Standard
+For a cut with just two live inputs there is also a direct matrix estimate. Suppose 
+\begin_inset Formula $x$
+\end_inset
+
+ is at index 
+\begin_inset Formula $l$
+\end_inset
+
+, 
+\begin_inset Formula $y<x$
+\end_inset
+
+ is earlier, and the following 
+\begin_inset Formula $k$
+\end_inset
+
+ additions give 
+\begin_inset Formula $w=ax+by$
+\end_inset
+
+ and 
+\begin_inset Formula $t=cx+dy$
+\end_inset
+
+ with nonnegative integer coefficients and 
+\begin_inset Formula $i=l+k$
+\end_inset
+
+. Each product of 
+\begin_inset Formula $x$
+\end_inset
+
+ or 
+\begin_inset Formula $y$
+\end_inset
+
+ with 
+\begin_inset Formula $Q$
+\end_inset
+
+ or 
+\begin_inset Formula $F$
+\end_inset
+
+ has population at most 
+\begin_inset Formula $M=2^{l+g-\lambda(xQ)}$
+\end_inset
+
+ by chronological growth and its scalar construction. Expand the three shifted occurrences of 
+\begin_inset Formula $U$
+\end_inset
+
+ and two of 
+\begin_inset Formula $u$
+\end_inset
+
+ using these products. In units of 
+\begin_inset Formula $M$
+\end_inset
+
+ their cost is at most
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Formula \[3\bigl(\nu(2a+c)+\nu(2b+d)\bigr)+2\bigl(\nu(a+c)+\nu(b+d)\bigr).\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Set 
+\begin_inset Formula $b_0=\lceil\log_2((22U+3u)/(16x))\rceil$
+\end_inset
+
+. The population allowance, also in units of 
+\begin_inset Formula $M$
+\end_inset
+
+, is at least 
+\begin_inset Formula $2^{k+5-b_0}$
+\end_inset
+
+. Comparing the two expressions can certify all continuations independently of the length before this cut.
+\end_layout
+
+\begin_layout Standard
+Three consecutive Fibonacci additions immediately before the boundary are enough: if the entries after 
+\begin_inset Formula $x$
+\end_inset
+
+ are 
+\begin_inset Formula $x+y$
+\end_inset
+
+, 
+\begin_inset Formula $t=2x+y$
+\end_inset
+
+, 
+\begin_inset Formula $w=3x+2y$
+\end_inset
+
+, then 
+\begin_inset Formula $U=8x+5y$
+\end_inset
+
+ and 
+\begin_inset Formula $u=5x+3y$
+\end_inset
+
+. For 
+\begin_inset Formula $h=1$
+\end_inset
+
+ use the four contributions with leading coefficient 
+\begin_inset Formula $5U$
+\end_inset
+
+. Put 
+\begin_inset Formula $T=2^{\lambda(xQ)}$
+\end_inset
+
+. When 
+\begin_inset Formula $K\le8T$
+\end_inset
+
+ the separate binary expansions cost at most 
+\begin_inset Formula $16M$
+\end_inset
+
+, which fits. The only larger possible binade has 
+\begin_inset Formula $K=16T$
+\end_inset
+
+. In that binade the size lower bound forces 
+\begin_inset Formula $yQ>T$
+\end_inset
+
+ and 
+\begin_inset Formula $5xQ\ge8T$
+\end_inset
+
+, improving the four 
+\begin_inset Formula $x$
+\end_inset
+
+ terms to 
+\begin_inset Formula $4M$
+\end_inset
+
+ in total. If 
+\begin_inset Formula $y$
+\end_inset
+
+ is at least two gates earlier each of the nine 
+\begin_inset Formula $y$
+\end_inset
+
+ terms costs at most 
+\begin_inset Formula $M/4$
+\end_inset
+
+. Otherwise 
+\begin_inset Formula $x$
+\end_inset
+
+ immediately follows 
+\begin_inset Formula $y$
+\end_inset
+
+ and the next alternatives are a fourth Fibonacci update, a serial doubling, or a star exchange at the first missing predecessor. The fourth-update coefficients cost at most 
+\begin_inset Formula $14M$
+\end_inset
+
+ in their own units against at least 
+\begin_inset Formula $16M$
+\end_inset
+
+. The exact bounds and the exchange are in suffix-fibonacci.md. Together with the descent this construction is covered for all 
+\begin_inset Formula $h\ge1$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+A second way to use the pair is to decompose its numerical values. Write the suffix as 
+\begin_inset Formula $N(w,t)=wG+tC$
+\end_inset
+
+, where 
+\begin_inset Formula $B=2^e(2r'+s')$
+\end_inset
+
+, 
+\begin_inset Formula $C=B+s'$
+\end_inset
+
+, 
+\begin_inset Formula $G=2B+s'$
+\end_inset
+
+ and 
+\begin_inset Formula $r',s'$
+\end_inset
+
+ are the suffix multiplicities of 
+\begin_inset Formula $2P,S$
+\end_inset
+
+. Then 
+\begin_inset Formula $47/25\le G/C<2$
+\end_inset
+
+. If 
+\begin_inset Formula $(w,t)=b_0(p_0,q_0)$
+\end_inset
+
+, build a shorter certified pair 
+\begin_inset Formula $(p_0,q_0)$
+\end_inset
+
+, replay the identical suffix and multiply by 
+\begin_inset Formula $b_0$
+\end_inset
+
+ using star additions after its endpoint. This is still a permitted final continuation. It suffices that the total number of additions through the smaller pair plus the star length of 
+\begin_inset Formula $b_0$
+\end_inset
+
+ is at most 
+\begin_inset Formula $i$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+More generally let 
+\begin_inset Formula $(w,t)=\sum_j b_j(p_j,q_j)$
+\end_inset
+
+ with positive pairs 
+\begin_inset Formula $p_j>q_j$
+\end_inset
+
+. Every summand produces 
+\begin_inset Formula $n_j=b_jN(p_j,q_j)$
+\end_inset
+
+ under the same suffix. Take a prefix through 
+\begin_inset Formula $(p_j,q_j)$
+\end_inset
+
+ certified for arbitrary terminal star continuations, of length 
+\begin_inset Formula $a_j$
+\end_inset
+
+, and a star construction for 
+\begin_inset Formula $b_j$
+\end_inset
+
+ of length 
+\begin_inset Formula $k_j$
+\end_inset
+
+. Put 
+\begin_inset Formula $E_j=\lceil\log_2\max_{\theta\in\{47/25,2\}}(w\theta+t)/(b_j(p_j\theta+q_j))\rceil$
+\end_inset
+
+. The maximum occurs at an endpoint by monotonicity. Then
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Formula \[\sum_j 2^{a_j+k_j+E_j-i}\le1\quad\Longrightarrow\quad\nu(n)\le D_0.\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Indeed 
+\begin_inset Formula $\lambda(n)-\lambda(n_j)\le E_j$
+\end_inset
+
+, and the construction of 
+\begin_inset Formula $n_j$
+\end_inset
+
+ costs 
+\begin_inset Formula $L-i+a_j+k_j$
+\end_inset
+
+. When 
+\begin_inset Formula $n$
+\end_inset
+
+ is the least ordinary violator and there are at least two positive summands, all 
+\begin_inset Formula $n_j$
+\end_inset
+
+ are strictly smaller than 
+\begin_inset Formula $n$
+\end_inset
+
+. Then any physical constructions of the required lengths suffice, even if they contain additional nonstar steps.
+\end_layout
+
+\begin_layout Standard
+For an example with coprime outputs, start with a star chain of 
+\begin_inset Formula $a$
+\end_inset
+
+ steps reaching 
+\begin_inset Formula $x>1$
+\end_inset
+
+. Append 
+\begin_inset Formula $x+1,2x,3x+1,5x+1,10x+2,20x+4,40x+8,t,w$
+\end_inset
+
+ with 
+\begin_inset Formula $t=40x+9$
+\end_inset
+
+ and 
+\begin_inset Formula $w=80x+17=2t-1$
+\end_inset
+
+. Jointly
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Formula \[(w,t)=40x(2,1)+(17,9).\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The first term 
+\begin_inset Formula $40xN(2,1)$
+\end_inset
+
+ exceeds half the endpoint and costs 
+\begin_inset Formula $L-2$
+\end_inset
+
+ additions. Use 
+\begin_inset Formula $1,2$
+\end_inset
+
+ as its primitive prefix and append multiplication by 
+\begin_inset Formula $40x$
+\end_inset
+
+; the latter takes 
+\begin_inset Formula $a+6$
+\end_inset
+
+ steps via 
+\begin_inset Formula $1,2,4,5,10,20,40$
+\end_inset
+
+. For 
+\begin_inset Formula $N(17,9)$
+\end_inset
+
+ use 
+\begin_inset Formula $1,2,4,8,9,17$
+\end_inset
+
+; its length is 
+\begin_inset Formula $L-a-4$
+\end_inset
+
+. The endpoint ratio is at most 
+\begin_inset Formula $1+200x/43<8x\le2^{a+3}$
+\end_inset
+
+. Each population therefore fits half the allowance. At 
+\begin_inset Formula $x=256$
+\end_inset
+
+ the earlier sparse comparison was 
+\begin_inset Formula $35>32$
+\end_inset
+
+, and the combined-shift and upper-binade estimates each gave 
+\begin_inset Formula $33>32$
+\end_inset
+
+. The argument above covers every allowed suffix. The full proof is in matrix-transport.md.
+\end_layout
+
 \end_body
 \end_document

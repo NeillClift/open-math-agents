@@ -1,0 +1,25 @@
+# Checks on the proposed adjacent-pair and doubling reductions
+
+The following observations came from a Gemini review supplied by Neill Clift. Here $\delta$ is the distance from $t$ to $w$, and $h$ counts doublings after $2P$. The [new two-input descent](descent.md) covers the earlier $h\ge2$ cases in that review. The star and one-site drafts retain their research status and their stated computational dependencies.
+
+**Adjacent inputs.** In the remaining $h=1,\ \delta=1$ case take $w=t+y$, where $y<t$ has index $\Delta$ places before $t$. The doubling $w=2t$ is already serial. Write $n=wG+tC=t(G+C)+yG$, with $G=2B+s,\ C=B+s,\ B=2^e(2r+s)$, as in the [pair decomposition](matrix-transport.md). If the first summand stays in the binade of $n$, the construction bound holds for every prefix and terminal length.
+
+Indeed $t$ is at index $i-1$. For $G+C$, use the two initial additions $1,2,3$ to give the $u,U$ inputs $2,3$, then replay the suffix beyond $U$. For $G$ start with $1,2$ giving inputs $1,2$ and replay the same gates. Each scalar multiplier has at most the last nonstar step. The respective serial constructions for the products cost at most $L-1$ and $L-\Delta-2$. Since $C<G$ and $t\le2^\Delta y$, we have $2^{\Delta+1}yG>t(G+C)$. If $t(G+C)\ge2^{\lambda(n)}$, each summand costs at most half the allowance, as claimed. This is a direct certificate even when the index $i$ is large.
+
+**A later exception following genuine doublings.** Suppose $h=1$ and the first $q\ge2$ steps after $t$ double, to $2^q t$. Suppose the unique later exception follows immediately, with only doublings afterwards to $w$. That gate must use $2^q t$, since two older operands sum to at most that value. If its other operand is among $t,2t,\ldots,2^{q-1}t$, the suffix factors through $t$ and is serial. An older operand $z<t$ would give $w/(2^\delta t)=1/2+z/(2^{q+1}t)<5/8$, contradicting the [necessary growth inequality](prefix-reduction.md) since $\delta\ge3$. This gives a short direct proof of a subcase of the earlier [exceptional-step classification](exceptional-step.md).
+
+**Qualification on the proposed extension to $h=1,\delta\ge3$.** If $w=2^{\delta-1}(t+y)$, the growth inequality does give $y>3t/8$. Also $J/J'>13/7$ for $J=2^\delta G+C,\ J'=2^{\delta-1}G+C$, because $G/C>3/2$. Thus $(t-y)J'<yJ$. This supplies the mass inequality in the older [spine argument](prefix-reduction.md) whenever the requisite spine is present: $t=y+\sum v_a$ along the given steps with every $v_a$ strictly earlier than $y$. The $b\ge3$ and repeated-increment estimates then apply. For $b=2$ the distinct-increment proof also applies: $n<2yJ$ supplies the leading half, and if the grouped test fails its ratio estimate forces $(t-y)/y<1$, as required for the 30-shift bound.
+
+The growth condition alone does not supply that spine. Take the live prefix
+
+    1 2 3 4 7 8 10 20 28 56 112
+
+with $4=2+2,\ 7=4+3,\ 8=7+1,\ 10=8+2,\ 20=10+10,\ 28=20+8$. For $y=8,\ t=20,\ w=112,\ \delta=3$, the growth ratio is $7/10>11/16$. Yet the step $10+10$ uses the increment 10, later than $y$. This witnesses the missing inference. It does not contradict KS or the conditional estimate for actual spines.
+
+**Other items.** The proposed test $2^{\Delta_v}vQ\ge2^{-\delta}K$ in the $h\ge2$ branch already appears in the [previous prefix calculation](prefix-reduction.md). The adjacent-binade splitting idea is retained above where $h=1$ is still open. In the star manuscript's prefix-propagation argument the clarification uses the already established order inequality $\sigma_i\le\sigma_j+2$ for $i<j$: if a later $\sigma_j$ is below $M=\max_{i\le h}\sigma_i$, then either $j=h+1$ or $\sigma_{h+1}\le\sigma_j+2$. In both cases $\sigma_{h+1}\le M+2\le\sigma_h+4$. This clarifies the existing proof and makes no additional certification claim.
+
+**Two further ways to use the top carry.** In the remaining $h=1$ band put $V_0=2^{e+m}5UQ$ and $R=2^e UF+2^m uQ+uF$. Then $n=V_0+R,\ V_0<2^{\lambda(n)}$. The four separate caps cost $8Y,4Y,4Y,4Y$, against $16Y$. To reach the top bit, at least $\lambda(n)-\lambda(R)$ carries are required. In fact $R<(8\cdot2^e/5+2^m+1)K<4\cdot2^{\max(e,m)}K$, so the number is at least $\min(e,m)+2$. Thus $\min(e,m)+2\ge4Y$ suffices. This condition can be tested even when the grouped contribution drops below its binade.
+
+If $e=m$, group the two middle terms into $2^e Z,\ Z=UF+uQ$. Starting with the actual prefix through $U$, append $U+u$. Replay the terminal gates for $V,X$ with $V'=U+u,\ X'=u$; this gives $Z=(U+u)F+u(Q-F)$ in at most $i+3+g$ steps with at most one nonstar gate. If $Z\ge2K$, its population costs at most $4Y$; the other terms cost $8Y$ and $4Y$. In particular, **all $h=1,\ e=m$ cases without a return close**, since then $F=Q$ and $Z>(3/2+3/4)K$. The same sufficient comparison applies with a return; the inequality for $Z$ then needs to be checked.
+
+The [replay](gemini_pair_check.py) checks the scalar constructions, the half-allowances when applicable, the grouped coefficients and the captioned growth example.

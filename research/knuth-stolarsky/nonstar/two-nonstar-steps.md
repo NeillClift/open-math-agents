@@ -38,3 +38,5 @@ The checks distinguish labelled parents, including parallel occurrences of the s
 | Binade boundary | python two_port_check.py | 52,864 same-binade cases, another 2,935 covered by carries, 931 missed this pair of tests |
 
 The [edge deletion bound](edge-contribution.md) also gives an elementary condition on every live occurrence of any least ordinary violating target: its contribution must be at least $n-2^{\lambda(n)}+1$. Applying it to a restricted class requires showing that its branches stay in the classes for which bounds are available. The last-site construction does this for $D=uG$. Neither checked small populations nor coincident optimal small-step counts are used to infer a statement about untested targets.
+
+**Paired descent, 8 December 2026.** The [two-input proof and handoff](two-live-values.md) now cover every normalized one-addition suffix with at least two doublings between the last hole and the first reuse of the saved value, for arbitrary prefix length. The residual case has one such doubling, a narrow binade range, and a first nonstar step that skips exactly one entry.
