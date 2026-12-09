@@ -1,5 +1,7 @@
 # Knuth–Stolarsky for star chains and some nonstar chains
 
+**Arbitrary number of missing predecessors, 8 December 2026.** The [right-to-left induction](nonstar/hole-induction.md) reduces unrestricted Knuth–Stolarsky to the marked interval inequality for arbitrary finite root count. An exchange can change the literal block if it also reduces the number of holes. The two exchanges that keep that number preserve every later protected block. This conditional proof candidate and its computer-assisted graph premise await independent review.
+
 **Three missing predecessors, 8 December 2026.** The [three-site proof](nonstar/three-site-interface.md) gives the construction inequality at arbitrary length for at most three missing predecessors, conditional on the earlier computer-assisted results. A skipped block can be rebuilt even when it contains another missing predecessor. Serial exits and immediate returns then fit the same interval graph. The research proof awaits independent review. Four or more sites remain open.
 
 **Two-site result, 8 December 2026.** The [shared middle interval proof](nonstar/two-site-interface.md) now gives the construction inequality for every parent-labelled chain with at most two missing predecessors. It uses the project's earlier computer-assisted results, which await independent review. Unrestricted KS remains open.

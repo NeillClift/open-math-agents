@@ -116,7 +116,7 @@ status collapsed
 
  
 \size large
-Addition chains with up to three missing predecessors
+Reduction to a marked interval inequality
 \size default
 
 \begin_inset ERT
@@ -161,7 +161,7 @@ Fix an addition chain
 \end_layout
 
 \begin_layout Standard
-The construction inequality now follows for chains of any length with at most three missing predecessors, conditional on the earlier computer-assisted interval argument. The two-site proof keeps both live values at the cut. The three-site proof removes an overlapping skipped block or keeps all three exceptional steps in one interval graph. A counterexample to ordinary Knuth–Stolarsky would require at least four nonstar steps in every shortest labelled realization. The proof awaits independent review.
+A right-to-left induction now reduces the construction inequality for every labelled addition chain to the weighted interval inequality with marked ends. This gives a candidate proof of unrestricted Knuth–Stolarsky, conditional on the earlier computer-assisted graph argument. The reduction and the graph argument can be reviewed separately. Neither has been independently certified.
 \end_layout
 
 \begin_layout Section*
@@ -6015,6 +6015,406 @@ A serial cut is a genuine possibility. One labelled example reaches
 \end_inset
 
 . These examples exercise the proof; neither requires a shortestness claim. The finite controls and the full proof are documented in three-site-interface.md. Four or more holes remain outside this result.
+\end_layout
+
+\begin_layout Section*
+Induction on the number of missing predecessors
+\end_layout
+
+\begin_layout Standard
+Let 
+\begin_inset Formula $D_h$
+\end_inset
+
+ say that every strictly increasing, parent-labelled chain from 1 to 
+\begin_inset Formula $n$
+\end_inset
+
+ with length 
+\begin_inset Formula $L$
+\end_inset
+
+ and at most 
+\begin_inset Formula $h$
+\end_inset
+
+ holes satisfies 
+\begin_inset Formula $\nu(n)\le 2^{L-\lfloor\log_2 n\rfloor}$
+\end_inset
+
+. A hole is a gate that omits its predecessor. Assume the marked interval inequality for any finite number of roots, including zero roots. Its zero-root case gives 
+\begin_inset Formula $D_0$
+\end_inset
+
+ by the star-chain path identity. We prove 
+\begin_inset Formula $D_h$
+\end_inset
+
+ from 
+\begin_inset Formula $D_{h-1}$
+\end_inset
+
+. No optimality or bound on 
+\begin_inset Formula $L$
+\end_inset
+
+ is assumed. Unused gates can be deleted first since a retained gate that used its predecessor still does so.
+\end_layout
+
+\begin_layout Standard
+Work from right to left. After treating 
+\begin_inset Formula $t$
+\end_inset
+
+ holes, keep the corresponding 
+\begin_inset Formula $t$
+\end_inset
+
+ physical blocks from the preceding section. In each, 
+\begin_inset Formula $U=u$
+\end_inset
+
+ or 
+\begin_inset Formula $U=u+w$
+\end_inset
+
+ immediately after 
+\begin_inset Formula $u$
+\end_inset
+
+, followed by the steps
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Formula \[P=2^e U,\quad z=P+u,\quad Z=2^qP,\quad T=Z+z,\quad X=2^dT,\quad V=X+z.\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Here 
+\begin_inset Formula $e,d\ge1$
+\end_inset
+
+ and 
+\begin_inset Formula $q\ge2$
+\end_inset
+
+. The first of the 
+\begin_inset Formula $q$
+\end_inset
+
+ doublings makes 
+\begin_inset Formula $2P$
+\end_inset
+
+ immediately after 
+\begin_inset Formula $z$
+\end_inset
+
+. The only possible later read below 
+\begin_inset Formula $V$
+\end_inset
+
+ is the immediate return 
+\begin_inset Formula $V+X$
+\end_inset
+
+. At successive joins 
+\begin_inset Formula $V_j\le u_{j+1}$
+\end_inset
+
+. An optional 
+\begin_inset Formula $w_{j+1}<V_j$
+\end_inset
+
+ is possible only when 
+\begin_inset Formula $u_{j+1}=V_j$
+\end_inset
+
+ and 
+\begin_inset Formula $w_{j+1}=X_j$
+\end_inset
+
+. All remaining holes lie at or before the first protected 
+\begin_inset Formula $u$
+\end_inset
+
+ and also at or before its optional 
+\begin_inset Formula $w$
+\end_inset
+
+. At the left edge we keep the actual addition 
+\begin_inset Formula $U=u+w$
+\end_inset
+
+. Its older input 
+\begin_inset Formula $w$
+\end_inset
+
+ need not immediately precede 
+\begin_inset Formula $u$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Let 
+\begin_inset Formula $r$
+\end_inset
+
+ be the rightmost untreated hole. Every later use of an input strictly before 
+\begin_inset Formula $r$
+\end_inset
+
+ is a chronological addition, called an injection, occurring by the first protected 
+\begin_inset Formula $u$
+\end_inset
+
+. If the protected suffix is empty, all gates after 
+\begin_inset Formula $r$
+\end_inset
+
+ are chronological. Mark either the output of 
+\begin_inset Formula $r$
+\end_inset
+
+ or an injection. A positive mark persists until the first protected block; there 
+\begin_inset Formula $U'\ge u'>0$
+\end_inset
+
+, so 
+\begin_inset Formula $P'=2^eU'>u'$
+\end_inset
+
+ and 
+\begin_inset Formula $2P'>P'+u'$
+\end_inset
+
+. Thus the projected hole is a strict addition. The mark stays positive until the next 
+\begin_inset Formula $u$
+\end_inset
+
+ by the ordering of the joins. Repeating the same argument gives an increasing program across all 
+\begin_inset Formula $t$
+\end_inset
+
+ blocks after zeros and copies are contracted. It also works for a nested pair of marks because the first mark has already reached the second injection.
+\end_layout
+
+\begin_layout Standard
+A population estimate keeps a prefix ending before 
+\begin_inset Formula $r$
+\end_inset
+
+ and appends one of these replays. At most 
+\begin_inset Formula $h-t-1$
+\end_inset
+
+ holes remain in the prefix and at most 
+\begin_inset Formula $t$
+\end_inset
+
+ in the replay. The grouped initial pair makes 
+\begin_inset Formula $a_r$
+\end_inset
+
+ directly after its larger parent by a star step. All single, paired, grouped and expanded terms in the crossing proof therefore use 
+\begin_inset Formula $D_{h-1}$
+\end_inset
+
+. The rank-independent arithmetic is in rank-cut-audit.md. It either pays the population budget, removes a hole, or leaves 
+\begin_inset Formula $p,z=p+u,2p$
+\end_inset
+
+ with two later uses of 
+\begin_inset Formula $z$
+\end_inset
+
+. After the second use 
+\begin_inset Formula $V$
+\end_inset
+
+, there is at most one return to an older input, at the very next gate. This restriction was obtained at the endpoint of the whole chain, so it applies across all the protected blocks.
+\end_layout
+
+\begin_layout Standard
+Two rewrites can continue with 
+\begin_inset Formula $h$
+\end_inset
+
+ holes. First suppose the top skipped value 
+\begin_inset Formula $z$
+\end_inset
+
+ has only one later use. Delete 
+\begin_inset Formula $z$
+\end_inset
+
+ and expand its parents at that addition. The second new output is the original value at the split gate. The change ends at or before the first protected 
+\begin_inset Formula $u$
+\end_inset
+
+, while 
+\begin_inset Formula $z$
+\end_inset
+
+ precedes 
+\begin_inset Formula $r$
+\end_inset
+
+. If the split produces 
+\begin_inset Formula $u$
+\end_inset
+
+ or 
+\begin_inset Formula $w$
+\end_inset
+
+ itself, the protected gate still has both original inputs. All later edges survive by mapping the old output to the second new one. Unless a hole disappeared, four crossings have become five, or five have become six. The six-crossing case needs no further split.
+\end_layout
+
+\begin_layout Standard
+Second, an exceptional interior gate can change 
+\begin_inset Formula $Z,T=Z+z,W=T+Z$
+\end_inset
+
+ to 
+\begin_inset Formula $Z,2Z,W=2Z+z$
+\end_inset
+
+ when a doubling follows 
+\begin_inset Formula $W$
+\end_inset
+
+ before the second injection. Only 
+\begin_inset Formula $T$
+\end_inset
+
+ is lost. It fed just 
+\begin_inset Formula $W$
+\end_inset
+
+: between the injections all remaining gates double, and after 
+\begin_inset Formula $V$
+\end_inset
+
+ the only permitted older operand is 
+\begin_inset Formula $X>T$
+\end_inset
+
+. Thus 
+\begin_inset Formula $T$
+\end_inset
+
+ cannot be an input to a later protected block, even if the first return and the next optional input are the same gate. This exchange occurs at most once in a pass.
+\end_layout
+
+\begin_layout Standard
+Every other required rewrite either yields the bound immediately or reaches the same endpoint with fewer holes at no greater length. In the latter case one applies 
+\begin_inset Formula $D_{h-1}$
+\end_inset
+
+ to the new chain without requiring its suffix to retain the same literal gates. For example, use 
+\begin_inset Formula $7=6+1$
+\end_inset
+
+, 
+\begin_inset Formula $12=6+6$
+\end_inset
+
+, 
+\begin_inset Formula $31=24+7$
+\end_inset
+
+ and 
+\begin_inset Formula $48=24+24$
+\end_inset
+
+ in 
+\begin_inset Formula $1,2,3,6,7,12,24,31,48,96,127,254,285$
+\end_inset
+
+. Removing 7, making 12 immediately after 6, and inserting 
+\begin_inset Formula $30=24+6$
+\end_inset
+
+, 
+\begin_inset Formula $31=30+1$
+\end_inset
+
+ leaves the endpoint and length unchanged. The old consecutive triple 
+\begin_inset Formula $24,31,48$
+\end_inset
+
+ has disappeared, but so has one hole.
+\end_layout
+
+\begin_layout Standard
+The left-growth estimate and inlet exchange either remove a hole or put the next untreated hole at or before the new block's 
+\begin_inset Formula $u$
+\end_inset
+
+ and optional 
+\begin_inset Formula $w$
+\end_inset
+
+. Its two injections ended by the old first protected input. Its immediate-return rule now supplies the required join, including the case of a single gate marked from both sides. This extends the protected suffix to 
+\begin_inset Formula $t+1$
+\end_inset
+
+ blocks. Finitely many passes protect all 
+\begin_inset Formula $h$
+\end_inset
+
+ holes unless the bound has been obtained earlier.
+\end_layout
+
+\begin_layout Standard
+Finally apply the two-output interval calculation of the preceding section once per block. Each contributes three graph positions: the root for its jump past 
+\begin_inset Formula $z$
+\end_inset
+
+, and its left and right children. If there are 
+\begin_inset Formula $m$
+\end_inset
+
+ ordinary nondoublings, the graph has 
+\begin_inset Formula $N=m+3h$
+\end_inset
+
+ positions. With 
+\begin_inset Formula $E$
+\end_inset
+
+ equal to the ordinary doublings plus 
+\begin_inset Formula $\sum_j(e_j+q_j+d_j)$
+\end_inset
+
+, the actual length is 
+\begin_inset Formula $L=N+E$
+\end_inset
+
+ and 
+\begin_inset Formula $n=2^E\mathcal P$
+\end_inset
+
+ for the graph mass 
+\begin_inset Formula $\mathcal P$
+\end_inset
+
+. The marked interval inequality gives 
+\begin_inset Formula $D_h$
+\end_inset
+
+. Taking a shortest chain gives the usual Knuth–Stolarsky bound.
+\end_layout
+
+\begin_layout Standard
+The main remaining verification task is the marked interval inequality, especially its transfer to the finite star verifier. The new tests exercise both rank-preserving rewrites with up to 12 protected blocks and compare the physical endpoint with its graph mass through 64 blocks. They supplement the induction; the deduction for arbitrary rank rests on the invariant above. The proof, replay commands and dependencies are recorded in hole-induction.md.
 \end_layout
 
 \end_body

@@ -1,5 +1,7 @@
 # The construction bound for three missing predecessors
 
+**Arbitrary number of missing predecessors, 8 December 2026.** The [right-to-left induction](hole-induction.md) reduces unrestricted Knuth–Stolarsky to the marked interval inequality for arbitrary finite root count. An exchange can change the literal block if it also reduces the number of holes. The two exchanges that keep that number preserve every later protected block. This conditional proof candidate and its computer-assisted graph premise await independent review.
+
 **Conditional construction theorem, 8 December 2026.** Fix a strictly increasing, live addition chain from 1 to $n$, its length $L$, and both parent occurrences at every addition. A *hole* is an addition that omits its chronological predecessor. If at most three additions omit their predecessor, then
 
 $$
