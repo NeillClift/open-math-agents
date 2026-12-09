@@ -19,8 +19,9 @@ theorem no_full {L h i} {q : Program L h} (ob : Obstruction L h q i) {e : Edge}
   rw [same] at fin steps num
   exact ob.fewer k (q.count ▸ less) ⟨⟨v,p,one,strict,steps,num,fin ▸ q.bad⟩⟩
 
-private theorem reaches {L h i} {q : Program L h} (ob : Obstruction L h q i)
-    {s : Nat} (late : i<s) (j : Nat) (after : s≤j) (end_ : j≤L) : 0<paths q.p s j := by
+theorem reaches_through {L h i u} {q : Program L h}
+    (chron : ∀ j, i<j → j<u → (q.p j false).val=j ∨ (q.p j true).val=j)
+    {s : Nat} (late : i<s) (j : Nat) (after : s≤j) (end_ : j≤u) : 0<paths q.p s j := by
   induction j with
   | zero => omega
   | succ j ih =>
@@ -28,13 +29,24 @@ private theorem reaches {L h i} {q : Program L h} (ob : Obstruction L h q i)
     · simp [paths,eq]
     · have earlier := ih (by omega) (by omega)
       rw [paths,if_neg eq]
-      rcases ob.laterStar j (by omega) (by omega) with f|t
+      rcases chron j (by omega) (by omega) with f|t
       · rw [f]; omega
       · rw [t]; omega
 
-/-- In a least counterexample the sources of the three later crossings,
-read in chronological order, must be strictly increasing. -/
-theorem increasing_sources {L h i} {q : Program L h} (ob : Obstruction L h q i)
+structure FiveInputs {L h} (q : Program L h) (i : Nat) : Prop where
+  atGate : i<L
+  skip : Hole q.p i
+  shorter : Shorter L
+  live : ∀ j, 0<j → j≤L → 0<paths q.p j L
+  high : ∀ m∈cutSet q.p (i+1) L, 2^((contribution q.p q.a L m).log2+3)≤q.a L
+  route : OneInlet q.p (i+1) L
+  noFull : ∀ e∈cutSet q.p (i+1) L, i<e.1 → ¬Full q.p i L e
+  reaches : ∀ e∈cutSet q.p (i+1) L, ∀ f∈cutSet q.p (i+1) L,
+    i<e.1 → e.1<f.1 → 0<paths q.p (e.1+1) (f.1+1)
+
+/-- The five-crossing nested-pair estimate needs chronological reach
+between the crossing heads. Later vertices may have arbitrary parent slots. -/
+theorem increasing_sources_of_cut {L h i} {q : Program L h} (ob : FiveInputs q i)
     (card : (cutSet q.p (i+1) L).card=5) {e f : Edge}
     (he : e∈cutSet q.p (i+1) L) (hf : f∈cutSet q.p (i+1) L) (late : i<e.1)
     (order : e.1<f.1) : source q.p e < source q.p f := by
@@ -62,7 +74,6 @@ theorem increasing_sources {L h i} {q : Program L h} (ob : Obstruction L h q i)
   have small (b : Edge) (mem : b∈S) : Y b<2*K := (top b mem).trans_lt ml
   have size : 8*K≤q.a L := by
     have z := ob.high m hm
-    rw [card] at z
     simpa [K,M,Y,Nat.pow_add,Nat.mul_comm] using z
   let R := (S.erase x).erase y
   have er {b : Edge} (l : i<b.1) (s : b∈S) : b∈R := by
@@ -100,12 +111,7 @@ theorem increasing_sources {L h i} {q : Program L h} (ob : Obstruction L h q i)
     rw [zonly,Finset.sum_singleton] at d
     rw [eq,←a,←b,←Nat.add_assoc,joined,←c,←d]; omega
   have room : H+4≤L := by
-    have route : OneInlet q.p (i+1) L := by
-      intro j ij jL
-      rcases ob.laterStar j (by omega) jL with l|r
-      · exact .inl (by omega)
-      · exact .inr (by omega)
-    have charge := crossing_charge q.p (Nat.zero_lt_succ i) route
+    have charge := crossing_charge q.p (Nat.zero_lt_succ i) ob.route
     rw [if_pos (show i+1≤L from ob.atGate)] at charge
     change (allCross q.p (i+1) L).length+tally (inner q.p (i+1)) L+min i L≤L+1 at charge
     rw [min_eq_left ob.atGate.le] at charge
@@ -119,7 +125,7 @@ theorem increasing_sources {L h i} {q : Program L h} (ob : Obstruction L h q i)
   have relative (b : Edge) (mem : b∈S) (past : i<b.1) : source q.p b+tally (active q.p (b.1+1)) L<H := by
     have cr := (frontier_crosses q.p (i+1) L (List.mem_toFinset.mp mem)).1
     have part := tally_partition q.p cr.2 L
-    have no := no_full ob mem past
+    have no := ob.noFull _ mem past
     simp only [Full,not_and_or] at no
     have before := cr.1; dsimp [H]; omega
   have shift (n : Nat) (ge : K≤n) : M.log2≤n.log2 :=
@@ -152,7 +158,7 @@ theorem increasing_sources {L h i} {q : Program L h} (ob : Obstruction L h q i)
     rcases f with ⟨t,b⟩
     cases b <;> simp only [source] at zero <;> simp [active,zero]
   obtain ⟨k,hk,v,ok⟩ := paired_construction q.a q.p site (ec.1.1.le.trans (ec.1.2.trans ec.2))
-    nested (Nat.zero_lt_succ e.1) (Nat.succ_lt_succ order) (reaches ob (by omega) _ (by omega) fc.2)
+    nested (Nat.zero_lt_succ e.1) (Nat.succ_lt_succ order) (ob.reaches e he f hf late order)
     inact (ob.live _ (by omega) ec.2)
   let pair := Y e+Y f
   change KS.Endpoint.SiteChain pair k v at ok
@@ -193,6 +199,23 @@ theorem increasing_sources {L h i} {q : Program L h} (ob : Obstruction L h q i)
   apply (KS.Endpoint.logarithmic_iff site).mpr
   apply Nat.le_of_mul_le_mul_right _ (Nat.two_pow_pos (q.a L).log2)
   rwa [←Nat.pow_add,Nat.sub_add_cancel logL]
+
+/-- In a least counterexample the sources of the three later crossings
+of the last hole, read chronologically, must be strictly increasing. -/
+theorem increasing_sources {L h i} {q : Program L h} (ob : Obstruction L h q i)
+    (card : (cutSet q.p (i+1) L).card=5) {e f : Edge}
+    (he : e∈cutSet q.p (i+1) L) (hf : f∈cutSet q.p (i+1) L) (late : i<e.1)
+    (order : e.1<f.1) : source q.p e < source q.p f := by
+  apply increasing_sources_of_cut (q:=q) (i:=i) ?_ card he hf late order
+  refine ⟨ob.atGate,ob.skip,ob.shorter,ob.live,?_,?_,fun _ h l => no_full ob h l,?_⟩
+  · intro m hm; simpa [card] using ob.high m hm
+  · intro j ij jl
+    rcases ob.laterStar j (by omega) jl with l|r
+    · exact .inl (by omega)
+    · exact .inr (by omega)
+  · intro e _ f mf ie ef
+    exact reaches_through ob.laterStar (by omega) _ (by omega)
+      (frontier_crosses q.p (i+1) L (List.mem_toFinset.mp mf)).2
 
 end
 end KS.PhysicalFive

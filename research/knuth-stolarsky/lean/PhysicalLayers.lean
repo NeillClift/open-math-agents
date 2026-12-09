@@ -13,12 +13,12 @@ open Classical
 def big (p : Parents) (i : Nat) := max (p i false).val (p i true).val
 def side (p : Parents) (i : Nat) := min (p i false).val (p i true).val
 
-private theorem bounds (p : Parents) (i : Nat) : side p i ≤ big p i ∧ big p i ≤ i := by
+theorem bounds (p : Parents) (i : Nat) : side p i ≤ big p i ∧ big p i ≤ i := by
   have x := (p i false).isLt
   have y := (p i true).isLt
   simp only [side,big]; omega
 
-private theorem split_pair (p : Parents) (i : Nat) (f : Nat→Nat) :
+theorem split_pair (p : Parents) (i : Nat) (f : Nat→Nat) :
     f (big p i)+f (side p i) = f (p i false)+f (p i true) := by
   unfold big side
   by_cases le : (p i true).val≤(p i false).val
@@ -460,7 +460,7 @@ theorem skip_two (a : Nat→Nat) (p : Parents) {k L : Nat} (cut : k+2<L)
       · contradiction
       · exact e
 
-private theorem seed_le {p : Parents} {h t i L : Nat} (ht : h≤t) (ti : t≤L) (il : i≤L)
+theorem seed_le {p : Parents} {h t i L : Nat} (ht : h≤t) (ti : t≤L) (il : i≤L)
     (star : ∀ j, h≤j → j<L → (p j false).val=j ∨ (p j true).val=j) :
     paths p t i ≤ paths p h i := by
   have unit : ∀ z, h≤z → z≤L → 1≤paths p h z := by
@@ -492,10 +492,11 @@ private theorem seed_le {p : Parents} {h t i L : Nat} (ht : h≤t) (ti : t≤L) 
 /-- When at most two later crossing occurrences reach the endpoint, the head
 of a chronological suffix pays for their possible factor-four collapse. The
 two occurrences of the head gate itself have unchanged prefix inputs. -/
-theorem four_factor (a : Nat→Nat) (p : Parents) {k r L : Nat} (cut : r<L) (kr : k<r)
+theorem four_factor_of_dominance (a : Nat→Nat) (p : Parents) {k r L : Nat} (cut : r<L) (kr : k<r)
     (chain : KS.Endpoint.SiteChain (a L) L a) (inc : StrictMono a)
     (gates : ∀ i<L, a (i+1)=a (p i false)+a (p i true)) (major : big p r=k)
-    (star : ∀ i, r<i → i<L → (p i false).val=i ∨ (p i true).val=i)
+    (headLive : 0<paths p (r+1) L)
+    (dominates : ∀ e∈cutSet p (r+1) L, paths p (e.1+1) L≤paths p (r+1) L)
     (four : (cutSet p (r+1) L).card≤4) :
     a L≤2*base p k r L := by
   let A := fun e : Edge => paths p (e.1+1) L * a (source p e)
@@ -504,19 +505,6 @@ theorem four_factor (a : Nat→Nat) (p : Parents) {k r L : Nat} (cut : r<L) (kr 
   let rest := (S.erase (r,false)).erase (r,true)
   let C := paths p (r+1) L
   let H := C*a (r+1)
-  have self : 0<C := by
-    have nondecr : ∀ i, r+1≤i → i≤L → 0<paths p (r+1) i := by
-      intro i
-      induction i with
-      | zero => omega
-      | succ i ih =>
-        intro hi end_
-        by_cases same : r=i
-        · simp [paths,same]
-        rw [paths,if_neg (by omega : r+1≠i+1)]
-        have prev := ih (by omega) (by omega)
-        rcases star i (by omega) (by omega) with h|h <;> rw [h] <;> omega
-    exact nondecr L (by omega) le_rfl
   have inS (b : Bool) : (r,b)∈S := by
     apply List.mem_toFinset.mpr
     apply List.count_pos_iff.mp
@@ -554,7 +542,7 @@ theorem four_factor (a : Nat→Nat) (p : Parents) {k r L : Nat} (cut : r<L) (kr 
     have bigg := base_factor a p cut kr chain.1 inc gates major (source p e) (by omega)
     have pay := inc (show source p e<r+1 by omega)
     have left : 2*a (source p e)≤4*base p k r (source p e)+a (r+1) := by omega
-    have coeff : paths p (e.1+1) L ≤ C := seed_le edge.1.2 edge.2 le_rfl (fun i hi => star i (by omega))
+    have coeff : paths p (e.1+1) L ≤ C := dominates e (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase he))
     have row' := Nat.mul_le_mul_left (paths p (e.1+1) L) left
     rw [Nat.mul_add] at row'
     have head := Nat.mul_le_mul_right (a (r+1)) coeff
@@ -567,6 +555,30 @@ theorem four_factor (a : Nat→Nat) (p : Parents) {k r L : Nat} (cut : r<L) (kr 
   have comparable : 2*(∑ e∈rest,A e) ≤ 4*(∑ e∈rest,B e)+2*H :=
     all.trans (Nat.add_le_add_left extra _)
   omega
+
+theorem four_factor (a : Nat→Nat) (p : Parents) {k r L : Nat} (cut : r<L) (kr : k<r)
+    (chain : KS.Endpoint.SiteChain (a L) L a) (inc : StrictMono a)
+    (gates : ∀ i<L, a (i+1)=a (p i false)+a (p i true)) (major : big p r=k)
+    (star : ∀ i, r<i → i<L → (p i false).val=i ∨ (p i true).val=i)
+    (four : (cutSet p (r+1) L).card≤4) :
+    a L≤2*base p k r L := by
+  have self : 0<paths p (r+1) L := by
+    have nondecr : ∀ i, r+1≤i → i≤L → 0<paths p (r+1) i := by
+      intro i
+      induction i with
+      | zero => omega
+      | succ i ih =>
+        intro hi end_
+        by_cases same : r=i
+        · simp [paths,same]
+        rw [paths,if_neg (by omega : r+1≠i+1)]
+        have prev := ih (by omega) (by omega)
+        rcases star i (by omega) (by omega) with h|h <;> rw [h] <;> omega
+    exact nondecr L (by omega) le_rfl
+  apply four_factor_of_dominance a p cut kr chain inc gates major self _ four
+  intro e he
+  have edge := frontier_crosses p (r+1) L (List.mem_toFinset.mp he)
+  exact seed_le edge.1.2 edge.2 le_rfl (fun i hi => star i (by omega))
 
 /-- At a chronological suffix with at most four crossings, a violating
 least-length chain must have skipped exactly one entry. -/

@@ -37,14 +37,15 @@ private theorem other_operand (a : Nat → Nat) (p : Parents) {i L j : Nat}
 /-- A full link gives an explicit strictly increasing history at the same
 length and with fewer missing-predecessor steps. The prefix can contain
 arbitrarily many other holes. -/
-theorem surplus (a : Nat → Nat) (p : Parents) {L i t : Nat} (b : Bool)
+theorem surplus_keeps (a : Nat → Nat) (p : Parents) {L i t : Nat} (b : Bool)
     (start : a 0=1) (inc : StrictMono a)
     (gates : ∀ j<L, a (j+1)=a (p j false)+a (p j true))
     (skip : (p i false).val<i ∧ (p i true).val<i)
     (later : i<t) (last_ : t<L)
     (chron : ∀ j, i<j → j<L → (p j false).val=j ∨ (p j true).val=j)
     (full : Full p i L (t,b)) :
-    ∃ h old, Built h (a L) old ∧ h<holes p L ∧ old.length=L := by
+    ∃ h old, Built h (a L) old ∧ h<holes p L ∧ old.length=L ∧
+      ∀ j≤L, j≤i ∨ t<j → a j∈a L::old := by
   have read : (p t b).val=i := full.1
   have none : ∀ j<L, missed p (i+1) (t+1) j=false := absent full.2
   have ignored (j : Nat) (end_ : j<L) (inside : inner p (i+1) j=true) :
@@ -142,8 +143,19 @@ theorem surplus (a : Nat → Nat) (p : Parents) {L i t : Nat} (b : Bool)
         · exact held _ (seen s prev' os)
         · have eq' : s=j+1 := by omega
           simp [eq']
-  obtain ⟨more,cert,fin,_⟩ := tail L last_ le_rfl
-  exact ⟨h,more,cert,better,fin⟩
+  obtain ⟨more,cert,fin,history⟩ := tail L last_ le_rfl
+  exact ⟨h,more,cert,better,fin,history⟩
+
+theorem surplus (a : Nat → Nat) (p : Parents) {L i t : Nat} (b : Bool)
+    (start : a 0=1) (inc : StrictMono a)
+    (gates : ∀ j<L, a (j+1)=a (p j false)+a (p j true))
+    (skip : (p i false).val<i ∧ (p i true).val<i)
+    (later : i<t) (last_ : t<L)
+    (chron : ∀ j, i<j → j<L → (p j false).val=j ∨ (p j true).val=j)
+    (full : Full p i L (t,b)) :
+    ∃ h old, Built h (a L) old ∧ h<holes p L ∧ old.length=L := by
+  obtain ⟨h,old,tree,less,len,_⟩ := surplus_keeps a p b start inc gates skip later last_ chron full
+  exact ⟨h,old,tree,less,len⟩
 
 
 /-- The six-occurrence branch of the global least-counterexample reduction

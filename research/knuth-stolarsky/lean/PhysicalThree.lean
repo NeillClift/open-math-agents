@@ -8,28 +8,28 @@ open KS.Crossings KS.PhysicalBypass KS.PhysicalCrossingBounds
 noncomputable section
 open Classical
 
-private def orient (p : Parents) : Parents := fun i b =>
+def orient (p : Parents) : Parents := fun i b =>
   if (p i true).val ≤ (p i false).val then p i b else p i (!b)
 
-private theorem orient_sides (p : Parents) (i : Nat) :
+theorem orient_sides (p : Parents) (i : Nat) :
     ((orient p i false = p i false) ∧ (orient p i true=p i true)) ∨
     ((orient p i false = p i true) ∧ (orient p i true=p i false)) := by
   by_cases h : (p i true).val ≤ (p i false).val <;> simp [orient,h]
 
-private theorem ordered (p : Parents) (i : Nat) :
+theorem ordered (p : Parents) (i : Nat) :
     (orient p i true).val ≤ (orient p i false).val := by
   by_cases h : (p i true).val ≤ (p i false).val
   · simpa [orient,h] using h
   · simp [orient,h]; omega
 
-private theorem cnt (p : Parents) (L : Nat) : holes (orient p) L = holes p L := by
+theorem cnt (p : Parents) (L : Nat) : holes (orient p) L = holes p L := by
   induction L with
   | zero => rfl
   | succ i ih =>
     simp only [holes,ih]
     rcases orient_sides p i with ⟨x,y⟩|⟨x,y⟩ <;> simp only [x,y,or_comm]
 
-private theorem edge_mem (p : Parents) {r L : Nat} {e : Edge}
+theorem edge_mem (p : Parents) {r L : Nat} {e : Edge}
     (c : crossing p r e) (active : 0<paths p (e.1+1) L) : e∈cutSet p r L := by
   apply List.mem_toFinset.mpr
   exact List.count_pos_iff.mp (by rwa [occurrence_count p r e c L])

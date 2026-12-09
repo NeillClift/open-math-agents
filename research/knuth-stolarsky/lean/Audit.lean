@@ -82,3 +82,12 @@ import KSFormal
 #print axioms KS.PhysicalSurplus.four_or_five
 #print axioms KS.PhysicalFive.increasing_sources
 #print axioms KS.PhysicalFour.shape
+#print axioms KS.PhysicalSealedAccess.of_sealed
+#print axioms KS.PhysicalFrontier.target_iff
+#print axioms KS.PhysicalIngress.block_of_access
+#print axioms KS.PhysicalRight.block_of_access
+#print axioms KS.PhysicalPieces.covered_chain
+#print axioms KS.PhysicalJoin.close
+#print axioms KS.knuth_stolarsky
+#print axioms KS.population_le_small_steps
+#print axioms KS.optimal_population

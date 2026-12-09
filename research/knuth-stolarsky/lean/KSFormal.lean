@@ -62,6 +62,6 @@ import NormalizedGeometry
 import NormalizedRoles
 import NormalizedEndpoint
 import PhysicalFour
+import KnuthStolarsky
 
-/-! Checked components of the proposed Knuth–Stolarsky proof.
-See README.md for the hypotheses and the remaining mathematical steps. -/
+/-! The Knuth–Stolarsky theorem and supporting formalizations. See README.md. -/

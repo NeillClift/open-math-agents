@@ -43,7 +43,7 @@ theorem delete_unused (a : Nat→Nat) (p : Parents) {j L : Nat}
   obtain ⟨y,hy,py⟩ := lift true
   exact ⟨x,hx,y,hy,by change a (old i)=a (old x)+a (old y); rw [←step,px,py,gates k small]⟩
 
-private theorem paths_dominate (p : Parents) {j h : Nat} (positive : 0<paths p j h) (i : Nat) :
+theorem paths_dominate (p : Parents) {j h : Nat} (positive : 0<paths p j h) (i : Nat) :
     paths p h i ≤ paths p j i := by
   induction i using Nat.strong_induction_on with
   | h i ih =>

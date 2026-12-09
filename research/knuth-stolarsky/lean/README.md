@@ -1,10 +1,17 @@
-# A Lean formalization of parts of the Knuth–Stolarsky argument
+# The Knuth–Stolarsky addition-chain theorem in Lean
 
-9 December 2026. Lean proves the construction bound for every star addition chain. For a star chain of length $L$ ending at $n$,
+9 December 2026. For every positive integer $n$, let $\ell(n)$ be its shortest addition-chain length, $\lambda(n)=\lfloor\log_2 n\rfloor$, and $\nu(n)$ its binary population. Lean proves
 
-$$\nu(n)\le 2^{L-\lfloor\log_2 n\rfloor}.$$
+$$\nu(n)\le 2^{\ell(n)-\lambda(n)}.$$
 
-`KS.StarInterval.star_population` assumes only $a_0=1$ and, at each step, the existence of an earlier or current $a_j$ with $a_{i+1}=a_i+a_j$. There is no bound on the length, weights, or number of small steps. `star_logarithmic` gives the same result in the site's floor/ceiling form. For an endpoint admitting a shortest star chain among all addition chains, take $L=\ell(n)$. The [LeftToSolve problem](https://lefttosolve.com/p/oeis-a003313) asks for the inequality for unrestricted addition chains. It remains open in this project. [Star-chain theorems](StarInterval.lean)
+The final theorem is `KS.optimal_population`. The companion `KS.knuth_stolarsky` proves the exact formulation used by LeftToSolve for **every** addition chain of length $r$ ending at $n$. Each sum may use any two earlier entries, including the same entry twice. The proof also covers the site's sequences with repetitions, decreases, or unused entries. The length-zero chain at 1 is included. [Final theorems](KnuthStolarsky.lean) · [Site statement and normalization](Endpoint.lean) · [Minimum over genuine chains](PhysicalOptimum.lean) · [LeftToSolve problem](https://lefttosolve.com/p/oeis-a003313)
+
+## How the physical proof closes
+
+1. Suppose the construction bound fails. Choose a labelled counterexample of least length, then with the fewest gates that omit their predecessor. Minimize the binary mask of those gates, then the remaining prefix length before a suffix already represented by normalized forks. The mask lets a rewrite at an earlier cut decrease the order even when there are already nonstar gates to its right. [Choice of witness](PhysicalFrontier.lean) · [Hole-mask comparison](PhysicalHoleProfile.lean)
+2. The last unprocessed gate must have exactly four live input occurrences across its cut. Its two inputs come from the predecessor of a single skipped entry $z$, and two distinct later additions read $z$. Bounds at that cut force the local sequence $P,z=P+v,2P$ and $P>3v$. Length-preserving exchanges rule out the exceptional cases when they would save a nonstar gate. These arguments use the actual labels still read by the remaining suffix. [Four occurrences inside a protected chain](PhysicalSealedAccess.lean) · [Inlet inequalities](PhysicalInlet.lean) · [Splicing a prefix](PhysicalAttach.lean) · [Right-side exceptions](PhysicalRightExceptions.lean)
+3. At a surviving fork write $Z=2^qP$, $T=Z+z$, $X=2^dT$, $V=X+z$. The only outputs the rest of the computation can need are $V$ and, at its first gate, $X$. An exceptional inner addition $(Z+z)+Z=2Z+z$ can therefore be absorbed into the first run of doublings. The two required outputs retain their values and their physical indices. The left inlet may be a single value or a chronological addition with a saved predecessor. [Two inputs](PhysicalPorts.lean) · [Two outputs and their gate budget](PhysicalRightBlock.lean) · [Endpoint identity](PhysicalPieces.lean)
+4. Add this fork to the protected suffix. Its inlet is strictly earlier, contradicting the choice of witness. If the remaining prefix has no nonstar gate, the whole chain already has the population bound from the marked interval graph theorem. Thus no counterexample exists. [Join and descent](PhysicalJoin.lean) · [Marked interval inequality](MarkedInterval.lean) · [Population of any normalized construction](NormalizedEndpoint.lean)
 
 ## How the ordinary proof closes
 
@@ -34,8 +41,6 @@ For the unrestricted problem, choose a violating program minimizing its length, 
 
 The proof removes a six-occurrence case by exchanging a later read of the bypassed entry against an earlier extra copy of it. In the five-occurrence case, grouping two nested additions forces the three later source indices to be strictly increasing. An entry read only once can instead be deleted and its two parents added back at that read, moving the last nonstar gate earlier. The skipped entry must therefore have two reads, which contradicts strict increase. A separate collapse bounds how far a gate can skip. [Six occurrences](PhysicalSurplus.lean) · [Five occurrences](PhysicalFive.lean) · [Single-use rewrite](PhysicalTopSplit.lean) · [Skip-width bound](PhysicalLayers.lean)
 
-The remaining implication is to turn every surviving four-occurrence configuration into a normalized fork or a construction already covered and to justify the reduction in the presence of later forks. The exact cut shape by itself does not imply the intervening gates are doublings. The [manuscript reduction](../nonstar/hole-induction.md) describes this step; the unrestricted site theorem is still open in this Lean project.
-
 ## Reproducing the proof checks
 
 Install Lean through elan. From this directory run
@@ -43,6 +48,7 @@ Install Lean through elan. From this directory run
 ```text
 lake build
 lake env lean Audit.lean
+lake env leanchecker --fresh KnuthStolarsky
 ```
 
 The toolchain file selects Lean 4.33.1. The manifest pins Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`, matching the version used for the problem statement. The first build needs access to the dependencies. The input consists of Lean source, including the stated table of 27 traces against which the program checks its own enumeration. Lean evaluates the finite certificates while checking their proofs. The second command prints the logical axioms used by the named results.
@@ -85,7 +91,3 @@ At each step the mass increase is at most $K2^{-\sigma_i}$ when the preceding ma
 ## Two useful intermediate proofs
 
 **Residual factor.** In the residual graph, deleting $B$ leaves at most $2|B|$ isolated vertices. Given a set $X$, delete $N(X)\setminus X$. Every vertex of $X\setminus N(X)$ becomes isolated, which yields $|X|\le 2|N(X)|$. Hall supplies a function $f$ sending every vertex to a neighbor, with at most two incoming arrows per vertex. Among all disjoint edge/path packings supported by these arrows, maximize twice the number of covered vertices plus the number of three-vertex paths with both endpoints pointing inwards. For an uncovered $x$, inspect the block containing $f(x)$. An uncovered neighbor gives a new edge. A neighbor on an edge extends that edge to a path. A neighbor at a path endpoint allows two edges. At a path center, the indegree bound lets $x$ replace one endpoint and make the two arrows point inwards. Each change strictly improves the score. This proves the sufficiency direction of the edge/three-vertex-path factor criterion used in the manuscript and gives the packing bound for the graph actually counted.
-
-## What remains in the physical-chain proof
-
-The formal development proves the conjectured construction bound for every star chain and for the physical classes described above. For an unrestricted chain the manuscript proposes induction on gates omitting the previous value. A proof still has to justify the low-crossing exchanges with their length and endpoint guarantees, show they terminate or expose the specified fork, and carry both physical outputs across every subsequent block. The star and marked graph theorems have no assumption of a successful physical reduction. [Physical induction](../nonstar/hole-induction.md) · [Site statement](https://lefttosolve.com/p/oeis-a003313)

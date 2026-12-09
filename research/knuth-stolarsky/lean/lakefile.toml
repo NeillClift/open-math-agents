@@ -17,4 +17,5 @@ roots = ["KSFormal", "Endpoint", "StarPaths", "Blocks", "MarkedBranches", "Delet
          "PhysicalBypass", "PhysicalObstruction", "PhysicalThree", "NormalizedPorts", "NormalizedChain",
          "NormalizedPieceGraph", "NormalizedGraph", "NormalizedGeometry", "NormalizedRoles", "MarkedEndpoint", "PhysicalSix", "PhysicalLayers",
          "PhysicalSurplus", "PhysicalMinimal", "PhysicalFive", "NormalizedSelection", "NormalizedFamilies", "NormalizedMass",
-         "NormalizedEndpoint", "PhysicalTopSplit", "PhysicalFour"]
+         "NormalizedEndpoint", "PhysicalTopSplit", "PhysicalFour", "PhysicalPieces", "PhysicalPeeling", "PhysicalAttach", "PhysicalFrontier",
+         "PhysicalProtect", "PhysicalRepairs", "PhysicalRight", "PhysicalRightShape", "PhysicalRightPrefix", "PhysicalInlet", "PhysicalIngress", "PhysicalRightGates", "PhysicalFiveSealed", "PhysicalHoleProfile", "PhysicalSealedAccess", "PhysicalRightReturn", "PhysicalRightSplice", "PhysicalRightAdjacent", "PhysicalRightExceptions", "PhysicalPorts", "PhysicalRightRoute", "PhysicalJoin", "PhysicalSealedRight", "PhysicalRightAbsorb", "PhysicalRightBlock", "KnuthStolarsky", "PhysicalOptimum"]

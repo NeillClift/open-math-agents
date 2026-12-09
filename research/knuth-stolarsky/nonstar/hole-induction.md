@@ -1,5 +1,7 @@
 # Induction on the number of missing predecessors
 
+**Lean verification, 9 December 2026.** The [unrestricted theorem](../lean/KnuthStolarsky.lean) now follows from the [protected-prefix descent](../lean/PhysicalJoin.lean) and the [marked interval bound](../lean/MarkedInterval.lean). The formal proof permits the internal representation of an absorbed addition to change while preserving the two values read by the suffix at their exact gate positions. The dated argument below is the manuscript precursor.
+
 **Research deduction, 8 December 2026.** Assume the [marked interval inequality](interface-roots.md) for its stated class of finite graphs, including its zero-root case. Then every strictly increasing parent-labelled addition chain from 1 to $n$ with $L$ additions satisfies
 
 $$

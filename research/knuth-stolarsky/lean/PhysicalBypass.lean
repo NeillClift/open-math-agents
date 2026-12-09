@@ -10,7 +10,7 @@ def holes (p : Parents) : Nat → Nat
   | 0 => 0
   | i+1 => holes p i + if (p i false).val=i ∨ (p i true).val=i then 0 else 1
 
-private theorem holes_mono (p : Parents) : Monotone (holes p) :=
+theorem holes_mono (p : Parents) : Monotone (holes p) :=
   monotone_nat_of_le_succ (fun i => by simp only [holes]; omega)
 
 /-- A construction history, with the current entry stored separately.
