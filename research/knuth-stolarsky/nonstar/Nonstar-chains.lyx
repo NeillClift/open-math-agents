@@ -160,6 +160,10 @@ Fix an addition chain
 , this is Knuth–Stolarsky.
 \end_layout
 
+\begin_layout Standard
+The construction inequality now follows for every length and every choice of parents with at most two missing predecessors, conditional on the earlier computer-assisted interval argument. The last open band in the two-site reduction closes by keeping two values at the cut between the exceptional steps. An ordinary counterexample would therefore need at least three nonstar steps in every shortest parent-labelled realization. The general conjecture remains open. The new proof and its finite dependencies await independent review.
+\end_layout
+
 \begin_layout Section*
 The one-site construction bound
 \end_layout
@@ -1826,7 +1830,7 @@ For
 \begin_inset Formula $t$
 \end_inset
 
- that cannot be separated this way remains open.
+ that cannot be separated this way requires the joint argument below.
 \end_layout
 
 \begin_layout Section*
@@ -3274,7 +3278,7 @@ The one-addition construction bound has been verified for every residual prefix 
 \end_layout
 
 \begin_layout Standard
-The one-addition case remains open. The full hypotheses, labelled controls and the nearby-operand exchange are in one-side-growth.md and prefix-reduction.md. These deductions use the earlier one-site and serial construction results and their computer-assisted premises.
+At this stage the one-addition case still needs a further argument. The full hypotheses, labelled controls and the nearby-operand exchange are in one-side-growth.md and prefix-reduction.md. These deductions use the earlier one-site and serial construction results and their computer-assisted premises.
 \end_layout
 
 \begin_layout Section*
@@ -4334,7 +4338,7 @@ Adding the base and increments gives
 \begin_inset Formula $\lambda(n)-\lambda(v_1c_1)$
 \end_inset
 
- carries. Either test may close a particular chain. The general one-skipped-entry case remains open. The complete proof and labelled checks are in suffix-layers.md.
+ carries. Either test may close a particular chain. The two individual bounds leave the general one-skipped-entry case for the joint argument below. The complete proof and labelled checks are in suffix-layers.md.
 \end_layout
 
 \begin_layout Standard
@@ -4815,6 +4819,622 @@ The first term
 \end_inset
 
 . The argument above covers every allowed suffix. The full proof is in matrix-transport.md.
+\end_layout
+
+\begin_layout Section*
+Joining the two four-crossing sites
+\end_layout
+
+\begin_layout Standard
+Assume the earlier star, one-site and serial results. Deleting a dead gate preserves every retained predecessor edge, so assume the chain live. The previous reductions leave 
+\begin_inset Formula $u=w+t$
+\end_inset
+
+, 
+\begin_inset Formula $U=w+u$
+\end_inset
+
+, 
+\begin_inset Formula $h=1$
+\end_inset
+
+ and 
+\begin_inset Formula $3K/2<UQ<8K/5$
+\end_inset
+
+. The first nonstar step is at or before 
+\begin_inset Formula $w$
+\end_inset
+
+ and skips exactly one entry after its larger parent. If it is at index 
+\begin_inset Formula $r$
+\end_inset
+
+, its initial shape is 
+\begin_inset Formula $p,z=p+v,p+q$
+\end_inset
+
+ with 
+\begin_inset Formula $v<q\le p$
+\end_inset
+
+. Call a use after 
+\begin_inset Formula $r$
+\end_inset
+
+ of an input before 
+\begin_inset Formula $r$
+\end_inset
+
+ an injection. A crossing shared by the two exceptional sites is already covered, so every injection precedes the second hole.
+\end_layout
+
+\begin_layout Standard
+To count crossings at the first site, set its output to one, set older entries to zero and propagate the coefficient 
+\begin_inset Formula $C$
+\end_inset
+
+ to the endpoint. To measure an injection at 
+\begin_inset Formula $i$
+\end_inset
+
+, start instead with zeros and introduce a single unit there; write 
+\begin_inset Formula $T_i$
+\end_inset
+
+ for its endpoint. Suppress all other injections. Both programs increase after contracting copies. At the second hole 
+\begin_inset Formula $2P$
+\end_inset
+
+ follows 
+\begin_inset Formula $P+u$
+\end_inset
+
+. In the projected chain 
+\begin_inset Formula $P'=2^e(w'+u')>u'$
+\end_inset
+
+ as soon as the core is positive. Thus this is the only remaining gate that can omit its predecessor. This verifies the construction bounds even though the coefficient is propagated across the second hole.
+\end_layout
+
+\begin_layout Standard
+Let 
+\begin_inset Formula $s$
+\end_inset
+
+ count the internal gates after 
+\begin_inset Formula $r$
+\end_inset
+
+, excluding the injections. If the projection for 
+\begin_inset Formula $T_i$
+\end_inset
+
+ meets 
+\begin_inset Formula $H_i$
+\end_inset
+
+ internal gates with a zero input, it costs at most 
+\begin_inset Formula $s-H_i$
+\end_inset
+
+ additions. The full replay costs 
+\begin_inset Formula $s$
+\end_inset
+
+, and 
+\begin_inset Formula $C\le 2^{H_i}T_i$
+\end_inset
+
+: at a zero parent the factor can at most double; otherwise the ratio bound is preserved by addition. Let 
+\begin_inset Formula $w_i$
+\end_inset
+
+ count the original chronological doublings between 
+\begin_inset Formula $r$
+\end_inset
+
+ and 
+\begin_inset Formula $i$
+\end_inset
+
+. At 
+\begin_inset Formula $i$
+\end_inset
+
+ the full replay already dominates the new unit by 
+\begin_inset Formula $2^{w_i}$
+\end_inset
+
+, so also 
+\begin_inset Formula $2^{w_i}T_i\le C$
+\end_inset
+
+. For a reference to 
+\begin_inset Formula $a_j$
+\end_inset
+
+ at 
+\begin_inset Formula $i$
+\end_inset
+
+ put 
+\begin_inset Formula $Q_i=2^{w_i}a_jT_i$
+\end_inset
+
+, 
+\begin_inset Formula $c_i=r-1-j+H_i-w_i$
+\end_inset
+
+, 
+\begin_inset Formula $A=zC$
+\end_inset
+
+ and 
+\begin_inset Formula $h_0=r-1+s$
+\end_inset
+
+. Then 
+\begin_inset Formula $Q_i\le A\le2^{c_i}Q_i$
+\end_inset
+
+. The population of this branch is at most 
+\begin_inset Formula $2^{h_0-c_i-\lambda(Q_i)}$
+\end_inset
+
+. Two nested injections can be built together by adding the second input to the running first projection at that gate; this costs one further addition. The positivity already supplied by the first seed preserves the contractions. These are the hypotheses for the four-, five- and six-crossing counts. The full numerical case split and the exchanges for a unique use or an empty link are given in first-crossings.md.
+\end_layout
+
+\begin_layout Standard
+After those estimates the first site also has exactly four crossings. Its two parents coincide; the entries are 
+\begin_inset Formula $p,z=p+v,2p$
+\end_inset
+
+, with 
+\begin_inset Formula $p>3v$
+\end_inset
+
+ and exactly two later references to 
+\begin_inset Formula $z$
+\end_inset
+
+. All other inputs before 
+\begin_inset Formula $2p$
+\end_inset
+
+ cease to be available to the suffix except through these crossings. If 
+\begin_inset Formula $b$
+\end_inset
+
+ is the distance from 
+\begin_inset Formula $v$
+\end_inset
+
+ to 
+\begin_inset Formula $p$
+\end_inset
+
+, then 
+\begin_inset Formula $p/v>(3/4)2^b$
+\end_inset
+
+. Hence from 
+\begin_inset Formula $v$
+\end_inset
+
+ to 
+\begin_inset Formula $p$
+\end_inset
+
+ all steps double except possibly the very first. For the last of the two injections the full-cost equality forces 
+\begin_inset Formula $C/T_i>(3/4)2^{H_i}$
+\end_inset
+
+. Write 
+\begin_inset Formula $m_0$
+\end_inset
+
+ for the internal gates before 
+\begin_inset Formula $i$
+\end_inset
+
+ and 
+\begin_inset Formula $a=H_i-m_0$
+\end_inset
+
+. The coefficient at 
+\begin_inset Formula $i$
+\end_inset
+
+ is 
+\begin_inset Formula $B_i\le2^{m_0}$
+\end_inset
+
+. Each later zero-parent gate adds at most 
+\begin_inset Formula $B_i$
+\end_inset
+
+ to the full-to-marked ratio; hence 
+\begin_inset Formula $C/T_i\le(a+1)B_i$
+\end_inset
+
+. This rules out 
+\begin_inset Formula $a\ge2$
+\end_inset
+
+. If 
+\begin_inset Formula $a=0$
+\end_inset
+
+ the cut is serial. At 
+\begin_inset Formula $a=1$
+\end_inset
+
+ the only return must occur immediately after 
+\begin_inset Formula $i$
+\end_inset
+
+, since an intervening positive gate would already double the marked coefficient, leaving ratio at most 
+\begin_inset Formula $3B_i/2$
+\end_inset
+
+. Its older operand has full coefficient greater than 
+\begin_inset Formula $B_i/2$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The strict bound also gives 
+\begin_inset Formula $B_i>(3/4)2^{m_0}$
+\end_inset
+
+. All internal gates before 
+\begin_inset Formula $i$
+\end_inset
+
+ double their scalar input: the first departure could grow by at most three halves because all previous positive values would be powers of two. A repeated numerical coefficient occurs only across an injection copy. Consequently the first fork has the same shape as the final fork, after the known short exchanges. Consecutive uses, or uses separated only by a return to the predecessor of the first use, admit a star replacement retaining the two outgoing values. An interior return followed by a doubling is absorbed by replacing 
+\begin_inset Formula $Z,Z+z,2Z+z$
+\end_inset
+
+ by 
+\begin_inset Formula $Z,2Z,2Z+z$
+\end_inset
+
+. This keeps the final input 
+\begin_inset Formula $X_1$
+\end_inset
+
+ before the second use and its output 
+\begin_inset Formula $V_1$
+\end_inset
+
+. The final site's boundary is unaffected because this injection occurs at or before 
+\begin_inset Formula $u_2$
+\end_inset
+
+. In the resulting first block, if the injection immediately follows 
+\begin_inset Formula $2p$
+\end_inset
+
+, use 
+\begin_inset Formula $z+p,z+2p$
+\end_inset
+
+ instead of 
+\begin_inset Formula $2p,z+2p$
+\end_inset
+
+. Thus both remaining blocks have 
+\begin_inset Formula $q_j\ge2$
+\end_inset
+
+ below.
+\end_layout
+
+\begin_layout Standard
+For 
+\begin_inset Formula $j=1,2$
+\end_inset
+
+ each block begins with an optional star addition to 
+\begin_inset Formula $u_j$
+\end_inset
+
+ giving 
+\begin_inset Formula $U_j$
+\end_inset
+
+, then forms 
+\begin_inset Formula $P_j=2^{e_j}U_j$
+\end_inset
+
+, 
+\begin_inset Formula $s_j=P_j+u_j$
+\end_inset
+
+, doubles 
+\begin_inset Formula $P_j$
+\end_inset
+
+ to 
+\begin_inset Formula $Z_j=2^{q_j}P_j$
+\end_inset
+
+, forms 
+\begin_inset Formula $T_j=Z_j+s_j$
+\end_inset
+
+, doubles to 
+\begin_inset Formula $X_j=2^{d_j}T_j$
+\end_inset
+
+, and adds 
+\begin_inset Formula $s_j$
+\end_inset
+
+ again to reach 
+\begin_inset Formula $V_j$
+\end_inset
+
+. Here 
+\begin_inset Formula $e_j,d_j\ge1$
+\end_inset
+
+. The ordinary middle extends from 
+\begin_inset Formula $V_1$
+\end_inset
+
+ through 
+\begin_inset Formula $U_2$
+\end_inset
+
+. Its first gate can return to 
+\begin_inset Formula $X_1$
+\end_inset
+
+, and its last gate is 
+\begin_inset Formula $U_2=u_2+w_2$
+\end_inset
+
+. These can be the very same gate. No other minor parent in the middle precedes 
+\begin_inset Formula $V_1$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Divide out the ordinary chronological doublings in each star segment, and write its value as the weighted sum of independent sets in its minor-interval graph. Let 
+\begin_inset Formula $A,A_0$
+\end_inset
+
+ be the prefix values at 
+\begin_inset Formula $U_1,u_1$
+\end_inset
+
+ and 
+\begin_inset Formula $B,B_0$
+\end_inset
+
+ the terminal sums with the return allowed or deleted. Let 
+\begin_inset Formula $M_{\beta\gamma}$
+\end_inset
+
+ be the middle sum when its first return is deleted if 
+\begin_inset Formula $\beta=1$
+\end_inset
+
+ and its last minor interval is deleted if 
+\begin_inset Formula $\gamma=1$
+\end_inset
+
+. A repeated deletion deletes one interval. Set 
+\begin_inset Formula $c_j=2^{-q_j}$
+\end_inset
+
+, 
+\begin_inset Formula $x_j=2^{-e_j}$
+\end_inset
+
+ and 
+\begin_inset Formula $y_j=2^{-d_j}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The normalized first output 
+\begin_inset Formula $X_1$
+\end_inset
+
+ is 
+\begin_inset Formula $I=A+c_1(A+x_1A_0)$
+\end_inset
+
+; the extra amount at 
+\begin_inset Formula $V_1$
+\end_inset
+
+ is 
+\begin_inset Formula $J=c_1y_1(A+x_1A_0)$
+\end_inset
+
+. All middle paths receive 
+\begin_inset Formula $I$
+\end_inset
+
+, but only those entering at 
+\begin_inset Formula $V_1$
+\end_inset
+
+ receive 
+\begin_inset Formula $J$
+\end_inset
+
+. For each output choice this gives
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Formula \[H_0=IM_{00}+JM_{10},\qquad H_1=IM_{01}+JM_{11}.\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+These are the normalized 
+\begin_inset Formula $U_2,u_2$
+\end_inset
+
+. When the middle is one gate, the four masses in order 
+\begin_inset Formula $00,10,01,11$
+\end_inset
+
+ are 
+\begin_inset Formula $2,1,1,1$
+\end_inset
+
+. Substitution into the second block gives the full normalized endpoint
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Formula \[\mathcal P=H_0 B+c_2(H_0+x_2H_1)(B+y_2B_0).\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Represent this expression by two roots, each with two optional children that require their own root. A child conflicts only with its designated end interval if present. The right child of the first root and the left child of the second root can both conflict with the very same ordinary interval in the middle. Give them its two private exterior sites. Conditions on that interval are counted once. The prefix, middle and terminal graphs are each counted once.
+\end_layout
+
+\begin_layout Standard
+The interval proof extends to these shared boundaries. Minimize first the number of roots and then the number of ordinary positions in a counterexample to the population bound. If 
+\begin_inset Formula $t$
+\end_inset
+
+ roots are absent from a relaxed prefix, compare that relaxed sum 
+\begin_inset Formula $H$
+\end_inset
+
+ with the true branch in which a subset of 
+\begin_inset Formula $s$
+\end_inset
+
+ of these roots is selected. The unshifted branch deletes the 
+\begin_inset Formula $2(t-s)$
+\end_inset
+
+ children of the other roots, losing at most a factor 
+\begin_inset Formula $4^{t-s}$
+\end_inset
+
+ from 
+\begin_inset Formula $H$
+\end_inset
+
+. It has 
+\begin_inset Formula $N-3t+2s$
+\end_inset
+
+ positions and fewer roots. If 
+\begin_inset Formula $H$
+\end_inset
+
+ reached the full binade 
+\begin_inset Formula $2^k$
+\end_inset
+
+, each of the 
+\begin_inset Formula $2^t$
+\end_inset
+
+ branches would cost at most 
+\begin_inset Formula $2^{N-k-t}$
+\end_inset
+
+; summing contradicts a violation. Thus every such proper prefix is below the threshold.
+\end_layout
+
+\begin_layout Standard
+With all roots present, deleting a child turns its root and sibling into two ordinary alternatives joined by an edge; place these at the sibling's exterior site. In the selected branch delete its conflicting ordinary vertex if present and make the sibling a free ordinary child. The deletion-to-link ratio is at most 
+\begin_inset Formula $2^{1+\delta}$
+\end_inset
+
+ with 
+\begin_inset Formula $\delta$
+\end_inset
+
+ equal to zero or one; erasing the root and that ordinary vertex gives the comparison. When selecting an ordinary vertex with 
+\begin_inset Formula $d$
+\end_inset
+
+ ordinary neighbors and 
+\begin_inset Formula $b$
+\end_inset
+
+ child neighbors, project the deletion choices by erasing all 
+\begin_inset Formula $d+b$
+\end_inset
+
+ neighbors. The ratio is at most 
+\begin_inset Formula $2^{d+b}$
+\end_inset
+
+ and the link uses 
+\begin_inset Formula $N-1-d-b$
+\end_inset
+
+ positions. This includes 
+\begin_inset Formula $b=2$
+\end_inset
+
+ at the shared middle interval; install both resulting ordinary alternatives at the other available ends. Both branches fit half the allowance if the deletion kept its binade. Together these arguments give the strict proper-prefix bound required by the finite proof.
+\end_layout
+
+\begin_layout Standard
+Each root is isolated in the ordinary graph and each child touches at most one ordinary interval. Containment absorption, the suffix product estimates and the integer excess bound therefore retain their stated hypotheses for the relaxed prefixes. The finite verifier leaves 27 light traces and 20 possible placements of one active root with children. No trace admits two disjoint active placements. Distinct roots use distinct positive positions even when their children meet the same ordinary neighbor. Thus the existing exact trace checks suffice for this larger graph class. The full transfer and the checks on shared slots are given in interface-roots.md.
+\end_layout
+
+\begin_layout Standard
+If 
+\begin_inset Formula $N$
+\end_inset
+
+ is the number of ordinary intervals plus six special positions, let 
+\begin_inset Formula $E$
+\end_inset
+
+ count the doublings of the three ordinary segments plus both sums 
+\begin_inset Formula $e_j+q_j+d_j$
+\end_inset
+
+. Each block uses three other additions, making 
+\begin_inset Formula $s_j,T_j,V_j$
+\end_inset
+
+. Thus 
+\begin_inset Formula $n=2^E\mathcal P$
+\end_inset
+
+ and 
+\begin_inset Formula $L=N+E$
+\end_inset
+
+. The interval inequality for 
+\begin_inset Formula $\mathcal P$
+\end_inset
+
+ gives the claimed inequality for 
+\begin_inset Formula $n$
+\end_inset
+
+. The physical identity, hypotheses and verification commands are in two-site-interface.md. The argument covers any length with two missing predecessors; it supplies no reduction for an arbitrary third site.
 \end_layout
 
 \end_body

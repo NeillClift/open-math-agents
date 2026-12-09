@@ -1,5 +1,7 @@
 # Two nonstar steps in a Knuth–Stolarsky construction
 
+**Two-site result, 8 December 2026.** The [shared middle interval proof](two-site-interface.md) now gives the construction inequality for every parent-labelled chain with at most two missing predecessors. It uses the project's earlier computer-assisted results, which await independent review. Unrestricted KS remains open.
+
 Research update, 8 December 2026. Fix both parents at each addition in a live, strictly increasing chain of length $L$ ending at $n$. A nonstar step omits the immediate predecessor. The assertion here is $\nu(n)\le2^{L-\lambda(n)}$. A shortest chain in the stated class gives ordinary KS for its endpoint. General two-site KS remains open. The broad results use the [one-site proof candidate](one-nonstar-step.md), including its computer-assisted star-chain foundation. The elementary two-block calculation below has a separate proof.
 
 **Nearby-prefix follow-up.** The [boundary analysis](nearby-prefix.md) gives an ancestry exchange and a way to combine two distinct side operands before estimating their population. A failed combined bound forces a run of doublings. The [labelled endpoint 526538](d2-side-sum.md) reaches the previous last-site residual and distinguishes the two estimates. The [two-side proof](two-side-closure.md) closes the entire two-addition case, including the pure-doubling prefix and its first-step exception. The remaining two-site case has one earlier operand in the addition from $w$ to $u$.

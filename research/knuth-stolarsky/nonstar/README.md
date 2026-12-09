@@ -1,5 +1,7 @@
 # Nonstar addition chains and the Knuth–Stolarsky bound
 
+**Two-site result, 8 December 2026.** The [shared middle interval proof](two-site-interface.md) now gives the construction inequality for every parent-labelled chain with at most two missing predecessors. It uses the project's earlier computer-assisted results, which await independent review. Unrestricted KS remains open.
+
 For a strictly increasing addition chain of length $L$ ending at $n$, write $\lambda(n)=\lfloor\log_2 n\rfloor$ and let $\nu(n)$ count its binary ones. This research note studies the construction inequality $\nu(n)\le 2^{L-\lambda(n)}$. When $L$ is the shortest possible length $\ell(n)$, the inequality gives the scalar Knuth–Stolarsky bound for that endpoint. The unrestricted conjecture remains open.
 
 The [updated manuscript](Nonstar-chains.pdf) and its [editable LyX source](Nonstar-chains.lyx) collect the one-site theorem and the reductions for two sites. The [one-site proof candidate](one-nonstar-step.md) depends on the computer-assisted [star-chain interval theorem](../star/README.md). Its extra finite check handles a prerequisite that can enter after its child. The [two-site proof index](two-nonstar-steps.md) distinguishes unrestricted-length deductions, necessary conditions for a least counterexample, and finite controls.
