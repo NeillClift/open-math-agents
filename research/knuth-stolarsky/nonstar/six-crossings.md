@@ -1,5 +1,7 @@
 # One nonstar site with six crossing parent arcs
 
+The [five-crossing proof](five-crossings.md) builds on the six-crossing theorem below and supersedes the open five-crossing cases discussed at the end.
+
 This is conditional on the weighted interval theorem for activities
 `2^-w`, including repeated intervals and all nonnegative integer weights.
 Let the notation be as in mandatory-cover.txt. The one mandatory site

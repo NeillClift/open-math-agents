@@ -93,7 +93,9 @@ One optimal nonstar construction with both signs and two zeros is $1,2,4,8,9,16,
 
 There is a precise obstruction to simply allowing another zero gap. With weights $(0,4,0,8,0,16)$, take all eight subsets of the zero positions, the seven nonempty subsets of the other positions, and two more choices $\{1,6\},\{3,6\}$. Every set is nonconsecutive. Their sum has integer part 8 and fractional bits at depths $4,8,12,15,16,20,24,28$. It has nine ones and binade 3, exceeding $2^{6-3}=8$. This is a counterexample to the set-family relaxation. It does not supply an addition chain violating KS. Going beyond this boundary requires a restriction on which path families or weights an addition graph can realize, or recovering unused physical doubling budget.
 
-## What to attack next
+## Earlier bounds for four and five crossings
+
+The [subsequent five-crossing proof](five-crossings.md) settles the five-crossing cases left open in this section and identifies the repeated-use four-crossing case as the remaining one-site question.
 
 At a mandatory site with few crossing arcs, group choices with the same surviving graph before bounding population. For a group with common graph $K$ and total prefactor $Z$, its exact mass is $ZP(K)$; its population is at most $\nu(Z)2^{|K|-\lambda(P(K))}$. This accounts for carries between choices with the same remaining paths. Choices leaving different but overlapping graphs still share paths. Bounding the carries in that shared part could close cases missed by the separate estimates.
 
