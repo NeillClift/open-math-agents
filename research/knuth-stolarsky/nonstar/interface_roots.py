@@ -74,12 +74,16 @@ class System:
     def reduce(self, ordinary_off=(), child_off=(), root_flags=None):
         """Build the class member for an unshifted branch, including cliques."""
         root_flags = root_flags or {}
-        ordinary = {v:row for v,row in self.ordinary.items() if v not in ordinary_off}
+        # Give each old site a left and a right copy. Intersection still means
+        # sharing an old site. Opposite ports are now distinct even on [x,x].
+        ordinary = {v: (piece, 2*l, 2*r+1, w)
+                    for v, (piece,l,r,w) in self.ordinary.items()
+                    if v not in ordinary_off}
         roots = {}
 
         def put_child(label, weight, port, companion=None):
             if port is None:
-                group = "isolated " + label
+                group = object()  # fresh even if the caller used similar names
                 ordinary[label] = (group,0,1,weight)
                 if companion:
                     other,q = companion
@@ -115,7 +119,7 @@ class System:
                 c,w,port = later[0]
                 put_child(c,q+w,port,(root,q))
             else:
-                ordinary[root] = ("isolated "+root,0,0,q)
+                ordinary[root] = (object(),0,0,q)
         return System(ordinary,roots)
 
 
@@ -164,6 +168,34 @@ def check(g):
     return deletion_checks,root_branches
 
 
+def check_representation():
+    # Both free children can be selected when the shared marked zero is absent.
+    ports = [("a",1,("z","L")), ("b",1,("z","R"))]
+    singleton = System({"z":("p",0,0,0)}, {"r":(2,ports)})
+    assert singleton.mass() == Fraction(45,16)
+    assert singleton.reduce(root_flags={"r":True}).mass() == Fraction(13,4)
+    check(singleton)
+    different_roots = {"r":(2,[ports[0],("c",1,None)]),
+                       "s":(3,[ports[1],("d",1,None)])}
+    check(System({"z":("p",0,0,0)}, different_roots))
+
+    # Piece identifiers are arbitrary. An isolated replacement gets its own
+    # piece even when a user-supplied name matches our old naming convention.
+    free = [("a",1,None), ("b",1,None)]
+    named = System({"z":("isolated a",0,1,0)}, {"r":(2,free)})
+    assert named.mass() == Fraction(25,8)
+    assert named.reduce(root_flags={"r":True}).mass() == Fraction(9,2)
+    check(named)
+
+
+def check_nonmonotone_prefix():
+    children = [("a",1,None), ("b",1,None)]
+    g = System({"u":("U",0,0,2), "v":("V",0,0,2)}, {"r":(2,children)})
+    masses = (g.mass(off=["r","u","v"],relaxed=["r"]), g.mass(off=["u","v"]),
+              g.mass(off=["v"]), g.mass())
+    assert masses == (Fraction(9,4), Fraction(25,16), Fraction(125,64), Fraction(625,256))
+
+
 def fixtures():
     for shape, flipped, pattern in product(range(5),range(2),range(4)):
         a = {"v":("left",0,3,pattern%3),"w":("right",0,3,(pattern+1)%3)}
@@ -191,6 +223,8 @@ def fixtures():
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("Enable assertions for these controls.")
+    check_representation()
+    check_nonmonotone_prefix()
     rows = deletions = branches = 0
     for system in fixtures():
         d,b = check(system)
@@ -198,4 +232,4 @@ if __name__ == "__main__":
         deletions += d
         branches += b
     print(f"{rows} shared-piece systems, {deletions} deletion/link checks, "
-          f"{branches} missing-root branches")
+          f"{branches} missing-root branches; both representation regressions passed")

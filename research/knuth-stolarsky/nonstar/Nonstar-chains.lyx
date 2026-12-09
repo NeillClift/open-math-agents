@@ -161,7 +161,7 @@ Fix an addition chain
 \end_layout
 
 \begin_layout Standard
-A right-to-left induction now reduces the construction inequality for every labelled addition chain to the weighted interval inequality with marked ends. This gives a candidate proof of unrestricted Knuth–Stolarsky, conditional on the earlier computer-assisted graph argument. The reduction and the graph argument can be reviewed separately. Neither has been independently certified.
+A right-to-left induction now reduces the construction inequality for every labelled addition chain to the weighted interval inequality with marked ends. This gives a candidate proof of unrestricted Knuth–Stolarsky, conditional on the earlier computer-assisted graph argument. An audit of the graph calculation recovered all 27 scalar traces and gave direct bounds for the 20 active marked placements. The analytic bounds and the passage from a chain to the graph remain separate proof obligations. The full argument awaits formal verification.
 \end_layout
 
 \begin_layout Section*
@@ -6414,7 +6414,171 @@ Finally apply the two-output interval calculation of the preceding section once 
 \end_layout
 
 \begin_layout Standard
-The main remaining verification task is the marked interval inequality, especially its transfer to the finite star verifier. The new tests exercise both rank-preserving rewrites with up to 12 protected blocks and compare the physical endpoint with its graph mass through 64 blocks. They supplement the induction; the deduction for arbitrary rank rests on the invariant above. The proof, replay commands and dependencies are recorded in hole-induction.md.
+Tests exercise both rank-preserving rewrites with up to 12 protected blocks and compare the physical endpoint with its graph mass through 64 blocks. The argument at arbitrary rank uses the invariant above. The proof and replay commands are in hole-induction.md.
+\end_layout
+
+\begin_layout Section*
+Audit of the marked interval calculation
+\end_layout
+
+\begin_layout Standard
+One ordinary interval of weight zero can supply both ends to two children of weight one with a common root of weight two. An admissible selection contains each selected child's root. When the root is selected and its activity is taken out, selecting the zero gives one choice. Omitting it gives 
+\begin_inset Formula $(1+1/2)^2$
+\end_inset
+
+, since both children can then be selected together. The unshifted branch thus has mass 
+\begin_inset Formula $13/4$
+\end_inset
+
+, and the full graph has mass 
+\begin_inset Formula $2+(13/4)/4=45/16$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The auxiliary checker put both children at the same site, lost their joint choice, and returned 
+\begin_inset Formula $3$
+\end_inset
+
+. Replacing 
+\begin_inset Formula $[l,r]$
+\end_inset
+
+ by 
+\begin_inset Formula $[2l,2r+1]$
+\end_inset
+
+ preserves intersections and separates opposite ports. Another error placed an isolated child on an existing piece with the same name. For an ordinary zero and two unattached weight-one children of a weight-two root, fresh piece identities give the correct selected-root branch 
+\begin_inset Formula $2(1+1/2)^2=9/2$
+\end_inset
+
+ in place of 
+\begin_inset Formula $15/4$
+\end_inset
+
+. The finite verifier uses conflict sets directly.
+\end_layout
+
+\begin_layout Standard
+Smoothing this shared zero by raising both child weights gives 
+\begin_inset Formula $89/64$
+\end_inset
+
+, whereas half the original mass is 
+\begin_inset Formula $90/64$
+\end_inset
+
+. A marked root already supplies a positive position, so the reduction can omit the smoothing step.
+\end_layout
+
+\begin_layout Standard
+A relaxed prefix admits a child freely while its root is missing. With two weight-one children followed by their weight-two root and two isolated weight-two ordinary vertices, the successive masses from length two are 
+\begin_inset Formula $9/4,\ 25/16,\ 125/64,\ 625/256$
+\end_inset
+
+. The final binade begins at two. A proper prefix can cross its threshold and later fall below it. The reason for discarding such a prefix is the deletion lemma for a least counterexample.
+\end_layout
+
+\begin_layout Standard
+After containment absorption, call a positive position light if its weight is at most seven. A root is active in the light list when the list contains both that root and at least one of its children. Distinct active roots need disjoint positive positions, even when their children touch the same ordinary interval. A separate integer calculation reproduced all 27 scalar traces. Only eight traces admit an active root. They give 20 placements of one active root and none of two. Further roots may still occur in the heavy part.
+\end_layout
+
+\begin_layout Standard
+Divide the mass by 
+\begin_inset Formula $2^m$
+\end_inset
+
+, where 
+\begin_inset Formula $m$
+\end_inset
+
+ counts the independent zero anchors, and write 
+\begin_inset Formula $K=2^C$
+\end_inset
+
+ for the resulting binade threshold. For 
+\begin_inset Formula $t$
+\end_inset
+
+ positive positions of total weight 
+\begin_inset Formula $W$
+\end_inset
+
+ touching 
+\begin_inset Formula $D$
+\end_inset
+
+ anchors, set 
+\begin_inset Formula $E=C+W+D$
+\end_inset
+
+. If 
+\begin_inset Formula $r$
+\end_inset
+
+ counts the residual zeros, the propagation lemma settles a proper prefix when 
+\begin_inset Formula $6\le E\le 2^{t+1+r-C}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Twelve placements satisfy this condition with exactly one light child of the active root. The second child is heavy, making the prefix proper.
+\end_layout
+
+\begin_layout Standard
+Four more placements satisfy the same condition if a heavy position remains. At a full endpoint 
+\begin_inset Formula $r=0$
+\end_inset
+
+ and 
+\begin_inset Formula $K=2$
+\end_inset
+
+. Removing the whole root family leaves one ordinary positive of weight three touching two anchors. Its normalized mass is 
+\begin_inset Formula $B=1+2^{-5}=33/32$
+\end_inset
+
+. The relaxed mass 
+\begin_inset Formula $J$
+\end_inset
+
+ with just the root missing is below two by the deletion lemma. For root weight 
+\begin_inset Formula $q\ge2$
+\end_inset
+
+, the full normalized mass is 
+\begin_inset Formula $B+2^{-q}J<33/32+1/2<2$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+In three placements the two weight-one positions before the root have no anchor neighbors and 
+\begin_inset Formula $r=0$
+\end_inset
+
+. The empty choice and the two singletons already contribute 
+\begin_inset Formula $1+1/2+1/2=K=2$
+\end_inset
+
+, even if those positions conflict. In the last placement the first position is a weight-one child with no anchor neighbor. The residual graph is an edge with three independent sets. Blocking at most one endpoint leaves at least two independent sets. This proper prefix therefore reaches 
+\begin_inset Formula $3+2/2=K=4$
+\end_inset
+
+. Both cases contradict the deletion lemma.
+\end_layout
+
+\begin_layout Standard
+A second implementation visited 99,147 prefixes and checked the population at 7,681 light endpoints reaching threshold. It admitted additional residual graphs. Both calculations rely on the same propagation lemma.
+\end_layout
+
+\begin_layout Standard
+A proof assistant can verify the enumeration. One must prove that every remaining case is represented and that the checker excludes only impossible violations. The kernel can then verify certificates produced by an external program. The propagation lemma for arbitrarily heavy continuations and the physical-chain rewrites still need formal proofs. The exact examples and replay commands are in marked-interval-audit.md.
 \end_layout
 
 \end_body
