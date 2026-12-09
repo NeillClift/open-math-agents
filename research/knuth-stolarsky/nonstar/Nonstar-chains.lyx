@@ -1598,7 +1598,7 @@ Here is what the construction lengths buy. The term
 \end_layout
 
 \begin_layout Standard
-The remaining target is thus a pair of nearby prefix entries: either 
+This reduction gives two types of nearby prefix entries: either 
 \begin_inset Formula $u=w+t_1$
 \end_inset
 
@@ -1609,8 +1609,12 @@ The remaining target is thus a pair of nearby prefix entries: either
  with distinct side operands. The last-site binade and carry requirements still apply. The example at 4151 shows why those two numerical requirements alone do not settle the problem.
 \end_layout
 
+\begin_layout Standard
+The proofs of the reductions used above are in two-nonstar-steps.md, mass-last-site.md and two-port-edge.md.
+\end_layout
+
 \begin_layout Section*
-The next two boundary cases
+The two boundary cases
 \end_layout
 
 \begin_layout Standard
@@ -1825,32 +1829,612 @@ For
  that cannot be separated this way remains open.
 \end_layout
 
-\begin_layout Standard
-The pure-doubling branch is a more specific next target. If 
-\begin_inset Formula $w=2^\delta a$
-\end_inset
-
-, then 
-\begin_inset Formula $n=a[2^\delta(C+B)+C]+bC$
-\end_inset
-
-. Dropping 
-\begin_inset Formula $bC$
-\end_inset
-
- saves one addition and leaves a serial construction starting at 
-\begin_inset Formula $a$
-\end_inset
-
-. The smaller term already fits half the budget, since its prefix stops at 
-\begin_inset Formula $b$
-\end_inset
-
-. This closes the case unless the smaller term pushes the larger across a binade and its population exceeds the number of forced carries. The calculation is in nearby-prefix.md.
+\begin_layout Section*
+Two side additions before the last missing predecessor
 \end_layout
 
 \begin_layout Standard
-The companion notes two-nonstar-steps.md, mass-last-site.md and two-port-edge.md give the full arguments, labelled examples and exact controls. The construction bound for arbitrary chains with two nonstar steps remains open.
+The two-site construction bound holds for the entire case 
+\begin_inset Formula $d=2$
+\end_inset
+
+. This includes a pure run of doublings from 
+\begin_inset Formula $a$
+\end_inset
+
+ to 
+\begin_inset Formula $w$
+\end_inset
+
+ and a run with an exceptional first step. Here and below we use the one-site construction bound and its serial extension, including their computer-assisted premises. The argument applies to the given parent-labelled construction of length 
+\begin_inset Formula $L$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Let 
+\begin_inset Formula $i$
+\end_inset
+
+ be the index of 
+\begin_inset Formula $w$
+\end_inset
+
+ and let 
+\begin_inset Formula $u=w+a+b$
+\end_inset
+
+ be reached by two star additions using entries from before 
+\begin_inset Formula $w$
+\end_inset
+
+. The chain then forms 
+\begin_inset Formula $u+w$
+\end_inset
+
+, doubles it 
+\begin_inset Formula $e$
+\end_inset
+
+ times to 
+\begin_inset Formula $P$
+\end_inset
+
+, forms 
+\begin_inset Formula $S=P+u$
+\end_inset
+
+, and bypasses 
+\begin_inset Formula $S$
+\end_inset
+
+ to form 
+\begin_inset Formula $2P$
+\end_inset
+
+. In the last-site residual, 
+\begin_inset Formula $P>3u$
+\end_inset
+
+, so 
+\begin_inset Formula $e\ge1$
+\end_inset
+
+. The star suffix uses 
+\begin_inset Formula $S$
+\end_inset
+
+ twice and has no other reference to entries before 
+\begin_inset Formula $2P$
+\end_inset
+
+. The equal-operand case was settled above. For 
+\begin_inset Formula $a>b$
+\end_inset
+
+, failure of the grouped side-sum estimate gives 
+\begin_inset Formula $(2^{\delta+1}-1)(a+b)<2w$
+\end_inset
+
+, where 
+\begin_inset Formula $\delta\ge1$
+\end_inset
+
+. We therefore need only 
+\begin_inset Formula $R=(a+b)/w<2/3$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Subsection*
+Transferring the right-suffix lemma
+\end_layout
+
+\begin_layout Standard
+Write 
+\begin_inset Formula $p$
+\end_inset
+
+ for the index of 
+\begin_inset Formula $P$
+\end_inset
+
+ and 
+\begin_inset Formula $A$
+\end_inset
+
+ for the weighted independence sum of the 
+\begin_inset Formula $c$
+\end_inset
+
+ ordinary right intervals. Put 
+\begin_inset Formula $k=\lambda(SA)$
+\end_inset
+
+, 
+\begin_inset Formula $K=2^k$
+\end_inset
+
+, and 
+\begin_inset Formula $U=2^{p+1+c-k}$
+\end_inset
+
+. In the remaining binade the budget is 
+\begin_inset Formula $2U$
+\end_inset
+
+ and 
+\begin_inset Formula $PA>3K/2$
+\end_inset
+
+. The physical last-site calculation caps the combined parents of 
+\begin_inset Formula $2P$
+\end_inset
+
+ at 
+\begin_inset Formula $U/2$
+\end_inset
+
+ and each later reference to 
+\begin_inset Formula $S$
+\end_inset
+
+ at 
+\begin_inset Formula $U$
+\end_inset
+
+. A second use costing at most 
+\begin_inset Formula $U/2$
+\end_inset
+
+ already gives the required sum.
+\end_layout
+
+\begin_layout Standard
+Otherwise the second cap equals 
+\begin_inset Formula $U$
+\end_inset
+
+. Retain the right intervals starting at or beyond the second receiving gate. Write 
+\begin_inset Formula $A_2$
+\end_inset
+
+ for their independence sum and 
+\begin_inset Formula $c_0$
+\end_inset
+
+ for the number discarded. The cap has exponent 
+\begin_inset Formula $p+1+c-c_0-\lambda(SA_2)$
+\end_inset
+
+, so 
+\begin_inset Formula $SA_2<2K/2^{c_0}$
+\end_inset
+
+. Since 
+\begin_inset Formula $SA>3K/2$
+\end_inset
+
+, we have 
+\begin_inset Formula $A/A_2>(3/4)2^{c_0}$
+\end_inset
+
+. A discarded positive weight or intersecting pair would limit the extension factor for every retained independent choice to that threshold. Thus the discarded intervals are unmarked and pairwise disjoint, as required in the right-side placement lemma.
+\end_layout
+
+\begin_layout Standard
+Before the first reference to 
+\begin_inset Formula $S$
+\end_inset
+
+ there are only doublings. The only possible ordinary nondoubling between uses comes immediately after the first use and adds the value just before that use. After the second use only the very next gate can refer to an older value. For consecutive uses, or a lone intervening ordinary nondoubling, the boundary-preserving repairs of the four-crossing right-suffix lemma have only star steps after 
+\begin_inset Formula $P$
+\end_inset
+
+. The prefix through 
+\begin_inset Formula $P$
+\end_inset
+
+ can still contain its first hole. If an ordinary nondoubling between the uses is followed by a doubling, replace 
+\begin_inset Formula $Z,Z+S,(Z+S)+Z$
+\end_inset
+
+ by 
+\begin_inset Formula $Z,2Z,2Z+S$
+\end_inset
+
+. The discarded value has no other use by interval placement. These operations handle the case of zero intervening doublings and otherwise leave the form below.
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Formula \[Z=2^{h+1}P,\quad T=Z+S,\quad X=2^mT,\quad V=X+S,\quad m\ge1.\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+If 
+\begin_inset Formula $h=0$
+\end_inset
+
+, keep 
+\begin_inset Formula $P,S$
+\end_inset
+
+ and replace the next two gates 
+\begin_inset Formula $2P,T$
+\end_inset
+
+ by 
+\begin_inset Formula $S+P$
+\end_inset
+
+ and 
+\begin_inset Formula $(S+P)+P=T$
+\end_inset
+
+. The remaining gates use 
+\begin_inset Formula $T,S$
+\end_inset
+
+ and newer values, so this removes the last hole. We may take 
+\begin_inset Formula $h\ge1$
+\end_inset
+
+. The only possible return after 
+\begin_inset Formula $V$
+\end_inset
+
+ is 
+\begin_inset Formula $V+X$
+\end_inset
+
+ at the following gate. Every subsequent older operand is 
+\begin_inset Formula $V$
+\end_inset
+
+ or newer.
+\end_layout
+
+\begin_layout Standard
+For the 
+\begin_inset Formula $g$
+\end_inset
+
+ additions after 
+\begin_inset Formula $V$
+\end_inset
+
+, write 
+\begin_inset Formula $n=FV+HX$
+\end_inset
+
+ and set 
+\begin_inset Formula $Q=F+H$
+\end_inset
+
+. Without a return 
+\begin_inset Formula $H=0$
+\end_inset
+
+. With a return, 
+\begin_inset Formula $V$
+\end_inset
+
+ and 
+\begin_inset Formula $V+X$
+\end_inset
+
+ have coefficient pairs 
+\begin_inset Formula $(1,0),(1,1)$
+\end_inset
+
+ in the basis 
+\begin_inset Formula $(V,X)$
+\end_inset
+
+, so 
+\begin_inset Formula $F\le Q\le2F$
+\end_inset
+
+. Assigning both inputs the value 1 gives a star chain for 
+\begin_inset Formula $Q$
+\end_inset
+
+ in 
+\begin_inset Formula $g$
+\end_inset
+
+ steps. Assigning 
+\begin_inset Formula $V=1,X=0$
+\end_inset
+
+ gives one for 
+\begin_inset Formula $F$
+\end_inset
+
+ in at most 
+\begin_inset Formula $g-1$
+\end_inset
+
+ steps when a return occurs, by contracting the first copy; with no return 
+\begin_inset Formula $F=Q$
+\end_inset
+
+. Attach each star chain to the original prefix through 
+\begin_inset Formula $v=w,a,b$
+\end_inset
+
+. If 
+\begin_inset Formula $j$
+\end_inset
+
+ is its index, 
+\begin_inset Formula $2^{i-j}v\ge w$
+\end_inset
+
+. The one-step saving for 
+\begin_inset Formula $F$
+\end_inset
+
+ pays for the possible one-binade loss from 
+\begin_inset Formula $F\ge Q/2$
+\end_inset
+
+. Consequently
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Formula \[\nu(vF),\ \nu(vQ)\le M=2^{i+g-\lambda(wQ)}.\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The multiplicities of 
+\begin_inset Formula $2P$
+\end_inset
+
+ and 
+\begin_inset Formula $S$
+\end_inset
+
+ are 
+\begin_inset Formula $r=2^{h+m}Q$
+\end_inset
+
+ and 
+\begin_inset Formula $s=2^mQ+F$
+\end_inset
+
+. Substitution gives
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Formula \[n=2^e(2w+a+b)(2r+s)+(w+a+b)s.\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Here 
+\begin_inset Formula $2r+s$
+\end_inset
+
+ comprises three shifted copies of 
+\begin_inset Formula $Q,F$
+\end_inset
+
+, while 
+\begin_inset Formula $s$
+\end_inset
+
+ comprises two. Each of 
+\begin_inset Formula $w,a,b$
+\end_inset
+
+ occurs five times and the factor 2 on 
+\begin_inset Formula $w$
+\end_inset
+
+ changes only a shift. Population is subadditive, so 
+\begin_inset Formula $\nu(n)\le15M$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Let 
+\begin_inset Formula $D=e+h+m+2$
+\end_inset
+
+ and 
+\begin_inset Formula $\eta=s/(2r)\le3/8$
+\end_inset
+
+, using 
+\begin_inset Formula $F\le Q$
+\end_inset
+
+ and 
+\begin_inset Formula $h,m\ge1$
+\end_inset
+
+. Since 
+\begin_inset Formula $R<2/3$
+\end_inset
+
+ and 
+\begin_inset Formula $e\ge1$
+\end_inset
+
+, division of the endpoint identity yields
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Formula \[\frac{n}{2^D wQ}=(1+R/2)(1+\eta)+2^{-e-1}(1+R)\eta<\frac{191}{96}<2.\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Counting the gates from 
+\begin_inset Formula $w$
+\end_inset
+
+ gives 
+\begin_inset Formula $L=i+D+5+g$
+\end_inset
+
+. Since 
+\begin_inset Formula $\lambda(n)\le D+\lambda(wQ)+1$
+\end_inset
+
+, the budget 
+\begin_inset Formula $2^{L-\lambda(n)}$
+\end_inset
+
+ is at least 
+\begin_inset Formula $16M$
+\end_inset
+
+. This proves the asserted construction bound.
+\end_layout
+
+\begin_layout Standard
+Even for a prefix with more missing predecessors, a shortest chain for a least counterexample cannot already have this normalized form with 
+\begin_inset Formula $e,h,m\ge1$
+\end_inset
+
+. Leastness supplies the population bounds at the strictly smaller endpoints 
+\begin_inset Formula $w(B+C), (a+b)C$
+\end_inset
+
+ in the grouped test, or at 
+\begin_inset Formula $vQ,vF$
+\end_inset
+
+ in the shift test. This consequence assumes the displayed suffix.
+\end_layout
+
+\begin_layout Standard
+For a labelled control, take 
+\begin_inset Formula $1,2,4,5,8,13,26,52,104,208,213$
+\end_inset
+
+, with 
+\begin_inset Formula $5=4+1$
+\end_inset
+
+, 
+\begin_inset Formula $8=4+4$
+\end_inset
+
+, 
+\begin_inset Formula $13=8+5$
+\end_inset
+
+, and 
+\begin_inset Formula $213=208+5$
+\end_inset
+
+. Double three times to 
+\begin_inset Formula $w=1704$
+\end_inset
+
+, add 
+\begin_inset Formula $13$
+\end_inset
+
+ then 
+\begin_inset Formula $213$
+\end_inset
+
+ to get 
+\begin_inset Formula $u=1930$
+\end_inset
+
+, form 
+\begin_inset Formula $3634=u+w$
+\end_inset
+
+, and double five times to 
+\begin_inset Formula $P=116288$
+\end_inset
+
+. Make 
+\begin_inset Formula $S,2P$
+\end_inset
+
+ as above, use 
+\begin_inset Formula $h=2,m=9$
+\end_inset
+
+ and stop at 
+\begin_inset Formula $V$
+\end_inset
+
+. Here 
+\begin_inset Formula $L=36$
+\end_inset
+
+, 
+\begin_inset Formula $n=536961482$
+\end_inset
+
+, 
+\begin_inset Formula $g=0$
+\end_inset
+
+, 
+\begin_inset Formula $Q=1$
+\end_inset
+
+, 
+\begin_inset Formula $i=13$
+\end_inset
+
+, and 
+\begin_inset Formula $\lambda(w)=10$
+\end_inset
+
+. The bound is 
+\begin_inset Formula $15M=120$
+\end_inset
+
+ against a budget of 128. The previous deletion of the smaller side term left 535037469, below the binade boundary 536870912.
+\end_layout
+
+\begin_layout Standard
+The remaining two-site case now has 
+\begin_inset Formula $d=1$
+\end_inset
+
+, with 
+\begin_inset Formula $u=w+t$
+\end_inset
+
+ for an ancestor 
+\begin_inset Formula $t$
+\end_inset
+
+ of 
+\begin_inset Formula $w$
+\end_inset
+
+. The ancestry exchange sends a side operand outside that ancestry to the case just proved or removes a missing site. The complete calculation and its exact arithmetic control are in two-side-closure.md and two_side_check.py in the companion research directory.
 \end_layout
 
 \end_body

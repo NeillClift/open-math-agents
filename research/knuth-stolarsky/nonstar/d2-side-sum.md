@@ -53,3 +53,5 @@ The file d2_side_sum.py checks 10,876,652 parameter rows using four labelled pre
     1930, 3616, 7232, 14464, 16394, 32788, 65576, 131152, 262304, 524608, 526538.
 
 Use $4=3+1,\ 5=4+1,\ 8=4+4,\ 13=8+5,\ 109=104+5,\ 122=109+13,\ 226=122+104,\ 1930=1808+122,\ 3616=1808+1808,\ 16394=14464+1930,\ 526538=524608+1930$, with the indicated intervening doublings (and $3=2+1$). There are four crossing parent occurrences at each missing site. Neither has a unique exit, no occurrence crosses both sites, and the prefix has no single-input cut between the sites. The physical last-site checker enters its residual separate case. Here $w=104,\ a=13,\ b=5,\ e=3,\ r=128,\ s=33,\ B=2312,\ C=2345$. The older separate caps are $64+64+32=160$. Also $n-us=522512<524288$, and $\nu(us)=\nu(4026)=9>19-11$. The side sum gives $526538=484328+42210$, taking $64+64=128$. This example compares the specified certificates; it makes no claim of optimality.
+
+The [two-side proof](two-side-closure.md) covers the cases that remain when the grouped estimate misses.

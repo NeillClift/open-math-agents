@@ -2,7 +2,7 @@
 
 Research update, 8 December 2026. Fix both parents at each addition in a live, strictly increasing chain of length $L$ ending at $n$. A nonstar step omits the immediate predecessor. The assertion here is $\nu(n)\le2^{L-\lambda(n)}$. A shortest chain in the stated class gives ordinary KS for its endpoint. General two-site KS remains open. The broad results use the [one-site proof candidate](one-nonstar-step.md), including its computer-assisted star-chain foundation. The elementary two-block calculation below has a separate proof.
 
-**Nearby-prefix follow-up.** The [boundary analysis](nearby-prefix.md) gives an ancestry exchange and a way to combine two distinct side operands before estimating their population. A failed combined bound forces a run of doublings. The [labelled endpoint 526538](d2-side-sum.md) reaches the previous last-site residual and distinguishes the two estimates. Both boundary cases remain open.
+**Nearby-prefix follow-up.** The [boundary analysis](nearby-prefix.md) gives an ancestry exchange and a way to combine two distinct side operands before estimating their population. A failed combined bound forces a run of doublings. The [labelled endpoint 526538](d2-side-sum.md) reaches the previous last-site residual and distinguishes the two estimates. The [two-side proof](two-side-closure.md) closes the entire two-addition case, including the pure-doubling prefix and its first-step exception. The remaining two-site case has one earlier operand in the addition from $w$ to $u$.
 
 ## Which cases close?
 
@@ -14,7 +14,7 @@ Research update, 8 December 2026. Fix both parents at each addition in a live, s
 
 ## The next unresolved case
 
-In the remaining four-crossing pattern the only optional first step on the way from $u$ to $P$ is $U=u+w$. A pure run from $u$ permits serial composition. Otherwise the full-cost case requires $u/2<w<u$, the earlier missing site can be placed at or before $w$, and the steps immediately after $U$ double to $P$. Write $d$ for the number of additions from $w$ to $u$. These additions form $u=w+\sum_i t_i$ with all side operands strictly earlier than $w$. The expansion by these operands settles $d\ge3$, and also $d=2$ with equal side operands. The remaining cases have $d=1$, or $d=2$ with distinct side operands. The general relation between two nearby prefix entries and the coefficients with which the suffix uses them is still missing. [Reduction and budgets](mass-last-site.md)
+In the remaining four-crossing pattern the only optional first step on the way from $u$ to $P$ is $U=u+w$. A pure run from $u$ permits serial composition. Otherwise the full-cost case requires $u/2<w<u$, the earlier missing site can be placed at or before $w$, and the steps immediately after $U$ double to $P$. Write $d$ for the number of additions from $w$ to $u$. These additions form $u=w+\sum_i t_i$ with all side operands strictly earlier than $w$. The expansion by these operands settles $d\ge3$, and also $d=2$ with equal side operands. The two-addition case with distinct side operands is now covered by the [two-side proof](two-side-closure.md). The unresolved case has one intervening addition. [Reduction and budgets](mass-last-site.md)
 
 There is a further numerical requirement. If $F,G$ count endpoint paths through $2P,b$, then $n=P(2F+G)+uG$, and replacing both later uses of $b$ by $P$ removes exactly $uG$. Both resulting contributions admit at-most-one-site constructions. An unresolved endpoint has to satisfy
 $$
