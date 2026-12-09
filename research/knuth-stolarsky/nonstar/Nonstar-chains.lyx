@@ -116,7 +116,7 @@ status collapsed
 
  
 \size large
-One missing predecessor and the two-site case
+Addition chains with up to three missing predecessors
 \size default
 
 \begin_inset ERT
@@ -161,7 +161,7 @@ Fix an addition chain
 \end_layout
 
 \begin_layout Standard
-The construction inequality now follows for every length and every choice of parents with at most two missing predecessors, conditional on the earlier computer-assisted interval argument. The last open band in the two-site reduction closes by keeping two values at the cut between the exceptional steps. An ordinary counterexample would therefore need at least three nonstar steps in every shortest parent-labelled realization. The general conjecture remains open. The new proof and its finite dependencies await independent review.
+The construction inequality now follows for chains of any length with at most three missing predecessors, conditional on the earlier computer-assisted interval argument. The two-site proof keeps both live values at the cut. The three-site proof removes an overlapping skipped block or keeps all three exceptional steps in one interval graph. A counterexample to ordinary Knuth–Stolarsky would require at least four nonstar steps in every shortest labelled realization. The proof awaits independent review.
 \end_layout
 
 \begin_layout Section*
@@ -5435,6 +5435,586 @@ If
 \end_inset
 
 . The physical identity, hypotheses and verification commands are in two-site-interface.md. The argument covers any length with two missing predecessors; it supplies no reduction for an arbitrary third site.
+\end_layout
+
+\begin_layout Section*
+Three missing predecessors
+\end_layout
+
+\begin_layout Standard
+Assume the earlier two-site construction theorem and the weighted interval theorem with shared end intervals, including their computer-assisted premises. A strictly increasing addition chain from 1 to 
+\begin_inset Formula $n$
+\end_inset
+
+ with 
+\begin_inset Formula $L$
+\end_inset
+
+ additions and at most three nonstar steps satisfies 
+\begin_inset Formula $\nu(n)\le 2^{L-\lambda(n)}$
+\end_inset
+
+. The two parents at each step are fixed. In particular, a counterexample to the ordinary conjecture would need at least four nonstar steps in every shortest labelled chain. This is a research deduction awaiting independent review.
+\end_layout
+
+\begin_layout Standard
+Consider exactly three missing predecessors, which we call holes. Delete dead gates first. Any retained gate that used its predecessor still does so. We work from the last hole backwards. When reducing the middle hole, a projected prefix can retain the first hole and its suffix can retain the last. At the first hole its prefix is star and the projection can retain both later holes. The proof must show that these projected programs really increase after zeros and copies are contracted.
+\end_layout
+
+\begin_layout Standard
+Start at a hole at index 
+\begin_inset Formula $r$
+\end_inset
+
+. Write 
+\begin_inset Formula $p$
+\end_inset
+
+ for its larger parent, 
+\begin_inset Formula $z$
+\end_inset
+
+ for the last entry before the hole, and call a later use of an input before 
+\begin_inset Formula $r$
+\end_inset
+
+ an injection. In the cases where we use this argument every injection uses its chronological predecessor. To obtain 
+\begin_inset Formula $C$
+\end_inset
+
+, place 1 at 
+\begin_inset Formula $r$
+\end_inset
+
+, zero before it, copy the predecessor at the injections, and add at all other gates. For 
+\begin_inset Formula $T_i$
+\end_inset
+
+ start with zeros and introduce the unit only at injection 
+\begin_inset Formula $i$
+\end_inset
+
+. The endpoint splits exactly into the two parents of the hole times 
+\begin_inset Formula $C$
+\end_inset
+
+ and the terms 
+\begin_inset Formula $a_j T_i$
+\end_inset
+
+ from the injections. A nested pair of injections can also be built in a single program with one extra addition. If 
+\begin_inset Formula $s$
+\end_inset
+
+ is the number of internal gates after 
+\begin_inset Formula $r$
+\end_inset
+
+ and 
+\begin_inset Formula $H_i$
+\end_inset
+
+ counts the ones having a zero input in this marked program, the term 
+\begin_inset Formula $a_j T_i$
+\end_inset
+
+ takes at most 
+\begin_inset Formula $j+s-H_i$
+\end_inset
+
+ additions. The prefix is retained only through 
+\begin_inset Formula $a_j$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The resulting crossing count, proved in three-site-middle.md, has a sharp consequence. Either the population fits the budget, or the hole has consecutive entries 
+\begin_inset Formula $p,z=p+v,2p$
+\end_inset
+
+ with 
+\begin_inset Formula $p>3v$
+\end_inset
+
+. There are two later uses of 
+\begin_inset Formula $z$
+\end_inset
+
+ and no other later references across the hole. This conclusion includes long bypasses containing an earlier hole. In the hard four-crossing case, if 
+\begin_inset Formula $b$
+\end_inset
+
+ entries were skipped after 
+\begin_inset Formula $p$
+\end_inset
+
+, then 
+\begin_inset Formula $z$
+\end_inset
+
+ is a sum of at most 
+\begin_inset Formula $b+1$
+\end_inset
+
+ operands through 
+\begin_inset Formula $p$
+\end_inset
+
+: each skipped value is below 
+\begin_inset Formula $2p$
+\end_inset
+
+ and has at most one parent above 
+\begin_inset Formula $p$
+\end_inset
+
+. Expanding both uses costs, with the grouped initial term, at most 
+\begin_inset Formula $(2b+3)D/2^b$
+\end_inset
+
+ against an allowance of 
+\begin_inset Formula $2D$
+\end_inset
+
+. Here 
+\begin_inset Formula $D$
+\end_inset
+
+ is the largest single-term allowance. This suffices for 
+\begin_inset Formula $b\ge2$
+\end_inset
+
+. For 
+\begin_inset Formula $b=1$
+\end_inset
+
+ a skipped vertex with two parents strictly before 
+\begin_inset Formula $p$
+\end_inset
+
+ is also covered. The remaining case forces the displayed doubling.
+\end_layout
+
+\begin_layout Standard
+At the second use 
+\begin_inset Formula $i$
+\end_inset
+
+ of the saved value 
+\begin_inset Formula $z$
+\end_inset
+
+, the suffix either starts from the single value 
+\begin_inset Formula $a_i$
+\end_inset
+
+ or uses one older value immediately at 
+\begin_inset Formula $i+1$
+\end_inset
+
+. To see the distinction let 
+\begin_inset Formula $m$
+\end_inset
+
+ count the internal gates before 
+\begin_inset Formula $i$
+\end_inset
+
+ but after 
+\begin_inset Formula $r$
+\end_inset
+
+, and let 
+\begin_inset Formula $B_i$
+\end_inset
+
+ be the full replay value there. Write 
+\begin_inset Formula $a=H_i-m$
+\end_inset
+
+. The full-cost condition and the two-replay comparison give
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Formula \[(3/4)2^{m+a}< C/T_i\le(a+1)B_i,\qquad B_i\le 2^m.\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The upper bound charges a zero input its old full value, at most 
+\begin_inset Formula $B_i$
+\end_inset
+
+. It forces 
+\begin_inset Formula $a=0$
+\end_inset
+
+ or 
+\begin_inset Formula $1$
+\end_inset
+
+. If 
+\begin_inset Formula $a=1$
+\end_inset
+
+ and the return were delayed, its positive predecessor would already be at least two in the marked replay. This would give 
+\begin_inset Formula $C/T_i\le3 B_i/2$
+\end_inset
+
+, a contradiction. Also 
+\begin_inset Formula $B_i>(3/4)2^m$
+\end_inset
+
+ forces every internal gate up to 
+\begin_inset Formula $i$
+\end_inset
+
+ to double in the full replay. The known short exchanges remove the hole or leave exactly the following physical block:
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Formula \[P=2^e U,\quad z=P+v,\quad Z=2^q P,\quad T=Z+z,\quad X=2^d T,\quad V=X+z.\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The 
+\begin_inset Formula $q$
+\end_inset
+
+ doublings start with the nonstar step 
+\begin_inset Formula $2P$
+\end_inset
+
+ immediately after 
+\begin_inset Formula $z$
+\end_inset
+
+. We have 
+\begin_inset Formula $e,d\ge1$
+\end_inset
+
+ and 
+\begin_inset Formula $q\ge2$
+\end_inset
+
+. The only possible return below 
+\begin_inset Formula $V$
+\end_inset
+
+ is 
+\begin_inset Formula $V+X$
+\end_inset
+
+ immediately after 
+\begin_inset Formula $V$
+\end_inset
+
+. On the left either 
+\begin_inset Formula $U=v$
+\end_inset
+
+ or the gate immediately after 
+\begin_inset Formula $v$
+\end_inset
+
+ forms 
+\begin_inset Formula $U=v+w$
+\end_inset
+
+. In the latter case 
+\begin_inset Formula $w>v/2$
+\end_inset
+
+. A first step after 
+\begin_inset Formula $v$
+\end_inset
+
+ that itself omits 
+\begin_inset Formula $v$
+\end_inset
+
+ admits the single-use exchange before reaching this form.
+\end_layout
+
+\begin_layout Standard
+The ordering of 
+\begin_inset Formula $w$
+\end_inset
+
+ matters. Suppose an earlier hole occurs after 
+\begin_inset Formula $w$
+\end_inset
+
+ and by 
+\begin_inset Formula $v$
+\end_inset
+
+. Since 
+\begin_inset Formula $v<2w$
+\end_inset
+
+, each value in 
+\begin_inset Formula $(w,v]$
+\end_inset
+
+ has at most one parent in that interval. All such values must feed 
+\begin_inset Formula $v$
+\end_inset
+
+, so tracing back from 
+\begin_inset Formula $v$
+\end_inset
+
+ finds them in a single path. The hole is immediately after 
+\begin_inset Formula $w$
+\end_inset
+
+. Write its value as 
+\begin_inset Formula $c=p'+q'$
+\end_inset
+
+ and call the skipped entries after its larger parent 
+\begin_inset Formula $p'$
+\end_inset
+
+ the bypass. They lie in 
+\begin_inset Formula $(p',2p')$
+\end_inset
+
+. The total added between 
+\begin_inset Formula $c$
+\end_inset
+
+ and 
+\begin_inset Formula $v$
+\end_inset
+
+ is less than 
+\begin_inset Formula $w$
+\end_inset
+
+, so at most one side operand in these additions is from the bypass. If none is, delete the bypass and rebuild 
+\begin_inset Formula $w$
+\end_inset
+
+ at its sole external use 
+\begin_inset Formula $U=v+w$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+If one such operand 
+\begin_inset Formula $z'$
+\end_inset
+
+ is used, keep the old prefix through 
+\begin_inset Formula $z'$
+\end_inset
+
+ and reach 
+\begin_inset Formula $v$
+\end_inset
+
+ by successively adding 
+\begin_inset Formula $p',q'$
+\end_inset
+
+ and the other side operands. Every deleted bypass value has at most one parent above 
+\begin_inset Formula $p'$
+\end_inset
+
+. Expand 
+\begin_inset Formula $w$
+\end_inset
+
+ down this single path until reaching retained entries. If 
+\begin_inset Formula $m'$
+\end_inset
+
+ bypass gates after 
+\begin_inset Formula $z'$
+\end_inset
+
+ were deleted, the expansion has at most 
+\begin_inset Formula $m'+1$
+\end_inset
+
+ terms. Add these at 
+\begin_inset Formula $v$
+\end_inset
+
+ to reach 
+\begin_inset Formula $U$
+\end_inset
+
+. The old cost after 
+\begin_inset Formula $z'$
+\end_inset
+
+ was 
+\begin_inset Formula $m'+3+t$
+\end_inset
+
+, with 
+\begin_inset Formula $t$
+\end_inset
+
+ other side operands; the new cost is at most 
+\begin_inset Formula $2+t+(m'+1)$
+\end_inset
+
+. Both 
+\begin_inset Formula $v$
+\end_inset
+
+ and 
+\begin_inset Formula $U$
+\end_inset
+
+ survive. This proof allows another hole inside the bypass, and even allows 
+\begin_inset Formula $w$
+\end_inset
+
+ to be independent of 
+\begin_inset Formula $z'$
+\end_inset
+
+. See ingress-exchange.md for the labelled details.
+\end_layout
+
+\begin_layout Standard
+Apply these reductions first at the last hole, whose later gates are chronological. They either finish the proof with two holes or arrange its block with all older holes at or before 
+\begin_inset Formula $w$
+\end_inset
+
+ (at or before 
+\begin_inset Formula $v$
+\end_inset
+
+ in the pure case). At the middle cut all its injections then occur by the final block's 
+\begin_inset Formula $v$
+\end_inset
+
+. Its full, single and nested replays remain increasing through the last hole because 
+\begin_inset Formula $P'=2^e U'>v'$
+\end_inset
+
+ once the seed reaches 
+\begin_inset Formula $v$
+\end_inset
+
+, and hence 
+\begin_inset Formula $2P'>P'+v'$
+\end_inset
+
+. Thus they have at most two holes. Apply the same crossing count and ordering exchange at the middle hole. At the first cut every injection now occurs by the middle block's 
+\begin_inset Formula $v$
+\end_inset
+
+. Its marked replay stays increasing across both later holes by the same inequality, successively. After short exchanges we have three ordered blocks of the displayed form, with ordinary star segments between them. Details of the exchanges at adjacent boundaries are in three-site-interface.md.
+\end_layout
+
+\begin_layout Standard
+Finally evaluate the three blocks in one interval graph. If 
+\begin_inset Formula $H,H_0$
+\end_inset
+
+ are the normalized input values at 
+\begin_inset Formula $U,v$
+\end_inset
+
+ in the same units, put 
+\begin_inset Formula $c=2^{-q}$
+\end_inset
+
+, 
+\begin_inset Formula $x=2^{-e}$
+\end_inset
+
+, 
+\begin_inset Formula $y=2^{-d}$
+\end_inset
+
+. After division by the block's 
+\begin_inset Formula $2^{e+q+d}$
+\end_inset
+
+ its normalized outputs at 
+\begin_inset Formula $V,X$
+\end_inset
+
+ are 
+\begin_inset Formula $I+J,I$
+\end_inset
+
+, where
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Formula \[I=H+c(H+xH_0),\qquad J=cy(H+xH_0).\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+All paths through the next ordinary segment receive 
+\begin_inset Formula $I$
+\end_inset
+
+, and those entering at 
+\begin_inset Formula $V$
+\end_inset
+
+ also receive 
+\begin_inset Formula $J$
+\end_inset
+
+. Forbidding the first return keeps just the latter paths. Forbidding the final minor edge at an optional 
+\begin_inset Formula $U$
+\end_inset
+
+ gives its companion input 
+\begin_inset Formula $v$
+\end_inset
+
+. If both marks name the same gate, delete it once. A serial exit has no return mark. Repeating this calculation uses three roots and six children of the shared interval theorem. With 
+\begin_inset Formula $m$
+\end_inset
+
+ ordinary nondoubling additions the graph has 
+\begin_inset Formula $m+9$
+\end_inset
+
+ positions. The remaining 
+\begin_inset Formula $E=L-m-9$
+\end_inset
+
+ additions provide its dyadic normalization, so the graph bound gives the asserted construction inequality.
+\end_layout
+
+\begin_layout Standard
+A serial cut is a genuine possibility. One labelled example reaches 
+\begin_inset Formula $555016=2332\cdot238$
+\end_inset
+
+. The elementary middle estimates cost 160 against a budget of 128, and the product's binade is 19 while the two factor binades sum to 18. In another example the second injection gives 4724 and its sole return gives 
+\begin_inset Formula $9220=4724+4496$
+\end_inset
+
+. These examples exercise the proof; neither requires a shortestness claim. The finite controls and the full proof are documented in three-site-interface.md. Four or more holes remain outside this result.
 \end_layout
 
 \end_body
