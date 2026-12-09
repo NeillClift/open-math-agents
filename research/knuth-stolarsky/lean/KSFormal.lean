@@ -54,7 +54,14 @@ import OrdinaryInterval
 import StarInterval
 import MarkedInterval
 import PhysicalReduction
-import PhysicalCrossingBounds
+import PhysicalObstruction
+import PhysicalLayers
+import PhysicalSix
+import MarkedEndpoint
+import NormalizedGeometry
+import NormalizedRoles
+import NormalizedEndpoint
+import PhysicalFour
 
 /-! Checked components of the proposed Knuth–Stolarsky proof.
 See README.md for the hypotheses and the remaining mathematical steps. -/

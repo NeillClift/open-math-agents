@@ -71,3 +71,14 @@ import KSFormal
 #print axioms KS.MarkedInterval.population_bound
 #print axioms KS.PhysicalReduction.single_use_logarithmic
 #print axioms KS.PhysicalCrossingBounds.seven_crossings
+#print axioms KS.PhysicalObstruction.target_iff
+#print axioms KS.PhysicalLayers.skip_three
+#print axioms KS.PhysicalSix.six_or_full
+#print axioms KS.MarkedEndpoint.population_bound
+#print axioms KS.NormalizedGeometry.represents
+#print axioms KS.NormalizedGeometry.geometry
+#print axioms KS.NormalizedChain.run_population
+#print axioms KS.PhysicalMinimal.target_iff
+#print axioms KS.PhysicalSurplus.four_or_five
+#print axioms KS.PhysicalFive.increasing_sources
+#print axioms KS.PhysicalFour.shape

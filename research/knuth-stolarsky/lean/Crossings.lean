@@ -157,13 +157,13 @@ private theorem count_compat (ds : DecidableEq Edge) (e : Edge) (l : List Edge) 
     · subst a; simp [ih]
     · simp [he, ih]
 
-/-- The manuscript's exact sum over *distinct parent occurrences*, with
-one coefficient per gate, without any routing assumption on later holes. -/
-theorem cut_equation (p : Parents) (v : Nat → Nat) (L r : Nat)
-    (sums : ∀ i < L, v (i+1) = v (p i false) + v (p i true))
+/-- The values below the cut can be arbitrary input labels. Only the gates
+at and above the cut have to respect the parent equations. -/
+theorem cut_equation_from (p : Parents) (v : Nat → Nat) (L r : Nat)
+    (sums : ∀ i, r ≤ i+1 → i<L → v (i+1) = v (p i false)+v (p i true))
     (positive : 0 < r) (range : r ≤ L) :
     v L = ∑ e ∈ (frontier p r L).toFinset, paths p (e.1+1) L * v (source p e) := by
-  rw [← frontier_value p v L r (fun i _ => sums i) positive L range le_rfl]
+  rw [← frontier_value p v L r sums positive L range le_rfl]
   unfold mass
   rw [Finset.sum_list_map_count]
   apply Finset.sum_congr rfl
@@ -171,6 +171,13 @@ theorem cut_equation (p : Parents) (v : Nat → Nat) (L r : Nat)
   have co := occurrence_count p r e (frontier_crosses p r L (List.mem_toFinset.mp he)).1 L
   rw [count_compat, co]
   simp [nsmul_eq_mul]
+
+/-- The manuscript's exact sum over distinct physical parent occurrences. -/
+theorem cut_equation (p : Parents) (v : Nat → Nat) (L r : Nat)
+    (sums : ∀ i < L, v (i+1) = v (p i false) + v (p i true))
+    (positive : 0 < r) (range : r ≤ L) :
+    v L = ∑ e ∈ (frontier p r L).toFinset, paths p (e.1+1) L * v (source p e) :=
+  cut_equation_from p v L r (fun i _ => sums i) positive range
 
 /-- Extract one fixed pair of labels from each physical gate in the exact
 chain predicate used on LeftToSolve. The labels work for every cut at once. -/

@@ -26,6 +26,16 @@ When labels are deleted, a root can keep a single child. The terminal calculatio
 
 There is also a direct bound for a physical chain admitting a parent path from 1 to the endpoint through every multiply-read gate. Expanding the side computations into earlier path values produces a star chain within the original length. Independently, a smallest-length counterexample cannot have seven or more live crossing parent occurrences at a cut where every subsequent gate has at least one parent on the new side. This applies in particular at its final nonstar gate. Equal parent occurrences count separately. [Path construction](PhysicalReduction.lean) · [Crossing proof](PhysicalCrossingBounds.lean)
 
+### Physical chains and the last nonstar gate
+
+The graph bound now proves KS for every physical construction obtained by composing arbitrarily many normalized forks with ordinary pieces. In one fork the saved value is $z=P+u$, the program doubles $P$ a total of $q\ge2$ times to reach $Z$, forms $T=Z+z$, doubles $T$ a total of $d\ge1$ times to reach $X$, and forms $V=X+z$. The inlet has $P=2^e U$ with $e\ge1$. At a join the next piece can use $X$ at its first gate. Lean accounts for both ports, including the case where they touch the same ordinary gate. The bound uses the physical lengths of all pieces and forks. [Physical recurrence and length](NormalizedEndpoint.lean) · [Integer equality with the complete graph numerator](NormalizedMass.lean) · [Geometry of the joins](NormalizedGeometry.lean)
+
+For the unrestricted problem, choose a violating program minimizing its length, then its number of nonstar gates, then the index of its last nonstar gate. Lean proves that its last such gate skips **exactly one** entry. Call this skipped entry $z$. Exactly two later gates read $z$. The two additions' reads of $z$, together with the two input occurrences at the nonstar gate, exhaust the four live occurrences across the cut. Every subsequent gate uses its immediate predecessor. The contents of the earlier prefix are unrestricted. [Existence of a minimal witness if KS fails](PhysicalMinimal.lean) · [Exact four-occurrence conclusion](PhysicalFour.lean)
+
+The proof removes a six-occurrence case by exchanging a later read of the bypassed entry against an earlier extra copy of it. In the five-occurrence case, grouping two nested additions forces the three later source indices to be strictly increasing. An entry read only once can instead be deleted and its two parents added back at that read, moving the last nonstar gate earlier. The skipped entry must therefore have two reads, which contradicts strict increase. A separate collapse bounds how far a gate can skip. [Six occurrences](PhysicalSurplus.lean) · [Five occurrences](PhysicalFive.lean) · [Single-use rewrite](PhysicalTopSplit.lean) · [Skip-width bound](PhysicalLayers.lean)
+
+The remaining implication is to turn every surviving four-occurrence configuration into a normalized fork or a construction already covered and to justify the reduction in the presence of later forks. The exact cut shape by itself does not imply the intervening gates are doublings. The [manuscript reduction](../nonstar/hole-induction.md) describes this step; the unrestricted site theorem is still open in this Lean project.
+
 ## Reproducing the proof checks
 
 Install Lean through elan. From this directory run

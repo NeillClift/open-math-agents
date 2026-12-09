@@ -13,4 +13,8 @@ roots = ["KSFormal", "Endpoint", "StarPaths", "Blocks", "MarkedBranches", "Delet
          "GradeProduct", "GradeCounts", "Escape", "BinAdmission", "Admission", "AbsorbedMass", "WeightAdmission", "AnchorAdmission", "GraphWords", "ProperCuts", "TraceAdmission", "Coverage", "Simplicial",
 "LayoutTerms", "LayoutLabels", "LayoutMass", "LayoutRows", "LayoutVerdict", "LayoutDescent", "LayoutStep", "LayoutExtremal", "LayoutExclusion", "OrdinaryCoverage", "OrdinarySplit", "LayoutMarginal", "OrdinaryMinimal", "OrdinaryPositive", "OrdinaryInterval", "StarInterval",
 "MarkedLayoutStep", "MarkedMinimal", "MarkedPrefixCases", "MarkedVerdicts", "PhysicalReduction",
-         "MarkedUnary", "MarkedOwnership", "MarkedClass", "MarkedCoverage", "MarkedPositive", "MarkedInterval", "PhysicalCrossingBounds"]
+"MarkedUnary", "MarkedOwnership", "MarkedClass", "MarkedCoverage", "MarkedPositive", "MarkedInterval", "PhysicalCrossingBounds",
+         "PhysicalBypass", "PhysicalObstruction", "PhysicalThree", "NormalizedPorts", "NormalizedChain",
+         "NormalizedPieceGraph", "NormalizedGraph", "NormalizedGeometry", "NormalizedRoles", "MarkedEndpoint", "PhysicalSix", "PhysicalLayers",
+         "PhysicalSurplus", "PhysicalMinimal", "PhysicalFive", "NormalizedSelection", "NormalizedFamilies", "NormalizedMass",
+         "NormalizedEndpoint", "PhysicalTopSplit", "PhysicalFour"]

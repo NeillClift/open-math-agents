@@ -33,7 +33,7 @@ private theorem in_old {a : Nat → Nat} {n L k : Nat} (chain : Endpoint.SiteCha
     (hk : k ≤ L) : Endpoint.SiteChain (a k) k a :=
   ⟨chain.1,rfl,fun i pos hi => chain.2.2 i pos (hi.trans hk)⟩
 
-private theorem extend {u : Nat → Nat} {k i j : Nat}
+theorem extend {u : Nat → Nat} {k i j : Nat}
     (hu : Endpoint.SiteChain (u k) k u) (hi : i ≤ k) (hj : j ≤ k) :
     ∃ w, Endpoint.SiteChain (w (k+1)) (k+1) w ∧
       (∀ v ≤ k, w v = u v) ∧ w (k+1) = u i + u j := by
@@ -207,7 +207,7 @@ theorem compare_paths (p : Parents) {r t u : Nat} (_rt : r ≤ t) (ru : r ≤ u)
         exact (px.trans (mh x (by omega))).trans (Nat.mul_le_mul_right _ more)
 
 
-private theorem growth (a : Nat → Nat) {L : Nat} (p : Parents)
+theorem growth (a : Nat → Nat) {L : Nat} (p : Parents)
     (mono : ∀ j k, j ≤ k → k ≤ L → a j ≤ a k)
     (sums : ∀ i < L, a (i+1) = a (p i false) + a (p i true))
     (j k : Nat) (hj : j ≤ k) (hk : k ≤ L) : a k ≤ 2^(k-j) * a j := by
@@ -235,7 +235,7 @@ private theorem live (p : Parents) {r L : Nat} {e : Edge} (he : e ∈ cutSet p r
   rw [← occurrence_count p r e (frontier_crosses _ _ _ ml).1 L]
   exact List.count_pos_iff.mpr ml
 
-private theorem log_scaled {x y d : Nat} (pos : y ≠ 0) (h : x ≤ 2^d*y) :
+theorem log_scaled {x y d : Nat} (pos : y ≠ 0) (h : x ≤ 2^d*y) :
     x.log2 ≤ d+y.log2 := by
   by_cases zx : x=0
   · simp [zx]
@@ -251,7 +251,7 @@ def Shorter (L : Nat) : Prop :=
   ∀ n k (u : Nat → Nat), k < L → Endpoint.SiteChain n k u →
     Nat.log 2 n + Nat.clog 2 (Nat.digits 2 n).sum ≤ k
 
-private theorem log_product_bound (a : Nat → Nat) (L : Nat)
+theorem log_product_bound (a : Nat → Nat) (L : Nat)
     (hc : Endpoint.SiteChain (a L) L a) (bound : Nat.log 2 (a L) + Nat.clog 2 (Nat.digits 2 (a L)).sum ≤ L) :
     population (a L) * 2^(a L).log2 ≤ 2^L := by
   have pp := (Endpoint.logarithmic_iff hc).mp bound
@@ -317,7 +317,7 @@ theorem term_cap (a : Nat → Nat) (p : Parents) {L r : Nat}
     _ ≤ _ := by rw [←Nat.pow_add]; exact Nat.pow_le_pow_right (by decide) budget
 
 
-private theorem population_sum {α : Type} (s : Finset α) (f : α → Nat) :
+theorem population_sum {α : Type} (s : Finset α) (f : α → Nat) :
     population (∑ x ∈ s, f x) ≤ ∑ x ∈ s, population (f x) := by
   classical
   induction s using Finset.induction_on with
@@ -398,11 +398,11 @@ private def slots (p : Parents) (r i : Nat) : List Edge :=
   (if (p i false).val < r ∧ r ≤ i+1 then [(i,false)] else []) ++
   (if (p i true).val < r ∧ r ≤ i+1 then [(i,true)] else [])
 
-private def allCross (p : Parents) (r : Nat) : Nat → List Edge
+def allCross (p : Parents) (r : Nat) : Nat → List Edge
   | 0 => []
   | i+1 => allCross p r i ++ slots p r i
 
-private theorem in_allCross (p : Parents) {r L : Nat} {e : Edge}
+theorem in_allCross (p : Parents) {r L : Nat} {e : Edge}
     (cross : crossing p r e) (hi : e.1+1 ≤ L) : e ∈ allCross p r L := by
   induction L with
   | zero => omega
@@ -423,7 +423,7 @@ parents remains on the new side of this cut. -/
 def OneInlet (p : Parents) (r L : Nat) : Prop :=
   ∀ i, r ≤ i → i < L → r ≤ (p i false).val ∨ r ≤ (p i true).val
 
-private theorem crossing_charge (p : Parents) {r L : Nat} (hr : 0 < r) (route : OneInlet p r L) :
+theorem crossing_charge (p : Parents) {r L : Nat} (hr : 0 < r) (route : OneInlet p r L) :
     (allCross p r L).length + tally (inner p r) L + min (r-1) L ≤
       L + if r ≤ L then 1 else 0 := by
   induction L with
@@ -638,8 +638,319 @@ theorem four_to_six (a : Nat → Nat) (p : Parents) {L i : Nat}
     exact List.mem_toFinset.mpr (in_allCross p cr atL)
   have cc : k ≤ (allCross p (i+1) L).length :=
     (Finset.card_le_card sub).trans (List.toFinset_card_le _)
-  simp [cut] at charge
+  rw [if_pos (show i+1 ≤ L from cut)] at charge
+  change (allCross p (i+1) L).length + tally (inner p (i+1)) L + min i L ≤ L+1 at charge
+  rw [min_eq_left cut.le] at charge
   have room : i+tally (inner p (i+1)) L+(k-1) ≤ L := by omega
   exact grouped_binade a p chain shorter mono sums cut skip (by omega) alive hm bin caps room
+
+
+/-- A check on vertex versus edge counting. The labelled chain is
+`1,2,3,4,7,10,14,17,20,23`. At 4, both copies of its parent 2 count.
+The later uses of 3 contribute one crossing each. Vertices 3 and 4 are
+incomparable in the graph and both are used repeatedly. -/
+private def exampleParents : Parents := fun i b =>
+  let j := if i=1 then (if b then 0 else 1) else
+           if i=2 then 1 else if b then (if i=5 then 3 else 2) else i
+  ⟨min i j,Nat.lt_succ_of_le (min_le_left _ _)⟩
+
+private def exampleValue (i : Nat) : Nat := [1,2,3,4,7,10,14,17,20,23][i]?.getD 0
+
+example : (cutSet exampleParents 3 8).card = 6 ∧
+    (cutSet exampleParents 3 9).card = 7 ∧
+    paths exampleParents 2 3 = 0 ∧ paths exampleParents 3 2 = 0 ∧
+    contribution exampleParents exampleValue 8 (2,false) = 4 ∧
+    contribution exampleParents exampleValue 8 (2,true) = 4 ∧
+    exampleValue 8 < 2^((contribution exampleParents exampleValue 8 (2,false)).log2+3) := by
+  decide +kernel
+
+
+/-- Reachability of a later seed from an earlier one implies inclusion
+of their positive supports at every vertex of the remaining physical
+program, including across missing-predecessor gates. -/
+theorem support_transfer (p : Parents) {s t : Nat} (_spos : 0<s) (tpos : 0<t)
+    (reach : 0 < paths p s t) (j : Nat) (later : 0 < paths p t j) : 0 < paths p s j := by
+  induction j using Nat.strong_induction_on with
+  | h j ih =>
+    cases j with
+    | zero => simp [paths,show t≠0 by omega] at later
+    | succ i =>
+      by_cases et : t=i+1
+      · exact et ▸ reach
+      by_cases es : s=i+1
+      · simp [paths,es]
+      rw [paths,if_neg et] at later
+      rw [paths,if_neg es]
+      by_cases left : 0 < paths p t (p i false)
+      · have := ih _ (p i false).isLt left; omega
+      · have := ih _ (p i true).isLt (by omega); omega
+
+private def shiftCost (p : Parents) (l s t i : Nat) :=
+  l + tally (active p s) i + if t ≤ i then 1 else 0
+
+private def pairValue (a : Nat → Nat) (p : Parents) (l m s t j : Nat) :=
+  a l * paths p s j + a m * paths p t j
+
+private theorem store_pair (a : Nat → Nat) (p : Parents) {L l m s t : Nat}
+    (chain : Endpoint.SiteChain (a L) L a) (hl : l ≤ L) (hm : m ≤ l)
+    (spos : 0 < s) (st : s < t) (reach : 0 < paths p s t)
+    (inlet : active p s (t-1) = false) (i : Nat) :
+    let k := shiftCost p l s t i
+    ∃ u, Endpoint.SiteChain (u k) k u ∧ u l = a l ∧ u m = a m ∧
+      ∀ j ≤ i, 0 < paths p s j → ∃ z ≤ k, u z = pairValue a p l m s t j := by
+  let V := pairValue a p l m s t
+  have zeroVal (j : Nat) (z : paths p s j = 0) : V j = 0 := by
+    have e : paths p t j = 0 := by
+      by_contra! ne
+      have := support_transfer p spos (by omega) reach j (by omega); omega
+    simp [V,pairValue,z,e]
+  induction i with
+  | zero =>
+    simp only [shiftCost,tally,Nat.add_zero,if_neg (show ¬t ≤ 0 by omega)]
+    refine ⟨a,in_old chain hl,rfl,rfl,?_⟩
+    intro j hj h
+    have z := paths_before p s j (by omega); omega
+  | succ i ih =>
+    let k := shiftCost p l s t i
+    let j := i+1
+    let x := (p i false).val
+    let y := (p i true).val
+    have ix : x ≤ i := Nat.le_of_lt_succ (p i false).isLt
+    have iy : y ≤ i := Nat.le_of_lt_succ (p i true).isLt
+    have lk : l ≤ k := by dsimp [k,shiftCost]; omega
+    obtain ⟨u,hu,oldL,oldM,known⟩ := ih
+    let A := (if active p s i then 1 else 0 : Nat)
+    let B := (if t=i+1 then 1 else 0 : Nat)
+    have next : shiftCost p l s t (i+1) = k+A+B := by
+      dsimp [k,shiftCost,tally,A,B]
+      by_cases e : t=i+1 <;> by_cases lt : t≤i <;> by_cases le : t≤i+1 <;> simp [e,lt,le] <;> omega
+    have record (w : Nat → Nat) (b : Nat) (size : shiftCost p l s t (i+1)=b)
+        (hw : Endpoint.SiteChain (w b) b w) (keep : ∀ z ≤ k, w z = u z) (inc : k≤b)
+        (newval : 0<paths p s j → ∃ z≤b, w z=V j) :
+        ∃ v, Endpoint.SiteChain (v (shiftCost p l s t (i+1))) (shiftCost p l s t (i+1)) v ∧
+          v l=a l ∧ v m=a m ∧ ∀ z ≤ i+1, 0<paths p s z →
+            ∃ q≤shiftCost p l s t (i+1), v q=V z := by
+      refine ⟨w, size ▸ hw,(keep _ lk).trans oldL,(keep _ (hm.trans lk)).trans oldM,?_⟩
+      intro v hv hp
+      rw [size]
+      by_cases eq : v=j
+      · exact eq ▸ newval (eq ▸ hp)
+      · obtain ⟨z,hz,ez⟩ := known v (by dsimp [j] at eq; omega) hp
+        exact ⟨z,hz.trans inc,(keep _ hz).trans ez⟩
+    by_cases es : s=j
+    · have et : t≠i+1 := by dsimp [j] at es; omega
+      have z := paths_before p s x (by dsimp [j] at es; omega)
+      have ha : active p s i = false := by simp [active,show paths p s (p i false)=0 from z]
+      have size : shiftCost p l s t (i+1) = k := by simp [next,A,B,ha,et]
+      apply record u k size hu (fun _ _ => rfl) le_rfl
+      intro _
+      have zz := paths_before p t j (by omega)
+      have o : paths p s j = 1 := by dsimp [j] at *; rw [paths,if_pos es]
+      exact ⟨l,lk,by simp [V,pairValue,zz,o,oldL]⟩
+    have ps : paths p s j = paths p s x + paths p s y := by dsimp [j]; rw [paths,if_neg es]
+    by_cases et : t=j
+    · have ha : active p s i = false := by
+        have e : t-1=i := by dsimp [j] at et; omega
+        simpa only [e] using inlet
+      have size : shiftCost p l s t (i+1) = k+1 := by
+        rw [next]; simp [A,B,ha,show t=i+1 from et]
+      have z1 : paths p t x=0 := paths_before p t x (by dsimp [j] at et; omega)
+      have z2 : paths p t y=0 := paths_before p t y (by dsimp [j] at et; omega)
+      have unit : paths p t j = 1 := by dsimp [j] at *; rw [paths,if_pos et]
+      have value_eq : V j = V x+V y + a m := by simp [V,pairValue,z1,z2,unit,ps,Nat.mul_add]
+      have some : 0 < paths p s x + paths p s y := by rw [←ps,←et]; exact reach
+      have no : ¬ (0<paths p s x ∧ 0<paths p s y) := by simpa only [active,decide_eq_false_iff_not] using ha
+      have pre : ∃ q ≤ k, u q = V x + V y := by
+        by_cases hx : 0<paths p s x
+        · rw [zeroVal y (by omega),Nat.add_zero]
+          exact known x ix hx
+        · rw [zeroVal x (by omega),Nat.zero_add]
+          exact known y iy (by omega)
+      obtain ⟨q,hq,eq⟩ := pre
+      obtain ⟨w,hw,keep,en⟩ := extend hu hq (hm.trans lk)
+      apply record w _ size hw keep (by omega)
+      exact fun _ => ⟨_,le_rfl,by rw [en,eq,oldM,value_eq]⟩
+    · have no : t≠i+1 := et
+      have pt : paths p t j = paths p t x + paths p t y := by dsimp [j]; rw [paths,if_neg et]
+      have value_eq : V j = V x+V y := by simp only [V,pairValue,ps,pt,Nat.mul_add]; omega
+      by_cases both : active p s i = true
+      · have size : shiftCost p l s t (i+1)=k+1 := by simp [next,A,B,both,no]
+        have axy : 0<paths p s x ∧ 0<paths p s y := by simpa only [active,decide_eq_true_eq] using both
+        obtain ⟨qx,hx,ex⟩ := known x ix axy.1
+        obtain ⟨qy,hy,ey⟩ := known y iy axy.2
+        obtain ⟨w,hw,keep,en⟩ := extend hu hx hy
+        apply record w _ size hw keep (by omega)
+        exact fun _ => ⟨_,le_rfl,by rw [en,ex,ey,value_eq]⟩
+      · have size : shiftCost p l s t (i+1)=k := by simp [next,A,B,both,no]
+        apply record u _ size hu (fun _ _ => rfl) le_rfl
+        intro hpos
+        have one : ¬(0<paths p s x ∧ 0<paths p s y) := by simpa only [active,decide_eq_true_eq] using both
+        rw [value_eq]
+        by_cases hx : 0<paths p s x
+        · rw [zeroVal y (by omega),Nat.add_zero]
+          exact known x ix hx
+        · rw [zeroVal x (by omega),Nat.zero_add]
+          exact known y iy (by omega)
+
+/-- A pair of crossing terms with nested sources and a positive path from
+the earlier seed to the later injection costs at most one more addition
+than the single earlier replay. -/
+theorem paired_construction (a : Nat → Nat) (p : Parents) {L l m s t : Nat}
+    (chain : Endpoint.SiteChain (a L) L a) (hl : l ≤ L) (hm : m ≤ l)
+    (spos : 0 < s) (st : s < t) (reach : 0 < paths p s t)
+    (inlet : active p s (t-1) = false) (live : 0 < paths p s L) :
+    ∃ k ≤ l+tally (active p s) L+1, ∃ u,
+      Endpoint.SiteChain (a l * paths p s L + a m * paths p t L) k u := by
+  obtain ⟨u,hu,_,_,stored⟩ := store_pair a p chain hl hm spos st reach inlet L
+  obtain ⟨q,hq,eq⟩ := stored L le_rfl live
+  refine ⟨q,?_,u,?_⟩
+  · dsimp [shiftCost] at hq; split at hq <;> omega
+  · change Endpoint.SiteChain (pairValue a p l m s t L) q u
+    rw [←eq]; exact in_old hu hq
+
+
+/-- If the later occurrence has no larger source index and receives the
+earlier seed, its combined term meets the common cap as soon as its
+binade pays for the extra injection. The two indices distinguish parent
+occurrences even at a doubling. -/
+theorem paired_cap (a : Nat → Nat) (p : Parents) {L r : Nat}
+    (chain : Endpoint.SiteChain (a L) L a) (shorter : Shorter L)
+    {e f m : Edge} (he : e ∈ cutSet p r L) (hf : f ∈ cutSet p r L)
+    (order : e.1 < f.1) (nested : source p f ≤ source p e)
+    (reach : 0 < paths p (e.1+1) (f.1+1))
+    (room : source p e+tally (active p (e.1+1)) L+1 < L)
+    (advance : source p e+tally (active p (e.1+1)) L+1+(contribution p a L m).log2 ≤
+      r-1+tally (inner p r) L+(contribution p a L e+contribution p a L f).log2) :
+    population (contribution p a L e+contribution p a L f)*2^(contribution p a L m).log2 ≤
+       2^(r-1+tally (inner p r) L) := by
+  let s := e.1+1
+  let t := f.1+1
+  have ec := frontier_crosses p r L (List.mem_toFinset.mp he)
+  have fc := frontier_crosses p r L (List.mem_toFinset.mp hf)
+  have sourceOld := fc.1.1
+  have after := ec.1.2
+  have sourceL := ec.1.1.trans_le (after.trans ec.2)
+  have zero : paths p s (source p f)=0 := paths_before p _ _ (by dsimp [s]; omega)
+  have inactive : active p s (t-1)=false := by
+    rcases f with ⟨i,b⟩
+    change active p s i = false
+    cases b <;> simp only [source] at zero <;> simp [active,zero]
+  obtain ⟨k,hk,u,hu⟩ := paired_construction a p chain sourceL.le nested (Nat.zero_lt_succ e.1)
+    (Nat.succ_lt_succ order) reach inactive (live p he)
+  change k ≤ source p e+tally (active p (e.1+1)) L+1 at hk
+  let Y := contribution p a L e+contribution p a L f
+  let M := contribution p a L m
+  let h := r-1+tally (inner p r) L
+  have eY : u k = Y := hu.2.1
+  have site : Endpoint.SiteChain (u k) k u := by rw [eY]; exact hu
+  have sub := log_product_bound u k site (shorter _ _ _ (by omega) site)
+  rw [eY] at sub
+  have cap : k+M.log2 ≤ h+Y.log2 := by
+    change source p e+tally (active p (e.1+1)) L+1+M.log2 ≤ h+Y.log2 at advance
+    omega
+  change population Y*2^M.log2 ≤ 2^h
+  apply Nat.le_of_mul_le_mul_right _ (Nat.two_pow_pos Y.log2)
+  calc
+    _ = (population Y*2^Y.log2)*2^M.log2 := Nat.mul_right_comm _ _ _
+    _ ≤ 2^k*2^M.log2 := Nat.mul_le_mul_right _ sub
+    _ ≤ _ := by rw [←Nat.pow_add,←Nat.pow_add]; exact Nat.pow_le_pow_right (by decide) cap
+
+/-- A maximum-reference test that closes even the high binade at six
+crossings. Four caps suffice when two later nested injections together
+fit one cap. Their extra addition is costed in `advance`. -/
+theorem six_paired (a : Nat → Nat) (p : Parents) {L i : Nat}
+    (chain : Endpoint.SiteChain (a L) L a) (shorter : Shorter L)
+    (mono : ∀ j k, j ≤ k → k ≤ L → a j ≤ a k)
+    (sums : ∀ j < L, a (j+1)=a (p j false)+a (p j true))
+    (cut : i<L) (skip : (p i false).val < i ∧ (p i true).val < i)
+    (alive : 0<paths p (i+1) L) (route : OneInlet p (i+1) L)
+    (six : (cutSet p (i+1) L).card=6)
+    {e f m : Edge} (he : e ∈ cutSet p (i+1) L) (hf : f ∈ cutSet p (i+1) L)
+    (hm : m ∈ cutSet p (i+1) L)
+    (maximal : ∀ z ∈ cutSet p (i+1) L, contribution p a L z ≤ contribution p a L m)
+    (later : i < e.1) (order : e.1 < f.1) (nested : source p f ≤ source p e)
+    (reach : 0 < paths p (e.1+1) (f.1+1))
+    (advance : source p e+tally (active p (e.1+1)) L+1+(contribution p a L m).log2 ≤
+      i+tally (inner p (i+1)) L+(contribution p a L e+contribution p a L f).log2) :
+    Nat.log 2 (a L) + Nat.clog 2 (Nat.digits 2 (a L)).sum ≤ L := by
+  let S := cutSet p (i+1) L
+  let Y := contribution p a L
+  let x : Edge := (i,false)
+  let y : Edge := (i,true)
+  let A := a (i+1)*paths p (i+1) L
+  let h := i+tally (inner p (i+1)) L
+  let D := 2^h
+  let M := Y m
+  have charge := crossing_charge p (Nat.zero_lt_succ i) route
+  rw [if_pos (show i+1 ≤ L from cut)] at charge
+  change (allCross p (i+1) L).length + tally (inner p (i+1)) L + min i L ≤ L+1 at charge
+  rw [min_eq_left cut.le] at charge
+  have subSet : S ⊆ (allCross p (i+1) L).toFinset := by
+    intro z hz
+    obtain ⟨cr,toL⟩ := frontier_crosses p (i+1) L (List.mem_toFinset.mp hz)
+    exact List.mem_toFinset.mpr (in_allCross p cr toL)
+  have clen := (Finset.card_le_card subSet).trans (List.toFinset_card_le _)
+  have cs : S.card=6 := six
+  have room : h+5≤L := by dsimp [h]; omega
+  have spare : i+tally (inner p (i+1)) L < L := by change h < L; omega
+  have ec := (frontier_crosses p (i+1) L (List.mem_toFinset.mp he)).1
+  have bound := tally_partition p ec.2 L
+  have before := ec.1
+  have pc : population (Y e+Y f)*2^M.log2 ≤ D :=
+    paired_cap a p chain shorter he hf order nested reach (by omega) (by simpa using advance)
+  have firstCap : population A * 2^M.log2 ≤ D := grouped_cap a p chain shorter mono sums cut skip spare alive hm
+  have hx : x ∈ S := head_mem p alive false
+  have hy : y ∈ S.erase x := Finset.mem_erase.mpr ⟨by simp [x,y],head_mem p alive true⟩
+  have ne1 (z : Edge) (hz : i < z.1) : z ≠ x ∧ z ≠ y :=
+    ⟨fun eq => by subst z; simp_all [x],
+     fun eq => by subst z; simp_all [y]⟩
+  have ne2 : f ≠ e := fun eq => by subst f; omega
+  let R := (((S.erase x).erase y).erase e).erase f
+  have eR : e ∈ (S.erase x).erase y := Finset.mem_erase.mpr
+    ⟨(ne1 e later).2,Finset.mem_erase.mpr ⟨(ne1 e later).1,he⟩⟩
+  have fR : f ∈ ((S.erase x).erase y).erase e := Finset.mem_erase.mpr
+    ⟨ne2,Finset.mem_erase.mpr ⟨(ne1 f (later.trans order)).2,
+    Finset.mem_erase.mpr ⟨(ne1 f (later.trans order)).1,hf⟩⟩⟩
+  have card : R.card=2 := by
+    simp only [R,Finset.card_erase_of_mem fR,Finset.card_erase_of_mem eR,
+      Finset.card_erase_of_mem hy,Finset.card_erase_of_mem hx,cs]
+  have eq : a L=∑ v ∈ S, Y v := by
+    simpa only [S,cutSet,Y,contribution,Nat.mul_comm] using cut_equation p a L (i+1) sums (by omega) cut
+  have total : a L = A+(Y e+Y f)+(∑ z ∈ R, Y z) := by
+    have ex := Finset.add_sum_erase S Y hx
+    have ey := Finset.add_sum_erase (S.erase x) Y hy
+    have ee := Finset.add_sum_erase ((S.erase x).erase y) Y eR
+    have ef := Finset.add_sum_erase (((S.erase x).erase y).erase e) Y fR
+    have join : Y x+Y y=A := by
+      simp only [Y,x,y,A,contribution,source,←Nat.add_mul,sums i cut]
+    rw [eq,←ex,←ey,←ee,←ef,←join]; simp only [R,Nat.add_assoc]
+  have bc (z : Edge) (hz : z ∈ R) : population (Y z)*2^M.log2 ≤ D :=
+    term_cap a p chain shorter mono sums (by omega) cut (by simpa using spare)
+      (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hz)))) hm
+  have others := R.sum_le_card_nsmul _ _ bc
+  rw [←Finset.sum_mul,nsmul_eq_mul,card] at others
+  have pop : population (a L) ≤ population A+population (Y e+Y f)+(∑ z ∈ R, population (Y z)) := by
+    rw [total]; exact (population_add_le _ _).trans (Nat.add_le_add (population_add_le _ _) (population_sum R Y))
+  have four : population (a L)*2^M.log2 ≤ 4*D := by
+    have sum := Nat.mul_le_mul_right (2^M.log2) pop
+    rw [Nat.add_mul,Nat.add_mul] at sum; omega
+  have tensor := S.sum_le_card_nsmul Y M maximal
+  rw [←eq,nsmul_eq_mul,cs] at tensor
+  have apos := (Endpoint.entry_bounds chain L le_rfl).1
+  have mp : M ≠ 0 := by intro z; rw [z,Nat.mul_zero] at tensor; omega
+  have bin := log_scaled (d:=3) mp (tensor.trans (Nat.mul_le_mul_right M (by decide : 6 ≤ 2^3)))
+  have final : population (a L)*2^(a L).log2 ≤ 2^L := calc
+    _ ≤ population (a L)*2^(3+M.log2) := Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) bin)
+    _ = (population (a L)*2^M.log2)*8 := by
+      rw [Nat.pow_add,Nat.mul_comm (2^3)]; exact (Nat.mul_assoc _ _ _).symm
+    _ ≤ (4*D)*8 := Nat.mul_le_mul_right _ four
+    _ = 2^(h+5) := by rw [Nat.pow_add]; change 4*2^h*8=2^h*32; omega
+    _ ≤ _ := Nat.pow_le_pow_right (by decide) room
+  apply (Endpoint.logarithmic_iff chain).mpr
+  have size := (Endpoint.entry_bounds chain L le_rfl).2
+  have hl := log_scaled (d:=L) (x:=a L) (y:=1) (by decide) (by simpa using size)
+  simp only [show Nat.log2 1=0 by decide,Nat.add_zero] at hl
+  apply Nat.le_of_mul_le_mul_right _ (Nat.two_pow_pos (a L).log2)
+  rwa [←Nat.pow_add,Nat.sub_add_cancel hl]
 
 end KS.PhysicalCrossingBounds
