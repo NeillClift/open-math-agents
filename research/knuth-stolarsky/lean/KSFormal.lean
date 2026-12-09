@@ -23,6 +23,19 @@ import GraphRank
 import ResidualBridge
 import Grades
 import Crossings
+import GradeProduct
+import GradeCounts
+import Escape
+import BinAdmission
+import Admission
+import AbsorbedMass
+import WeightAdmission
+import AnchorAdmission
+import GraphWords
+import ProperCuts
+import TraceAdmission
+import Coverage
+import Simplicial
 
 /-! Checked components of the proposed Knuth–Stolarsky proof.
 See README.md for the hypotheses and the remaining mathematical steps. -/

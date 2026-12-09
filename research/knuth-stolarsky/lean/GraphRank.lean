@@ -295,7 +295,7 @@ private theorem product_lt (g : Graph V A) (vs : List V) {w : Nat} (pos : 1 ≤ 
     simpa only [List.map_cons,List.prod_cons,List.length_cons,Nat.mul_add,Nat.mul_one,
       Nat.pow_add,Nat.mul_comm] using Nat.lt_of_le_of_lt one two
 
-private theorem anchor_cap (g : Graph V A) (vs : List V)
+theorem anchor_cap (g : Graph V A) (vs : List V)
     (two : ∀ v ∈ vs, number (g.touches v) g.anchors ≤ 2) : touched g vs ≤ 2*vs.length := by
   induction vs with
   | nil =>

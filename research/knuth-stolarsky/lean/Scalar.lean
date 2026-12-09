@@ -33,26 +33,26 @@ theorem log2ShiftAddOne (h s : Nat) (hh : h ≠ 0) (hs : s > 0) :
 
 /-- The grade-j test is strict. Increasing the cumulative count ends when
 the integer numerator can no longer have enough ones. -/
-private def gradeCount (h r c j : Nat) : Nat → Nat → Option Nat
+def gradeCount (h r c j : Nat) : Nat → Nat → Option Nat
   | 0, _ => none
   | fuel+1, n =>
     let bits := if j = 1 then Nat.log2 (h*6^(n+1)+1) else Nat.log2 h + (j+2)*(n+1)
     if (bits <<< c) ≤ pow2 (r+n+1) then some n
     else gradeCount h r c j fuel (n+1)
 
+def candidateVisit (r c h : Nat) : List Nat → Nat → Nat → Nat → Bool
+  | [], _, top, denExp => decide (top <<< 48 ≥ (pow2 48 - 64) <<< (c+denExp))
+  | j::tail, prev, top, denExp =>
+    match gradeCount h r c j 40 prev with
+    | none => true
+    | some n => candidateVisit r c h tail n (top * (pow2 j+1)^(n-prev)) (denExp+j*(n-prev))
+
 /-- If a grade-count search ran out of fuel, retain the row. It cannot
 reject a candidate binade through exhaustion. -/
 def candidate (r c : Nat) : Bool :=
   let h := packing r
-  if (Nat.log2 (h+1) <<< c) ≤ pow2 r then false else
-  let rec visit (js : List Nat) (prev top denExp : Nat) : Bool :=
-    match js with
-    | [] => decide (top <<< 48 ≥ (pow2 48 - 64) <<< (c+denExp))
-    | j::tail =>
-      match gradeCount h r c j 40 prev with
-      | none => true
-      | some n => visit tail n (top * (pow2 j+1)^(n-prev)) (denExp+j*(n-prev))
-  visit ((List.range 48).map (·+1)) 0 h 0
+  if (Nat.log2 (h+1) <<< c) ≤ pow2 r then false
+  else candidateVisit r c h ((List.range 48).map (·+1)) 0 h 0
 
 def rectangle : List (Nat × Nat) :=
   ((List.range 32).filter (· != 1)).flatMap fun r =>
@@ -111,7 +111,7 @@ theorem enoughOnes_spec (b r t c : Nat) :
     simpa only [decide_eq_true_eq, Nat.lt_iff_add_one_le] using
       (Nat.le_log2 (n := b+1) (k := 2^(r+t-c)+1) (by omega)).symm
 
-private def anchorSearch (r c m : Nat) (endProduct endSum : Nat) (tail : Ratio)
+def anchorSearch (r c m : Nat) (endProduct endSum : Nat) (tail : Ratio)
     (unread : List Nat) (chosen : List (Nat × Nat))
     (t wSum wProduct d num prevExponent : Nat) : List Trace :=
   let exponent := c+wSum+d
@@ -159,7 +159,7 @@ theorem raw_suffix_bound (lo fuel : Nat) (ws : List Nat) (hf : ws.length ≤ fue
 
 /-- The recursion fuel bounds the light list. The last
 possible rank is checked separately on every retained binade. -/
-private def searchWeights (r c m : Nat) (tails : List Ratio) :
+def searchWeights (r c m : Nat) (tails : List Ratio) :
     Nat → Nat → Nat → List Nat → Nat → Nat → List Trace
   | fuel, q, lo, rev, product, wSum =>
     -- Every remaining finite-product factor is at most (1 + 2^(-lo)):
