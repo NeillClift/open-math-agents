@@ -2437,5 +2437,845 @@ The remaining two-site case now has
 . The ancestry exchange sends a side operand outside that ancestry to the case just proved or removes a missing site. The complete calculation and its exact arithmetic control are in two-side-closure.md and two_side_check.py in the companion research directory.
 \end_layout
 
+\begin_layout Section*
+Growth forced by one ancestral side operand
+\end_layout
+
+\begin_layout Standard
+Now 
+\begin_inset Formula $u=w+t$
+\end_inset
+
+ uses one ancestor 
+\begin_inset Formula $t$
+\end_inset
+
+ of 
+\begin_inset Formula $w$
+\end_inset
+
+. Denote their original indices by 
+\begin_inset Formula $i$
+\end_inset
+
+ for 
+\begin_inset Formula $w$
+\end_inset
+
+ and 
+\begin_inset Formula $j$
+\end_inset
+
+ for 
+\begin_inset Formula $t$
+\end_inset
+
+, and put 
+\begin_inset Formula $\delta=i-j$
+\end_inset
+
+. Thus 
+\begin_inset Formula $\delta$
+\end_inset
+
+ measures how far back the side operand lies. Use the normalized right suffix above, including its possible return. Here 
+\begin_inset Formula $U=2w+t$
+\end_inset
+
+, 
+\begin_inset Formula $P=2^e U$
+\end_inset
+
+, 
+\begin_inset Formula $S=P+u$
+\end_inset
+
+, 
+\begin_inset Formula $r=2^{h+m}Q$
+\end_inset
+
+, 
+\begin_inset Formula $s=2^mQ+F$
+\end_inset
+
+, and 
+\begin_inset Formula $n=2Pr+Ss$
+\end_inset
+
+. All right-side quantities refer to the chain after any same-length exchanges. As before, 
+\begin_inset Formula $e,h,m\ge1$
+\end_inset
+
+ and 
+\begin_inset Formula $F\le Q\le2F$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Put 
+\begin_inset Formula $D=e+h+m+2$
+\end_inset
+
+, 
+\begin_inset Formula $k=\lambda(n)-D$
+\end_inset
+
+, 
+\begin_inset Formula $K=2^k$
+\end_inset
+
+, and 
+\begin_inset Formula $Y=2^{i+g-k}$
+\end_inset
+
+. There are 
+\begin_inset Formula $L=i+D+4+g$
+\end_inset
+
+ additions, giving a population budget of 
+\begin_inset Formula $16Y$
+\end_inset
+
+. The endpoint identity gives 
+\begin_inset Formula $n/2^D\le(25/32)UQ$
+\end_inset
+
+ because 
+\begin_inset Formula $s/(2r)\le3/8$
+\end_inset
+
+ and 
+\begin_inset Formula $u<U$
+\end_inset
+
+. Thus 
+\begin_inset Formula $UQ>K$
+\end_inset
+
+. The prefix through 
+\begin_inset Formula $U$
+\end_inset
+
+ followed by a star construction for 
+\begin_inset Formula $Q$
+\end_inset
+
+ costs at most 
+\begin_inset Formula $4Y$
+\end_inset
+
+ in population. The same cap holds for 
+\begin_inset Formula $UF$
+\end_inset
+
+: any lost binade when replacing 
+\begin_inset Formula $Q$
+\end_inset
+
+ by 
+\begin_inset Formula $F$
+\end_inset
+
+ is paid for by contracting the first return.
+\end_layout
+
+\begin_layout Standard
+To build 
+\begin_inset Formula $s$
+\end_inset
+
+, start at 1, double 
+\begin_inset Formula $m$
+\end_inset
+
+ times, add 1, and replay the 
+\begin_inset Formula $g$
+\end_inset
+
+ final gates from the adjacent inputs 
+\begin_inset Formula $2^m,2^m+1$
+\end_inset
+
+. This costs 
+\begin_inset Formula $m+1+g$
+\end_inset
+
+ star additions. The prefix through 
+\begin_inset Formula $S$
+\end_inset
+
+ costs 
+\begin_inset Formula $i+e+3$
+\end_inset
+
+ steps and contains only the earlier missing predecessor. If 
+\begin_inset Formula $Ss\ge2^{e+m+1}K$
+\end_inset
+
+, these constructions bound its population by 
+\begin_inset Formula $8Y$
+\end_inset
+
+. The other term 
+\begin_inset Formula $2Pr$
+\end_inset
+
+ is a shift of 
+\begin_inset Formula $UQ$
+\end_inset
+
+, costing at most 
+\begin_inset Formula $4Y$
+\end_inset
+
+. Otherwise 
+\begin_inset Formula $Ss/2^D<K/2^{h+1}$
+\end_inset
+
+ and the endpoint identity gives 
+\begin_inset Formula $UQ>(2-2^{-h})K$
+\end_inset
+
+. As 
+\begin_inset Formula $U<3w$
+\end_inset
+
+, this forces 
+\begin_inset Formula $wQ>K/2$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Both 
+\begin_inset Formula $wQ$
+\end_inset
+
+ and 
+\begin_inset Formula $wF$
+\end_inset
+
+ then cost at most 
+\begin_inset Formula $2Y$
+\end_inset
+
+. If 
+\begin_inset Formula $2^\delta tQ\ge K$
+\end_inset
+
+, both 
+\begin_inset Formula $tQ$
+\end_inset
+
+ and 
+\begin_inset Formula $tF$
+\end_inset
+
+ cost at most 
+\begin_inset Formula $Y$
+\end_inset
+
+ by stopping the prefix 
+\begin_inset Formula $\delta$
+\end_inset
+
+ gates earlier. The same expansion as above has five shifted terms involving 
+\begin_inset Formula $w$
+\end_inset
+
+ and five involving 
+\begin_inset Formula $t$
+\end_inset
+
+, for a total of at most 
+\begin_inset Formula $15Y$
+\end_inset
+
+. A survivor therefore has 
+\begin_inset Formula $2^\delta tQ<K$
+\end_inset
+
+. Combining this with 
+\begin_inset Formula $2wQ+tQ>(2-2^{-h})K$
+\end_inset
+
+ proves
+\end_layout
+
+\begin_layout Standard
+
+\begin_inset Formula \[2^{\delta-1}t<w\le2^\delta t,\qquad \frac{w}{2^\delta t}>1-2^{-h-1}-2^{-\delta-1}.\]
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In particular 
+\begin_inset Formula $\delta=\lceil\log_2(w/t)\rceil$
+\end_inset
+
+: the segment takes the minimum number of additions permitted by growth. Two other bounds follow from 
+\begin_inset Formula $n=2^{e+h+m+1}UQ+2^mSQ+SF$
+\end_inset
+
+. If 
+\begin_inset Formula $uQ\ge K$
+\end_inset
+
+, either product of 
+\begin_inset Formula $u$
+\end_inset
+
+ with 
+\begin_inset Formula $Q,F$
+\end_inset
+
+ costs at most 
+\begin_inset Formula $2Y$
+\end_inset
+
+. Expand 
+\begin_inset Formula $S=2^eU+u$
+\end_inset
+
+ to give a total at most 
+\begin_inset Formula $4Y+2(4Y+2Y)=16Y$
+\end_inset
+
+. If 
+\begin_inset Formula $SQ\ge2^{e+1}K$
+\end_inset
+
+, both 
+\begin_inset Formula $SQ,SF$
+\end_inset
+
+ cost at most 
+\begin_inset Formula $4Y$
+\end_inset
+
+ directly. Thus a survivor has 
+\begin_inset Formula $uQ<K$
+\end_inset
+
+ and 
+\begin_inset Formula $SQ<2^{e+1}K$
+\end_inset
+
+. Since 
+\begin_inset Formula $U=2u-t$
+\end_inset
+
+ and 
+\begin_inset Formula $UQ>(2-2^{-h})K$
+\end_inset
+
+, these inequalities give 
+\begin_inset Formula $tQ<2^{-h}K$
+\end_inset
+
+, 
+\begin_inset Formula $wQ>(1-2^{-h})K$
+\end_inset
+
+ and 
+\begin_inset Formula $uQ<2^{e-h}K$
+\end_inset
+
+. Consequently 
+\begin_inset Formula $w>(2^h-1)t$
+\end_inset
+
+ and both 
+\begin_inset Formula $\delta$
+\end_inset
+
+ and 
+\begin_inset Formula $e$
+\end_inset
+
+ are at least 
+\begin_inset Formula $h$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+For 
+\begin_inset Formula $\delta\ge2$
+\end_inset
+
+, the growth ratio is strictly greater than 
+\begin_inset Formula $5/8$
+\end_inset
+
+. A step beyond the first that fails to double has value at most three times the value two indices back. Two nonadjacent failures give a ratio at most 
+\begin_inset Formula $(3/4)^2$
+\end_inset
+
+; two adjacent failures give at most five times the value three indices back, a ratio of 
+\begin_inset Formula $5/8$
+\end_inset
+
+. There can be at most one such failure beyond the first. If also 
+\begin_inset Formula $h\ge2$
+\end_inset
+
+, the growth ratio is greater than 
+\begin_inset Formula $3/4$
+\end_inset
+
+, so there are none.
+\end_layout
+
+\begin_layout Standard
+In this last case every step after the first from 
+\begin_inset Formula $t$
+\end_inset
+
+ to 
+\begin_inset Formula $w$
+\end_inset
+
+ doubles. Since 
+\begin_inset Formula $t$
+\end_inset
+
+ is an ancestor of 
+\begin_inset Formula $w$
+\end_inset
+
+, the first step uses 
+\begin_inset Formula $t$
+\end_inset
+
+. If it doubles, 
+\begin_inset Formula $w=2^\delta t$
+\end_inset
+
+ gives a serial construction. Otherwise 
+\begin_inset Formula $w=2^{\delta-1}(t+y)$
+\end_inset
+
+ with 
+\begin_inset Formula $t/2<y<t$
+\end_inset
+
+. Every intermediate entry between 
+\begin_inset Formula $y$
+\end_inset
+
+ and 
+\begin_inset Formula $t$
+\end_inset
+
+ must reach 
+\begin_inset Formula $t$
+\end_inset
+
+, and no gate there can add two values greater than 
+\begin_inset Formula $y$
+\end_inset
+
+. If the earlier hole occurs here, the spine exchange in the proof note rebuilds 
+\begin_inset Formula $t,t+y$
+\end_inset
+
+ with star additions. The remaining case has 
+\begin_inset Formula $t=y+\sum v_p$
+\end_inset
+
+, with all increments earlier than 
+\begin_inset Formula $y$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+Let 
+\begin_inset Formula $b$
+\end_inset
+
+ be the distance from 
+\begin_inset Formula $y$
+\end_inset
+
+ to 
+\begin_inset Formula $t$
+\end_inset
+
+. Put 
+\begin_inset Formula $B=2^e(2r+s)$
+\end_inset
+
+, 
+\begin_inset Formula $C=B+s$
+\end_inset
+
+, 
+\begin_inset Formula $G=B+C$
+\end_inset
+
+, 
+\begin_inset Formula $J=2^\delta G+C$
+\end_inset
+
+ and 
+\begin_inset Formula $J'=2^{\delta-1}G+C$
+\end_inset
+
+. Then 
+\begin_inset Formula $n=yJ+\sum v_pJ'$
+\end_inset
+
+. Each multiplier has a one-site construction: to make 
+\begin_inset Formula $2^aG+C$
+\end_inset
+
+, start with 
+\begin_inset Formula $2^a$
+\end_inset
+
+, form 
+\begin_inset Formula $2^a+1$
+\end_inset
+
+ and 
+\begin_inset Formula $2^{a+1}+1$
+\end_inset
+
+, and replay the suffix after 
+\begin_inset Formula $U$
+\end_inset
+
+ on those boundary values. The serial lengths and 
+\begin_inset Formula $n<2yJ<4yJ'$
+\end_inset
+
+ bound each term by 
+\begin_inset Formula $2^{1-b}$
+\end_inset
+
+ times the original allowance. This settles 
+\begin_inset Formula $b\ge3$
+\end_inset
+
+, and 
+\begin_inset Formula $b=2$
+\end_inset
+
+ with identical increments.
+\end_layout
+
+\begin_layout Standard
+For two distinct increments put 
+\begin_inset Formula $z=t-y$
+\end_inset
+
+. Construct 
+\begin_inset Formula $z$
+\end_inset
+
+ by adding the two at their later index. This and the serial construction for 
+\begin_inset Formula $yJ$
+\end_inset
+
+ meet their half budgets unless 
+\begin_inset Formula $z/y<J/(3J')$
+\end_inset
+
+. Since 
+\begin_inset Formula $G<2C$
+\end_inset
+
+ and 
+\begin_inset Formula $2^\delta\ge4$
+\end_inset
+
+, failure implies 
+\begin_inset Formula $z/y<(2^\delta-1)/(2^\delta+1)$
+\end_inset
+
+. It follows that 
+\begin_inset Formula $U/(2^\delta y)=2+z/y+2^{-\delta}(1+z/y)<3$
+\end_inset
+
+. Now 
+\begin_inset Formula $UQ>3K/2$
+\end_inset
+
+ gives 
+\begin_inset Formula $yQ>K/2^{\delta+1}$
+\end_inset
+
+. In 
+\begin_inset Formula $n=2^{\delta-1}(2y+z)G+(y+z)C$
+\end_inset
+
+, expanding 
+\begin_inset Formula $z$
+\end_inset
+
+ into its two operands gives thirty shifts. Each costs at most 
+\begin_inset Formula $M_y=2^{j-2+g-\lambda(yQ)}$
+\end_inset
+
+, while the length allows 
+\begin_inset Formula $32M_y$
+\end_inset
+
+. Thus only 
+\begin_inset Formula $b=1$
+\end_inset
+
+ remains: 
+\begin_inset Formula $y$
+\end_inset
+
+ immediately precedes 
+\begin_inset Formula $t$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+A labelled example reaches 
+\begin_inset Formula $w=213$
+\end_inset
+
+ through 
+\begin_inset Formula $1,2,4,5,8,13,26,52,104,208,213$
+\end_inset
+
+, with 
+\begin_inset Formula $8=4+4$
+\end_inset
+
+, 
+\begin_inset Formula $13=8+5$
+\end_inset
+
+ and 
+\begin_inset Formula $213=208+5$
+\end_inset
+
+. Take 
+\begin_inset Formula $t=26$
+\end_inset
+
+, 
+\begin_inset Formula $e=3$
+\end_inset
+
+, 
+\begin_inset Formula $h=2$
+\end_inset
+
+, 
+\begin_inset Formula $m=5$
+\end_inset
+
+ and stop at 
+\begin_inset Formula $V$
+\end_inset
+
+, so 
+\begin_inset Formula $Q=F=1$
+\end_inset
+
+. The endpoint is 
+\begin_inset Formula $1052911$
+\end_inset
+
+. The previous carry tests for 
+\begin_inset Formula $us$
+\end_inset
+
+ and 
+\begin_inset Formula $tC$
+\end_inset
+
+ both miss. Here 
+\begin_inset Formula $K=256$
+\end_inset
+
+ and 
+\begin_inset Formula $2^\delta t=416$
+\end_inset
+
+, so the ten shifted contributions cost at most 60 against the budget of 64.
+\end_layout
+
+\begin_layout Standard
+The same prefix can yield stronger bounds when cut earlier. Treat every value through a chosen index as an input. Propagating coefficients through the labelled gates expresses 
+\begin_inset Formula $U$
+\end_inset
+
+ or 
+\begin_inset Formula $S$
+\end_inset
+
+ as 
+\begin_inset Formula $\sum c_l a_l$
+\end_inset
+
+. For a nonzero coefficient, remove its power of two and append a star construction of its odd part to the prefix through 
+\begin_inset Formula $a_l$
+\end_inset
+
+. Append the star construction for 
+\begin_inset Formula $Q$
+\end_inset
+
+ or 
+\begin_inset Formula $F$
+\end_inset
+
+ to bound the population of that term. The shift has no effect on population. Sum these bounds and choose the cut separately for 
+\begin_inset Formula $UQ,SQ,SF$
+\end_inset
+
+. At 
+\begin_inset Formula $n=16925236$
+\end_inset
+
+, take 
+\begin_inset Formula $w=2129$
+\end_inset
+
+, 
+\begin_inset Formula $t=1069$
+\end_inset
+
+, 
+\begin_inset Formula $e=2$
+\end_inset
+
+, 
+\begin_inset Formula $h=1$
+\end_inset
+
+, 
+\begin_inset Formula $m=3$
+\end_inset
+
+, 
+\begin_inset Formula $F=10$
+\end_inset
+
+ and 
+\begin_inset Formula $Q=19$
+\end_inset
+
+. The direct bounds total 320 against an allowance of 256. Cutting the prefix at 265 for 
+\begin_inset Formula $UQ$
+\end_inset
+
+ and at 16 for 
+\begin_inset Formula $SQ,SF$
+\end_inset
+
+ gives 
+\begin_inset Formula $40+64+64=168$
+\end_inset
+
+. The proof note supplies all parent choices and the executable check.
+\end_layout
+
+\begin_layout Standard
+A numerical prefix can also be tested against every normalized suffix at once. Let 
+\begin_inset Formula $b=\lceil\log_2((22U+3u)/16)\rceil$
+\end_inset
+
+. The star bounds for 
+\begin_inset Formula $Q,F$
+\end_inset
+
+ are both at most 
+\begin_inset Formula $G_0=2^{g-\lambda(Q)}$
+\end_inset
+
+. Expanding 
+\begin_inset Formula $n=2^eU(2r+s)+us$
+\end_inset
+
+ gives three shifts involving 
+\begin_inset Formula $U$
+\end_inset
+
+ and two involving 
+\begin_inset Formula $u$
+\end_inset
+
+. This bounds the population by 
+\begin_inset Formula $(3\nu(U)+2\nu(u))G_0$
+\end_inset
+
+. Also 
+\begin_inset Formula $n/(2^{e+h+m+1}Q)\le(22U+3u)/16$
+\end_inset
+
+ since 
+\begin_inset Formula $s/(2r)\le3/8$
+\end_inset
+
+. The original budget is at least 
+\begin_inset Formula $2^{i+5-b}G_0$
+\end_inset
+
+. Thus 
+\begin_inset Formula $3\nu(U)+2\nu(u)\le2^{i+5-b}$
+\end_inset
+
+ suffices for arbitrarily long suffixes. At 
+\begin_inset Formula $w=2129,t=1069$
+\end_inset
+
+, the test gives 
+\begin_inset Formula $40\le64$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The one-addition construction bound has been verified for every residual prefix through index 
+\begin_inset Formula $i=12$
+\end_inset
+
+ of 
+\begin_inset Formula $w$
+\end_inset
+
+, with no cutoff on the length of the normalized suffix. The raw census through index 11 found 62,815 distinct pairs 
+\begin_inset Formula $(t,w)$
+\end_inset
+
+, all covered. An accelerated census extended the result to index 12. For the final pair 
+\begin_inset Formula $(t,w)=(341,648)$
+\end_inset
+
+ the two possible suffix mantissa ranges give 
+\begin_inset Formula $33\le64$
+\end_inset
+
+ and 
+\begin_inset Formula $31\le32$
+\end_inset
+
+, covering both. The precise census domain, certificates and verification commands are recorded in prefix-census.md.
+\end_layout
+
+\begin_layout Standard
+The one-addition case remains open. The full hypotheses, labelled controls and the nearby-operand exchange are in one-side-growth.md and prefix-reduction.md. These deductions use the earlier one-site and serial construction results and their computer-assisted premises.
+\end_layout
+
 \end_body
 \end_document
