@@ -155,7 +155,7 @@ private theorem out_empty (g : Graph V A) :
 private theorem empty_cost (g : Graph V A) : cost g [] = 0 := by
   simpa [cost,KS.GraphRank.touched] using out_empty g
 
-private theorem residual_cost (g : Graph V A) (u rs : List V) (hz : cost g rs=0) :
+theorem residual_cost (g : Graph V A) (u rs : List V) (hz : cost g rs=0) :
     cost g (u++rs)=cost g u := by
   have sub (as : List A) : number (hit g (u++rs)) as ≤ number (hit g u) as+number (hit g rs) as := by
     induction as with

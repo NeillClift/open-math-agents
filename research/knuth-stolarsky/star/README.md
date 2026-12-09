@@ -1,6 +1,6 @@
 # The Knuth–Stolarsky bound for star addition chains
 
-This computer-assisted proof draft of 8 December 2026 proposes that every star chain of length $L$ ending at $n$ satisfies
+On 9 December 2026 the Lean formalization established that every star chain of length $L$ ending at $n$ satisfies
 
 $$
 \nu(n) \le 2^{L-\lfloor\log_2 n\rfloor},
@@ -9,6 +9,8 @@ $$
 where $\nu(n)$ counts binary ones. The exponent counts the small steps of the displayed chain. When $n$ has a shortest ordinary addition chain that is a star chain, one may take $L=\ell(n)$. The unrestricted ordinary-chain conjecture remains open.
 
 ## Read the proof
+
+The proof in Lean constructs the actual interval graph, proves the weighted inequality by induction on its vertex count, and connects every ordinary checker verdict to the graph's mass. [Star-chain theorem](../lean/StarInterval.lean) · [Weighted interval theorem](../lean/OrdinaryInterval.lean) · [Reproduction instructions](../lean/README.md)
 
 The [manuscript (PDF)](KS-Star-Chains.pdf) derives the star-chain result from a stronger inequality for weighted interval graphs. Section 5 controls arbitrarily large weights and Appendix A reduces the residual graph size and binary magnitude range to 64 pairs. Section 6 explains the finite enumeration. The [editable LyX source](KS-Star-Chains.lyx) includes the primary verifier in a folded note.
 

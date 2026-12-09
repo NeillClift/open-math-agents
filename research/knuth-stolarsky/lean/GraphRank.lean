@@ -28,7 +28,7 @@ private theorem sum_mul {X : Type} (xs : List X) (f : X → Nat) (K : Nat) :
   | nil => simp [sumOn]
   | cons a xs ih => simpa only [sumOn, List.map_cons,List.sum_cons,Nat.add_mul] using congrArg (f a*K + ·) ih
 
-private theorem sum_choice_append {V : Type} (xs ys : List V) (f : List V → Nat) :
+theorem sum_choice_append {V : Type} (xs ys : List V) (f : List V → Nat) :
     sumOn (choices (xs++ys)) f =
       sumOn (choices xs) (fun s => sumOn (choices ys) (fun t => f (s++t))) := by
   induction xs generalizing f with

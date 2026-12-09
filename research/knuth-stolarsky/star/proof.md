@@ -1,6 +1,6 @@
 # A computer-assisted construction bound for star addition chains
 
-Proposed proof, 8 December 2026. The only computational input consists of finite inequalities evaluated by the accompanying [check_interval.py](check_interval.py). Run it with Python 3.10 or later and assertions enabled. Its input is empty. Neither an addition-chain table nor a prior verification of the conjecture is used.
+Manuscript of 8 December 2026. On 9 December the [Lean formalization](../lean/README.md) verified the weighted ordinary interval-graph inequality and its consequence for every star chain. The Python companion [check_interval.py](check_interval.py) independently evaluates finite inequalities. Run it with Python 3.10 or later and assertions enabled. Its input is empty.
 
 ## Statement and reduction to intervals
 

@@ -36,6 +36,22 @@ import ProperCuts
 import TraceAdmission
 import Coverage
 import Simplicial
+import LayoutTerms
+import LayoutLabels
+import LayoutMass
+import LayoutRows
+import LayoutVerdict
+import LayoutDescent
+import LayoutStep
+import LayoutExtremal
+import LayoutExclusion
+import OrdinaryCoverage
+import OrdinarySplit
+import LayoutMarginal
+import OrdinaryMinimal
+import OrdinaryPositive
+import OrdinaryInterval
+import StarInterval
 
 /-! Checked components of the proposed Knuth–Stolarsky proof.
 See README.md for the hypotheses and the remaining mathematical steps. -/

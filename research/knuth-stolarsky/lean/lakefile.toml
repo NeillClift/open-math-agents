@@ -10,4 +10,5 @@ rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 [[lean_lib]]
 name = "KSFormal"
 roots = ["KSFormal", "Endpoint", "StarPaths", "Blocks", "MarkedBranches", "DeletionLinks", "PortGeometry", "PrefixMass", "Propagation", "Roles", "Layouts", "Scalar", "ZeroPacking", "CommonGate", "HeavyRanks", "Absorption", "LayoutCoverage", "Rectangle", "MarkedRegression", "FactorMap", "FactorCover", "ZeroCore", "GraphRank", "ResidualBridge", "Grades", "Crossings",
-         "GradeProduct", "GradeCounts", "Escape", "BinAdmission", "Admission", "AbsorbedMass", "WeightAdmission", "AnchorAdmission", "GraphWords", "ProperCuts", "TraceAdmission", "Coverage", "Simplicial"]
+         "GradeProduct", "GradeCounts", "Escape", "BinAdmission", "Admission", "AbsorbedMass", "WeightAdmission", "AnchorAdmission", "GraphWords", "ProperCuts", "TraceAdmission", "Coverage", "Simplicial",
+         "LayoutTerms", "LayoutLabels", "LayoutMass", "LayoutRows", "LayoutVerdict", "LayoutDescent", "LayoutStep", "LayoutExtremal", "LayoutExclusion", "OrdinaryCoverage", "OrdinarySplit", "LayoutMarginal", "OrdinaryMinimal", "OrdinaryPositive", "OrdinaryInterval", "StarInterval"]
