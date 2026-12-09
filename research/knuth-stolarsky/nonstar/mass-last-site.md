@@ -1,0 +1,101 @@
+# A shared jump settles two nonstar sites
+
+Research deduction, 8 December 2026. Assume the [one-nonstar construction theorem](one-nonstar-step.md), with its stated computer-assisted dependencies. Fix the parent occurrences of a strictly increasing live chain from 1 to $n$ in $L$ additions. Suppose exactly two sites lack the immediate predecessor, at $t_0<t$. A jump from site $i$ to index $j$ covers the integer sites $j+1,\ldots,i$. Then:
+
+* If **any jump covers both missing predecessors**, the construction bound $\nu(n)\le 2^{L-\lambda(n)}$ holds.
+* More generally the bound holds unless exactly four occurrences cross the **last** site. In a still-open construction the values there must be $P,b=P+u,2P$, the two later crossings must both use $b$, and the first site is at or before $P$. No optimality assumption is needed. After $u$, all steps to $P$ are doublings with at most one exception at the very first step.
+
+The argument below uses integer prefix values even when removing vertices of the first hole's graph could destroy its coverage. Here $\lambda=\lfloor\log_2\rfloor$, also for positive dyadics, and population uses the terminating expansion.
+
+## One-site prefixes and physical suffixes
+
+Write $b=a_{t-1}$, $k$ for the number of labelled occurrences crossing $t$, and $D$ for the number of chronological doublings **strictly after** $t$. Let $R$ consist of all minor jump intervals with lower endpoint at least $t$ (an ordinary nondoubling contributes its nonpreceding parent). Their weights count chronological doublings covered in this right suffix. Put $r=|R|$, $h=t-1+r$, $C=P(R)$, $A=bC$, $K=2^g$ with $g=\lambda(A)$, $U=2^{h-g}$, and $B=n/2^D$. The original budget is $2^{h+k-1-\lambda(B)}$: the suffix after $t$ has $D+r+k-2$ additions.
+
+For a crossing $\alpha=(j,i]$, write $w_i$ for the number of those right doublings through $i$, and $R_i$ for the elements of $R$ whose lower endpoint is at least $i$. Set
+$$
+ Q_\alpha=a_jP(R_i),\quad Y_\alpha=2^{-w_i}Q_\alpha,\quad
+ c_\alpha=t-1-j+r-|R_i|.
+$$
+Following a path backwards through its unique crossing gives $B=\sum_\alpha Y_\alpha$. To bound one term, retain the original prefix through $a_j$, identify site $i$ with its endpoint, and attach the right suffix after $i$. Keep its doublings and its jumps in $R_i$, and suppress every remaining minor operand. A suppressed step copies its predecessor; contract these copies. Each surviving addition is star and increases its value. Its endpoint is $2^{D-w_i}Q_\alpha$, reached in at most $j+D-w_i+|R_i|$ additions with at most the original first hole. The one-site theorem bounds the population by
+$$
+               2^{h-c_\alpha-\lambda(Q_\alpha)}\le U.
+$$
+Indeed $a_{t-1}\le2^{t-1-j}a_j$ follows from successive doubling bounds, and erasing the $r-|R_i|$ other intervals reduces mass by at most that many powers of two. Thus $A\le2^{c_\alpha}Q_\alpha$. A full term ($c_\alpha=0$) has $j=t-1,R_i=R$. Every term is $<2K$. A proper full-cost term has $Q_\alpha<2^{1-c_\alpha}K\le K$. If $Y_\alpha>K$, then $w_i=0$.
+
+Let $p$ be the larger parent index at $t$, $m=t-1-p\ge1$. The **two** parent occurrences there have combined mass $M=a_t C$, with $A<M<2A$. Truncate the physical prefix at $p$, add $a_t$ as a star step, then attach the star suffix of the preceding paragraph for $i=t$. Its population cap is $2^{h+1-m-\lambda(M)}\le U$. This holds wherever the earlier site lies.
+
+Two **nested later** crossings $(j_1,i_1]\subset(j_2,i_2]$ have $i_1<i_2,\ j_2\le j_1$. Build the prefix through $a_{j_1}$, append the suffix started at $i_1$, and at $i_2$ use the extra addition of $a_{j_2}$ to its predecessor. Its influence on the endpoint is exactly the second crossing term. This is a star continuation even if the two operands coincide. It gives the cap
+$$
+       2^{h-c_1+1-\lambda(2^{w_{i_1}}(Y_1+Y_2))}.
+$$
+The power $w_{i_1}$ follows because the constructed integer endpoint is $2^D(Y_1+Y_2)$ and precisely $D-w_{i_1}$ original doublings were budgeted in the suffix. Also $Y_2\le Y_1$ by inclusion and monotonicity.
+
+If a later crossing has $j=t-1,w_i=0,R_i=R$, make $t$ star directly. Replace the old $a_t=a_p+a_q$ by the two consecutive additions $b+a_p$, then $b+a_p+a_q$, and omit the minor reference to $b$ at $i$. Until site $i$ the surplus is exactly $b$: there is no intervening chronological doubling, and every unsuppressed minor reference there is to an unchanged prefix input. No ordinary right jump after $i$ refers back before $i$; lower endpoint $i$ itself is allowed. Thus the new value at $i$ is its original value. The omitted gate is contracted (if $i$ is the endpoint, the preceding new value is the desired endpoint). The chain has the original length and at most the first hole. This proves the physical version of the empty-choice case.
+
+## Three or at least five crossings at the last site
+
+For $k\ge7$, $B<2kK$. The $k$ caps $U$ suffice since $k\,2^{1+\lceil\log_2 k\rceil}\le2^k$. Check $k=7$ directly and use $4k^2\le2^k$ for $k\ge8$.
+
+**For $k=6$** the numerical inequalities in [the six-crossing calculation](six-crossings.md) apply to the physical caps above; here are the details. Only $B\ge8K$ matters, with budget $4U$. The five caps (the initial pair and four later terms) are dyadic powers at most $U$, so at most one can be below $U$ if the sum exceeds $4U$. Two full links with equal $w_i$ sum to a shift of $A$ and save $U$. Assume the $s$ full links have distinct weights. If $M<2K$, then $B/K<2+2\sum_{j=0}^{s-1}2^{-j}+(4-s)+\mathbf1_{\text{reduced proper link}}\le8$. At $s=4$ there is no proper link. Thus $M\ge2K$; all four later caps equal $U$, and at least one is full, since otherwise $M<4K$ and each of the four later masses is $<K$.
+
+A later reference to any index $j$ with $p\le j<t-1$ cannot have full cost. Erasing $d=r-|R_i|$ right intervals leaves $Q_\alpha\ge2^{-d}a_j C\ge2^{-d-1}M\ge 2^{g-d}$, yet $c_\alpha\ge d+1$. Hence any later crossing entering the bypassed block lands on $b$. If $b$ has only one use, remove the whole block as described below. Otherwise the earliest of its $s\ge2$ uses has full link by nesting. Pair it with any later top use. If the unshifted paired mass is at least $2K$, its nested-pair cap is at most $U$, and the other three caps suffice. Otherwise write $a=A/K<2,w$ for the earliest weight. Each other top use contributes $<2^{-w}(2-a)K$; the $4-s$ other uses are proper and cost-full, hence $<K$. Consequently $B/K<2a+2^{-w}[a+(s-1)(2-a)]+4-s\le8$ for $2\le s\le4$, impossible.
+
+**Whole-block removal.** If the block $a_{p+1},\ldots,b$ is used from after $t$ only through a single addition of $b$, expand $b$ into a sum of at most $m+1$ prefix values through $a_p$. Every block value lies strictly between $a_p$ and $2a_p$, so its addition uses at most one block parent. Expanding that parent can therefore visit at most $m$ gates along one path, even when the earlier hole lies in the block. Remove the block, put $a_t$ immediately after $a_p$, and restore the unique use of $b$ by successive additions of its prefix summands. This preserves the endpoint, uses at most $L$ steps and leaves at most one hole. In particular it handles $k=3$, since liveness forces the sole later crossing to land on $b$.
+
+**For $k=5$** only $B\ge8K$ matters; the budget is then $2U$, $M>2K$ costs at most $U/2$, and at most one of the five individual masses is at most $K$. If two of the later arcs are nested, their larger mass exceeds $K$, has weight zero and is proper after the empty-choice case. If both exceed $K$, the paired cap above is at most $U/2$; the third caps at $U$. Otherwise the pair costs at most $U$ and the third, being large and proper, costs at most $U/2$. Both cases close.
+
+In the absence of a nested pair the lower endpoints of the later arcs increase strictly, so $b$ is used just once. Delete the gate making $b$ and expand its two parents at that unique use. If $t$ becomes star, only the first hole can remain. Otherwise the crossing count at $t$ increases by precisely one: one jump to $b$ was replaced by two jumps to strictly earlier parents. Thus the six-crossing proof applies (or the single remaining hole is already settled). This operation also handles $k=4$ if $b$ has only one use, by the five-crossing case. It is valid when $b$ itself is the earlier hole. Earlier nonstar sites cannot be created by deleting just $b$ and retaining the new predecessor addition at the split use.
+
+## Four crossings and two uses of b
+
+Write $Y=Y_1+Y_2$ for the two nested later uses of $b$. Only the binade $4K\le B<8K$ needs attention; the target is $2U$. In lower binades $M$ and the two later caps suffice. In the hard binade a nested-pair cap at most $U$ also suffices. Otherwise the pair formula implies $Y<2^{1-c_1-w_{i_1}}K$. The case $c_1=w_{i_1}=0$ is the empty-choice rewrite, so $Y<K,\ M>3K$, and
+$$
+                 3K/2<a_p C<2K.
+$$
+For any $j\le p$ and either later right link $R_i$, the construction cap for $a_jP(R_i)$ is at most $U/2^m$: relative to the base $a_p C$, removing $p-j$ prefix steps and $r-|R_i|$ suffix intervals loses at most the corresponding power of two in mass. This estimate remains true with the earlier hole anywhere in the retained prefix. The initial pair also costs at most $U/2^m$. Expand $b$ into at most $m+1$ summands as in whole-block removal, here separately inside each later term without modifying the full chain. The total cost is at most $(2m+3)U/2^m$, sufficient whenever $m\ge2$.
+
+It remains that $m=1,p=t-2,P=a_p$, and $a_t=P+v$ for $v\le P$. Every earlier-operand cap based on the whole right factor $C$ is at most $U/2$, and deleting right intervals cannot raise it. If a prefix operand $a_i,\ i\le p$, has the full $U/2$ cap, its binade must be $\lambda(Ca_i)=g-(p-i)$. Hence
+$$
+                       P/a_i>(3/4)\,2^{p-i}.
+$$
+In any chain a step $j\ge i+2$ which is not the chronological doubling satisfies $a_j\le a_{j-1}+a_{j-2}\le3a_{j-2}$. All other steps multiply by at most two. Thus every step $i+2,\ldots,p$ must be a chronological doubling in this equality-of-cap case. This argument makes no star assumption.
+
+If $b$ is itself the earlier nonstar step, its parents $Q,W$ both strictly precede $P$. When they are equal each later $b$-term is a shift of a $Q$-term, costing at most $U/2$. Otherwise let $W<Q$; the index of $W$ is at most $p-2$. Its cap must be at most $U/4$, since full cost would force $P$ to double its predecessor. That would put both parents of $b$ at or below $P/2$, impossible since $b>P$. The two expansions $b=Q+W$ together cost at most $3U/2$, and adding $M$ costs at most the remaining $U/2$.
+
+Finally suppose $b=P+u$ is star. From $A=C(P+u)<2K$ and $CP>3K/2$ we get $P>3u$. If the prefix cap for $u$ is at most $U/4$, the same two expansions close the case. Otherwise the doubling result applies to its index. Since $P>3u$, at least two steps separate $u$ from $P$, and $P$ doubles its immediate predecessor. Now $Cv=M-CP>K$, so $v>P/2$. The only possible such operand through $P$ is $P$ itself. Consequently $a_t=2P$. All four crossings of $t$ therefore start, on their chronological left, at $P$ or $b$. Since $b$ is star, the first hole is at or before $P$; none of those jumps covers it. This proves the shared-jump assertion.
+
+## What this leaves
+
+The consecutive-hole argument is actually exercised, for example by
+
+    1 2 3 4 5 9 13 14 26 52 66 132 264 528 542
+
+Use $4=3+1,\ 5=4+1,\ 9=5+4,\ 13=9+4,\ 14=9+5,\ 26=2\cdot13,\ 66=52+14,\ 542=528+14$. The shared parent occurrences of 26 jump across both sites. Here $K=8,\ U=16,\ B=542/16,\ M=26$. Both the separate later caps and the nested-pair cap give a total of 40 against a budget of 32. Instead expand each use of $14=9+5$; the physical operand caps for 9 and 5 are both four. The resulting total is at most $8+2(4+4)=24$. This example distinguishes the estimates without claiming optimality. The [checker](mass_last_site_check.py) replays 904,583 live parent-labelled chains through length nine, including 143,020 with two sites and 133,922 with a shared jump. It checks the physical endpoints, binades, and nested-pair caps as well as the arithmetic branch tests.
+
+Actual surviving dependencies obey more than the absence of a common crossing. If the earlier hole is the optional first step after $u$, its bypassed block has only one later use (the reference to $u$ in forming $b$). Whole-block removal at that earlier hole still works: the distinguished later reference is a star addition; the later hole at $2P$ is left intact. Otherwise the earlier hole is at or before $u$. An arbitrary one-hole prefix followed by $U=u+w$ can still refer back through that earlier site via $w$. An ordinary interval representation of such a prefix or of its boundary operand is not supplied by the construction bound for its scalar endpoint alone.
+
+**Even the optional addition $U=u+w$ can be assumed not to reach across the earlier hole.** In the full-cap branch write $P=2^e U$. The strict prefix growth inequality above gives $P/u>(3/4)2^{e+1}$, so $w>u/2$. Assume the earlier hole is strictly after $w$'s index and at or before $u$. Each chain entry in $(w,u]$ must reach $u$: the only other boundary value used anywhere to its right is $w$, to form $U$. Each entry there has at most one parent in $(w,u]$, since the sum of two would exceed $2w>u$. By liveness, following the unique such parent backwards from $u$ therefore visits every entry in that range. Consequently the earlier hole must occur at its very first step, immediately after $w$.
+
+Call the value at that hole $C'=P'+v$, where $P'$ is its larger parent. The bypass through $w$ lies in $(P',2P')$ and all its steps are star, since they precede the first hole. Write its consecutive values $z_i=P'+v_1+\cdots+v_i,\ i=1,\ldots,m'$, with each $v_i<P'$ available in the prefix and $w=z_{m'}$. After $C'$, the successive additions forming $u$ cannot use a side parent from $[w,u]$. Their total increment is $u-C'<w<C'\le2P'$, so at most one can use a bypassed value $z_a>P'$. If none does, move the entire bypass to the sole reference $U=u+w$ by whole-block removal. Both $u$ and $U$ are retained.
+
+If such an extra reference exists, write $z=z_a$ and $u=C'+z+S$, where $S$ denotes the sum of the other side operands, each from the prefix through $P'$. Retain the prefix through $z$. Add $P'$ and $v$ to $z$, then the terms of $S$, arriving at $u$ by star steps. Next add $z,v_{a+1},\ldots,v_{m'}$, arriving at $U=u+w$. The original cost after $P'$ was $m'+1+(1+\#S)+1$; the new cost is $a+2+\#S+1+(m'-a)$. All intermediate values increase and the later core uses only $u,U$. Thus this also gives a same-length chain with just the last hole. In the unresolved two-site case with this optional addition, the earlier hole is at or before $w$.
+
+There is an elementary split which explains why treating $U$ by two independent scalar projections provides little extra leverage here. Express the endpoint as $uF+wG$, where $G=2^e(2r+s)$, $F=G+s$. Indeed the complete suffix acts as $r(2P)+s b$ for positive integer multiplicities $r,s$: the only references by later additions to entries before $t$ are the two references to $b$. This identity requires no further right-side normal form. The $uF$ construction deletes the optional $+w$ and is a serial composition of two one-site chains. The $wG$ construction keeps only the prefix through $w$ and a star suffix: omit $U,b$, make $P$ from $w$, and substitute $P$ for both later uses of $b$. If the indices of $u,w$ differ by $d\ge1$, the two lengths are at most $L-1,L-d-2$. The ratio $n/(wG)=1+(u/w)F/G\le1+2^d(1+2^{-e})\le2^{d+1}$, so $wG$ costs at most half the original population budget. If $uF$ keeps the binade, the [serial construction result](census-series-proof.md) covers the other half. In the critical $w>u/2$ case, however, the deleted $wG$ exceeds $us$, the loss when simply changing both $b$'s to $P$. Thus agreement of binades under the new projection requires agreement under that earlier, closer projection as well.
+
+**At most two steps separate $w$ and $u$ in the remaining case.** Here assume the [serial construction theorem](census-series-proof.md) for two factors. If the optional addition is absent the construction already factors after $u$. Otherwise the earlier hole is at or before $w$, and $w>u/2$. Put $i=\operatorname{index}(w)$. The intervening star additions give $u=w+t_1+\cdots+t_d$, with every $t_j<w$ drawn from a prefix index $i_j<i$. Write $T=L-i-d-1$, the number of steps after $U=u+w$. A multiplication by $F$ is the one-hole core of length $T$ with $U=u$. Multiplication by $F+G=2^{e+1}(2r+s)+s$ is exactly the same core with **one extra doubling** before forming $b$. Now expand
+$$
+                         n=w(F+G)+\sum_{j=1}^d t_j F.
+$$
+Each summand is a serial multiplication of the appropriate prefix (at most one earlier hole) by one of these explicitly constructible one-hole factors. The first summand has length at most $i+T+1=L-d$, and $n<2w(F+G)$, so its population is at most $2^{1-d}$ times the target budget. For $t_jF$ the length is at most $i_j+T=L-d-1-(i-i_j)$, and
+$$
+                n/(t_jF) <3w/t_j\le 3\,2^{i-i_j}.
+$$
+Hence its binade is at most $i-i_j+2$ places lower than the endpoint binade. Its population is again within the fraction $2^{1-d}$ of budget. The sum costs at most $(d+1)2^{1-d}$, at most one for $d\ge3$. This leaves $d=1,2$; for $d=2$ equal side inputs combine to one shifted term and also close. The arguments in this paragraph rely on the separate serial construction result; the shared-jump theorem itself does not.
+
+## Induction and an unconditional least-counterexample consequence
+
+The [arithmetic replay](mass_last_site_check.py) additionally verifies the two boundary decompositions on 17,496 explicit two-site constructions. These use $1,2,3,4,5,8,13,26,52,104$ through $w$, with $8=4+4$, and one to four intervening additions with both equal and different side inputs. It checks actual integer endpoints and populations, both binade estimates, the extra-doubling identity and the $d\ge3$ and repeated-$d=2$ combined budgets. The finite replay supplements the argument above.
+
+The same result holds at the last site of a chain with $s$ missing predecessors, assuming the construction bound for all chains with at most $s-1$ missing predecessors. Read “the first hole” as any of the earlier sites wherever a prefix is retained. All cap constructions consist of an original prefix ending before $t$ followed by star additions, or of two such injections from the same retained prefix. Every whole-block or empty-choice rewrite eliminates the last hole and introduces none. The single-use expansion in the five- and four-crossing cases either eliminates a hole or raises the last crossing count into an already settled case. If $b$ is itself an earlier hole, the two-older-parent argument above does not assume anything about other sites preceding $b$.
+
+In fact no computer-assisted premise is needed for the following structural assertion about ordinary KS. If $n$ is the **least** violating integer, choose a shortest labelled construction with as few missing sites as possible. If it has a missing site, its last one necessarily has the repeated-$b$, four-crossing, isolated form above. All bounds on branch populations use concrete integer endpoints smaller than $n$: full single or nested branches omit a positive contribution; any prefix-through-$j$ construction with the uncropped right suffix through $R$ is at most $b\,2^D C<a_t\,2^D C<n$. Thus leastness supplies KS for each smaller endpoint, with its indicated construction length. Same-endpoint rewrites that strictly reduce the number of missing sites are excluded by the choice of representative (a shorter construction would already contradict shortestness). The intermediate same-length boosts from four to five or five to six crossings preserve these minimalities whenever they do not already eliminate a hole. For shared-jump exclusion only the case $k=4$ with repeated $b$ reaches the final structural test without index changes. This proves the assertion unconditionally for such a representative. Counting the number of holes in arbitrary, nonminimal representatives is a different claim.

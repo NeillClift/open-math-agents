@@ -2,7 +2,7 @@
 
 For a strictly increasing addition chain of length $L$ ending at $n$, write $\lambda(n)=\lfloor\log_2 n\rfloor$ and let $\nu(n)$ count its binary ones. This research note studies the construction inequality $\nu(n)\le 2^{L-\lambda(n)}$. When $L$ is the shortest possible length $\ell(n)$, the inequality gives the scalar Knuth–Stolarsky bound for that endpoint. The unrestricted conjecture remains open.
 
-The [five-crossing proof](five-crossings.md) settles that case at all lengths and narrows the remaining four-crossing case. The [earlier four-page paper](Nonstar-chains.pdf) introduces the path identity and an optimal example for 12509. The [editable LyX source](Nonstar-chains.lyx) accompanies it. The one-site bounds invoke the computer-assisted [weighted interval theorem](../star/README.md). These manuscripts are research drafts awaiting independent review.
+The [updated manuscript](Nonstar-chains.pdf) and its [editable LyX source](Nonstar-chains.lyx) collect the one-site theorem and the reductions for two sites. The [one-site proof candidate](one-nonstar-step.md) depends on the computer-assisted [star-chain interval theorem](../star/README.md). Its extra finite check handles a prerequisite that can enter after its child. The [two-site proof index](two-nonstar-steps.md) distinguishes unrestricted-length deductions, necessary conditions for a least counterexample, and finite controls.
 
 ## One missing predecessor
 
@@ -14,9 +14,13 @@ Fix the two parent occurrences at every addition. A site $t$ is **mandatory** wh
 | One mandatory site, live graph, $k=6$ | Pairing two crossing terms at a time proves the construction bound. |
 | One mandatory site, $k\ge7$ | A mass estimate proves the bound at every length. It also applies to several sites when no jump covers two sites and every site has at least seven crossing jumps. |
 | One mandatory site, live graph, $k=5$ | The construction bound holds at every length by grouping nested jumps or moving a skipped addition to its only later use. |
-| One mandatory site, live graph, $k=4$ | Any remaining case has consecutive values $P,P+u,2P$ with $P>3u$. Both later jumps use $P+u$, and redirecting both uses to $P$ lowers the endpoint binade. |
+| One mandatory site, live graph, $k=4$ | Single use reduces to five crossings or a star chain. With two later uses of $P+u$, the [relaxed-prefix proof](four-relaxed-prefix.md) bounds the resulting two-boundary sum. |
 
 Here the weight of a jump counts the chronological doublings it crosses. Every live one-site graph has $k\ge3$. The [full path argument](path-models.md) gives the definitions, exchange, mandatory-cover test and checkpoint construction. The [six-crossing proof](six-crossings.md) includes further conditions at five crossings. The [calculation for six crossings](six-crossing-review.md) checks each of its mass inequalities.
+
+## Two missing predecessors
+
+A shared crossing closes the case at any length. If there is no shared crossing, consecutive missing steps and single-input serial compositions also satisfy the construction inequality. The unresolved last site must have four crossing occurrences, with two later uses of the bypassed value. The [last-site proof](mass-last-site.md) narrows the remaining interface to two prefix entries $w,u$ separated by just one addition or two with distinct side operands. The [two-site index and checks](two-nonstar-steps.md) give the exact hypotheses and commands. The elementary [two-block proof](census-coupled-echo.md) covers one infinite family with no separating single input.
 
 ## Signed gaps
 
@@ -39,6 +43,8 @@ python zero-gaps/mixed_residual.py
 python zero-gaps/check_primitives.py
 ```
 
+To reproduce the new finite proof supplement, run `python check_four_relaxed.py`. It checks 392,984 scalar spectra, 27 unmarked exact traces and 20 additional marked placements. For serial compositions run `python census_series.py`. To exercise the new two-site physical branch calculations run `python mass_last_site_check.py 9` and `python two_port_check.py`. The [verification table](two-nonstar-steps.md#proof-checks-and-limits) gives the rest, including the independent JavaScript check for the coupled family.
+
 | Check | Expected result |
 | --- | --- |
 | 12509 | All 28 supplied length-17 numerical chains pass the termwise bound with the recorded parents. |
@@ -51,3 +57,5 @@ python zero-gaps/check_primitives.py
 | Independent arithmetic controls | Direct enumeration agrees with the two verifier routines on 87,296 bounded-coin intervals and 37,448 sign assignments. |
 
 The length-nine census includes nonoptimal chains and distinguishes parent choices. The construction inequality holds for longer chains only under the stated proofs' hypotheses. Additional controls include [the cover calculations](mandatory-cover.txt), [independent signed checks](signed-gaps/signed_path_proof.md), and the optional command `node zero-gaps/physical-control.cjs 10`, which enumerates all increasing parent-pair prefixes through length ten to verify the 141 example and its minimality.
+
+**Nearby-prefix follow-up.** The [boundary analysis](nearby-prefix.md) gives an ancestry exchange and a way to combine two distinct side operands before estimating their population. A failed combined bound forces a run of doublings. The [labelled endpoint 526538](d2-side-sum.md) reaches the previous last-site residual and distinguishes the two estimates. Both boundary cases remain open.

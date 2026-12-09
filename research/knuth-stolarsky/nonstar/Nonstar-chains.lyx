@@ -116,7 +116,7 @@ status collapsed
 
  
 \size large
-The case of one missing predecessor
+One missing predecessor and the two-site case
 \size default
 
 \begin_inset ERT
@@ -161,7 +161,7 @@ Fix an addition chain
 \end_layout
 
 \begin_layout Section*
-Which chains remain?
+The one-site construction bound
 \end_layout
 
 \begin_layout Standard
@@ -205,31 +205,39 @@ A parent edge from
 \end_layout
 
 \begin_layout Standard
-
-\series bold
-One-site result.
-\series default
- Assuming the weighted interval theorem in the star-chain proof, a shortest chain of this kind can violate the conjecture only when 
-\begin_inset Formula \(k=4\)
+Fix both parent occurrences of every addition in a strictly increasing chain of length 
+\begin_inset Formula $L$
 \end_inset
 
- or 
-\begin_inset Formula \(5\)
+ ending at 
+\begin_inset Formula $n$
 \end_inset
 
-. Moreover, let 
-\begin_inset Formula \(a_p\)
+. The computer-assisted argument gives 
+\begin_inset Formula $\nu(n)\le 2^{L-\lambda(n)}$
 \end_inset
 
- be the larger parent of 
-\begin_inset Formula \(a_t\)
+ when at most one addition omits its immediate predecessor. If some shortest chain for 
+\begin_inset Formula $n$
 \end_inset
 
-. At least two later edges must use entries of the bypassed block 
-\begin_inset Formula \(a_{p+1},\ldots,a_{t-1}\)
+ admits such parents, this gives ordinary Knuth–Stolarsky at 
+\begin_inset Formula $n$
 \end_inset
 
-.
+. These research deductions depend on the star-chain interval proof and await independent review.
+\end_layout
+
+\begin_layout Standard
+At one missing predecessor, three crossing occurrences admit a same-length rearrangement, and the interval bounds cover six or more. For five crossings, pair nested choices before estimating their populations, or move the last bypassed addition to its only use. Four crossings leave the local pattern 
+\begin_inset Formula $P,b=P+u,2P$
+\end_inset
+
+, with two later references to 
+\begin_inset Formula $b$
+\end_inset
+
+. Both boundary values can remain in use after the second reference.
 \end_layout
 
 \begin_layout Subsection*
@@ -595,7 +603,7 @@ The two arcs leaving the nonstar site have combined mass
 \begin_inset Formula \(U\)
 \end_inset
 
- already suffice at lower binades. In particular five crossings require 
+ already suffice at lower binades. For five crossings to escape this intermediate estimate one needs 
 \begin_inset Formula \(W>4\)
 \end_inset
 
@@ -947,24 +955,902 @@ Others covered by excursions
 The census distinguishes parent choices and requires every entry to feed the target. It includes nonoptimal constructions. It does not extrapolate to longer chains.
 \end_layout
 
+\begin_layout Section*
+Closing the final one-site case
+\end_layout
+
 \begin_layout Standard
-
-\series bold
-Where to look next.
-\series default
- For one missing site, every interval avoiding it lies wholly to its left or wholly to its right. A crossing 
-\begin_inset Formula \((j,i]\)
+The normalized endpoint in this last case is 
+\begin_inset Formula $F=A+cJ$
 \end_inset
 
- leaves a left prefix and a right suffix, so its surviving mass factors. Distinct crossing choices often have a common factor. Combining them before bounding binary population preserves carries that 
-\begin_inset Formula \(T\)
+. Here 
+\begin_inset Formula $A$
 \end_inset
 
- throws away. Six crossings are particularly promising: after grouping equal surviving masses, the test covered all 41,885 live one-site graphs with six crossings at length 9. The pairing argument explains how to prove this at any length. Its natural next target is five crossings with at least four weights zero.
+ is an ordinary interval mass on 
+\begin_inset Formula $h$
+\end_inset
+
+ vertices, 
+\begin_inset Formula $J$
+\end_inset
+
+ is the mass after adding two vertices at private end sites, and 
+\begin_inset Formula $c=2^{-q}$
+\end_inset
+
+ with 
+\begin_inset Formula $q\ge2$
+\end_inset
+
+. A selection of either new vertex requires a third vertex of weight 
+\begin_inset Formula $q$
+\end_inset
+
+. If 
+\begin_inset Formula $J$
+\end_inset
+
+ reaches the binade of 
+\begin_inset Formula $F$
+\end_inset
+
+, the ordinary interval bounds already suffice. Otherwise 
+\begin_inset Formula $J$
+\end_inset
+
+ bounds every partial selection for which the prerequisite is still unavailable. Temporarily allowing the two dependent choices makes projection valid in either weight order. The exact final sum enforces the prerequisite. The finite supplement checks 20 additional placements on the 27 traces left by the original scalar stage.
 \end_layout
 
 \begin_layout Standard
 The accompanying research notes give the checkpoint proof and a separate computer-assisted theorem allowing signed gaps and up to two zero gaps when no path chooses consecutive minor steps and the normalization fits the physical doubling budget. Both approaches include reproducible checks. 
+\end_layout
+
+\begin_layout Section*
+Two missing predecessors
+\end_layout
+
+\begin_layout Standard
+For the two-site results fix a live parent-labelled chain: every entry is an ancestor of the endpoint. Every shortest chain is live. A missing predecessor, or nonstar site, means the specified pair of parents omits the previous entry. Write 
+\begin_inset Formula $t<s$
+\end_inset
+
+ for the two missing predecessors. A parent occurrence 
+\begin_inset Formula $(r,j)$
+\end_inset
+
+ crosses cut 
+\begin_inset Formula $i$
+\end_inset
+
+ when 
+\begin_inset Formula $j<i\le r$
+\end_inset
+
+. If either missing site has exactly three crossings, the chain can be rebuilt with the same endpoint and length and at most one missing predecessor. This includes jumps crossing both sites. To see the mechanism, let 
+\begin_inset Formula $a_p$
+\end_inset
+
+ be the larger parent at that site. The block between 
+\begin_inset Formula $a_p$
+\end_inset
+
+ and the missing step can feed only one later parent occurrence, through its last value 
+\begin_inset Formula $b$
+\end_inset
+
+. Each value in the block exceeds 
+\begin_inset Formula $b/2$
+\end_inset
+
+. They must form a single path to 
+\begin_inset Formula $b$
+\end_inset
+
+, with one earlier summand added per step after the first. Remove the block and add those summands where 
+\begin_inset Formula $b$
+\end_inset
+
+ was used. The detailed proof handles the possibility that the other missing step lies inside the block.
+\end_layout
+
+\begin_layout Standard
+For example, take 
+\begin_inset Formula $1,2,3,4,8,12,16,19,31$
+\end_inset
+
+, with 
+\begin_inset Formula $4=2+2$
+\end_inset
+
+, 
+\begin_inset Formula $16=8+8$
+\end_inset
+
+, 
+\begin_inset Formula $19=16+3$
+\end_inset
+
+ and 
+\begin_inset Formula $31=19+12$
+\end_inset
+
+. The reference from 19 to 3 crosses both missing predecessors. Replacing the sequence by 
+\begin_inset Formula $1,2,4,8,12,16,18,19,31$
+\end_inset
+
+ preserves its length. Now 16 is the only entry formed without its immediate predecessor.
+\end_layout
+
+\begin_layout Standard
+Suppose some parent link crosses both missing sites. Then the construction bound holds, with no restriction on length or on the number of other crossing links. In fact the argument works backwards from the last site. Three crossings there admit the exchange above, and five or more are covered by bounds on the individual path contributions and on nested pairs. With four crossings, a single later use of the bypassed predecessor can be exchanged. Thus a possible exception has two later uses of that same predecessor.
+\end_layout
+
+\begin_layout Standard
+To see why four is different, cut at the last missing site and group backward paths by their unique crossing. The contribution through a parent is its actual prefix value times a suffix path count. It has its own construction: retain the prefix through that parent, attach the star suffix and contract steps that have become copies. This construction contains at most the earlier missing site. Nested crossings can be grouped in one such construction. If these population bounds still fail, the last site must locally read 
+\begin_inset Formula $P,b=P+u,2P$
+\end_inset
+
+, with 
+\begin_inset Formula $P>3u$
+\end_inset
+
+, and both later crossings use 
+\begin_inset Formula $b$
+\end_inset
+
+. The first missing site is at or before 
+\begin_inset Formula $P$
+\end_inset
+
+. All four crossings start at 
+\begin_inset Formula $P$
+\end_inset
+
+ or 
+\begin_inset Formula $b$
+\end_inset
+
+, so none can reach across the first missing site.
+\end_layout
+
+\begin_layout Standard
+For example, in 
+\begin_inset Formula $1,2,3,4,5,9,13,14,26,52,66,132,264,528,542$
+\end_inset
+
+ take 
+\begin_inset Formula $14=9+5$
+\end_inset
+
+ and 
+\begin_inset Formula $26=13+13$
+\end_inset
+
+. Both inputs of 26 cross both missing sites. The initial caps give 40 against a budget of 32. Expanding the two occurrences of 14 using its actual parents lowers the cap to 24. This illustrates why treating each crossing separately loses information.
+\end_layout
+
+\begin_layout Standard
+Consecutive missing sites also satisfy the construction bound. Write 
+\begin_inset Formula $X,Y$
+\end_inset
+
+ for their outputs. Remove 
+\begin_inset Formula $X$
+\end_inset
+
+ from the suffix to obtain one endpoint 
+\begin_inset Formula $e$
+\end_inset
+
+. The complementary contribution is 
+\begin_inset Formula $XC$
+\end_inset
+
+, where 
+\begin_inset Formula $C$
+\end_inset
+
+ counts paths to 
+\begin_inset Formula $X$
+\end_inset
+
+, so 
+\begin_inset Formula $n=e+XC$
+\end_inset
+
+. The first endpoint retains at most one nonstar step. The complementary endpoint has a star construction. Counting the additions saved on each branch against the binade it can lose gives each at most half the population budget. This argument allows later references to arbitrary earlier entries.
+\end_layout
+
+\begin_layout Standard
+A different case admits a cut at an intermediate value: every subsequent parent lies at that value or later. If each resulting block contains at most one nonstar step, the construction bound holds for their product, including when the product enters an extra binade. The proof carries one factor inside the interval estimates for the other. Concatenating two copies of the one-site chain for 47 gives 
+\begin_inset Formula $47^2=2209$
+\end_inset
+
+, with 
+\begin_inset Formula $\lambda(2209)=11$
+\end_inset
+
+ although 
+\begin_inset Formula $2\lambda(47)=10$
+\end_inset
+
+. The absence of a jump crossing both sites alone does not imply such a cut.
+\end_layout
+
+\begin_layout Subsection*
+The two inputs in the remaining case
+\end_layout
+
+\begin_layout Standard
+To see what remains, take 
+\begin_inset Formula $1,2,4,5,8,16,21,42,47,89,178,356,403,712,1424,1827,3654,4057$
+\end_inset
+
+ with 
+\begin_inset Formula $8=4+4$
+\end_inset
+
+, 
+\begin_inset Formula $89=47+42$
+\end_inset
+
+, 
+\begin_inset Formula $403=356+47$
+\end_inset
+
+ and 
+\begin_inset Formula $712=356+356$
+\end_inset
+
+. There is no common crossing and no cut separating two one-input constructions. The reference to 42 in forming 89 couples the two parts. In fact 
+\begin_inset Formula $4057=47^2+42\cdot44$
+\end_inset
+
+. This is an example of the remaining graph structure; its particular endpoint satisfies the bound. More generally, if both pieces are formed by doubling, saving 
+\begin_inset Formula $P+1$
+\end_inset
+
+ (or its scaled counterpart), and returning to that saved value twice with doublings between, the coupled construction has a direct population proof for every choice of the doubling lengths in the accompanying note. For the example the split in the next paragraph gives 
+\begin_inset Formula $4057=3916+141$
+\end_inset
+
+, with both 4057 and 3916 in the same binade.
+\end_layout
+
+\begin_layout Standard
+For the remaining last-site pattern let 
+\begin_inset Formula $F$
+\end_inset
+
+ and 
+\begin_inset Formula $G$
+\end_inset
+
+ count the paths from the endpoint to 
+\begin_inset Formula $2P$
+\end_inset
+
+ and 
+\begin_inset Formula $b$
+\end_inset
+
+ respectively. Then 
+\begin_inset Formula $n=2PF+(P+u)G$
+\end_inset
+
+ and 
+\begin_inset Formula $G\le2F$
+\end_inset
+
+: each of the two later references to 
+\begin_inset Formula $b$
+\end_inset
+
+ increases the ratio by at most one. Erasing the input 
+\begin_inset Formula $u$
+\end_inset
+
+ of 
+\begin_inset Formula $b$
+\end_inset
+
+ splits 
+\begin_inset Formula $n$
+\end_inset
+
+ into 
+\begin_inset Formula $e=P(2F+G)$
+\end_inset
+
+ and 
+\begin_inset Formula $D=uG$
+\end_inset
+
+. Both branches have constructions with at most the earlier nonstar step. The edge argument below applies to them directly. An exception thus requires 
+\begin_inset Formula $e<2^k$
+\end_inset
+
+, where 
+\begin_inset Formula $k=\lambda(n)$
+\end_inset
+
+. This confines it to 
+\begin_inset Formula $2^k\le n<2^k(1+u/(2P))<(7/6)2^k$
+\end_inset
+
+. In this range the sum 
+\begin_inset Formula $e+D$
+\end_inset
+
+ has at least 
+\begin_inset Formula $k-\lambda(D)$
+\end_inset
+
+ carries. Since the construction of 
+\begin_inset Formula $e$
+\end_inset
+
+ already meets the full population budget, an exception must also satisfy 
+\begin_inset Formula $\nu(uG)>k-\lambda(uG)$
+\end_inset
+
+. These necessary conditions can both hold. Using the same prefix through 712, continue with 
+\begin_inset Formula $1115=712+403$
+\end_inset
+
+, 
+\begin_inset Formula $1518=1115+403$
+\end_inset
+
+, 
+\begin_inset Formula $2633=1518+1115$
+\end_inset
+
+, and 
+\begin_inset Formula $4151=2633+1518$
+\end_inset
+
+. Now 
+\begin_inset Formula $e=3916<4096$
+\end_inset
+
+ and 
+\begin_inset Formula $D=235$
+\end_inset
+
+ has six ones, while 
+\begin_inset Formula $12-\lambda(235)=5$
+\end_inset
+
+. The deletion and carry tests alone leave this chain, which itself satisfies KS.
+\end_layout
+
+\begin_layout Subsection*
+A test at every live parent occurrence
+\end_layout
+
+\begin_layout Standard
+There is also an elementary restriction on a least counterexample. For one parent occurrence 
+\begin_inset Formula $(r,j)$
+\end_inset
+
+ let 
+\begin_inset Formula $x_r$
+\end_inset
+
+ count backward paths from the endpoint to gate 
+\begin_inset Formula $r$
+\end_inset
+
+. Dropping just that occurrence removes exactly 
+\begin_inset Formula $D=a_jx_r$
+\end_inset
+
+. In any live shortest chain for a least violating target one must have 
+\begin_inset Formula $D\ge n-2^{\lambda(n)}+1$
+\end_inset
+
+ at every edge. The same condition holds for a violating construction at the first unverified small-step level when all lower levels satisfy KS.
+\end_layout
+
+\begin_layout Standard
+Put 
+\begin_inset Formula $n_0=n-D$
+\end_inset
+
+. Start a coefficient of one at 
+\begin_inset Formula $r$
+\end_inset
+
+, zero at earlier entries, and propagate through the remaining additions. Let 
+\begin_inset Formula $h$
+\end_inset
+
+ count later gates with at least one zero input coefficient, and put 
+\begin_inset Formula $q=r-1-j+h$
+\end_inset
+
+. Contracting the removed gate gives 
+\begin_inset Formula $\ell(n_0)\le L-1$
+\end_inset
+
+. Scaling the coefficient chain by 
+\begin_inset Formula $a_j$
+\end_inset
+
+ gives 
+\begin_inset Formula $\ell(D)\le L-1-q$
+\end_inset
+
+. Each gate with a zero input can double the bound for the reduced value relative to its coefficient or one, whichever is larger. At the endpoint this gives 
+\begin_inset Formula $n_0\le 2^h a_{r-1}x_r\le 2^qD$
+\end_inset
+
+. If 
+\begin_inset Formula $n_0$
+\end_inset
+
+ stays in the original binade, each of 
+\begin_inset Formula $n_0,D$
+\end_inset
+
+ costs at most half the population budget. At cut 
+\begin_inset Formula $i$
+\end_inset
+
+ the contributions partition the endpoint, so 
+\begin_inset Formula $W_i(n-2^{\lambda(n)}+1)\le n$
+\end_inset
+
+ for its 
+\begin_inset Formula $W_i$
+\end_inset
+
+ live occurrences.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Newpage newpage
+\end_inset
+
+\end_layout
+
+\begin_layout Section*
+What remains of the two-site problem
+\end_layout
+
+\begin_layout Standard
+Consider the prefix entries 
+\begin_inset Formula $w,u$
+\end_inset
+
+, followed by 
+\begin_inset Formula $U=u+w$
+\end_inset
+
+ and then by doublings to 
+\begin_inset Formula $P=2^a U$
+\end_inset
+
+. In an unresolved case 
+\begin_inset Formula $u/2<w<u$
+\end_inset
+
+, and the earlier missing site is at or before 
+\begin_inset Formula $w$
+\end_inset
+
+. Every intermediate entry between 
+\begin_inset Formula $w$
+\end_inset
+
+ and 
+\begin_inset Formula $u$
+\end_inset
+
+ must reach 
+\begin_inset Formula $u$
+\end_inset
+
+. Since 
+\begin_inset Formula $u<2w$
+\end_inset
+
+, each such addition has at most one parent at least 
+\begin_inset Formula $w$
+\end_inset
+
+. The intervening entries therefore lie on a single path. Write 
+\begin_inset Formula $u=w+t_1+\cdots+t_d$
+\end_inset
+
+, where 
+\begin_inset Formula $d$
+\end_inset
+
+ counts the additions on the path and each 
+\begin_inset Formula $t_i$
+\end_inset
+
+ precedes 
+\begin_inset Formula $w$
+\end_inset
+
+. The same 
+\begin_inset Formula $t_i$
+\end_inset
+
+ may occur twice.
+\end_layout
+
+\begin_layout Standard
+Keep the two suffix path counts 
+\begin_inset Formula $F,G$
+\end_inset
+
+ from the previous section. Put 
+\begin_inset Formula $B=2^a(2F+G)$
+\end_inset
+
+ and 
+\begin_inset Formula $C=B+G$
+\end_inset
+
+. The endpoint is 
+\begin_inset Formula $n=uC+wB$
+\end_inset
+
+. Replacing 
+\begin_inset Formula $U$
+\end_inset
+
+ by 
+\begin_inset Formula $u$
+\end_inset
+
+ gives the scalar multiplier 
+\begin_inset Formula $C$
+\end_inset
+
+. Starting from 
+\begin_inset Formula $w$
+\end_inset
+
+ and allowing one more doubling gives 
+\begin_inset Formula $C+B$
+\end_inset
+
+. Both multipliers have one-site constructions. Consequently each term in 
+\begin_inset Formula $n=w(C+B)+\sum_i t_i C$
+\end_inset
+
+ is a serial product of at-most-one-site constructions.
+\end_layout
+
+\begin_layout Standard
+Here is what the construction lengths buy. The term 
+\begin_inset Formula $w(C+B)$
+\end_inset
+
+ saves 
+\begin_inset Formula $d$
+\end_inset
+
+ additions and exceeds 
+\begin_inset Formula $n/2$
+\end_inset
+
+. If 
+\begin_inset Formula $t_i$
+\end_inset
+
+ is 
+\begin_inset Formula $j$
+\end_inset
+
+ indices before 
+\begin_inset Formula $w$
+\end_inset
+
+, its term 
+\begin_inset Formula $t_i C$
+\end_inset
+
+ saves 
+\begin_inset Formula $d+1+j$
+\end_inset
+
+ additions. Since 
+\begin_inset Formula $w\le2^j t_i$
+\end_inset
+
+ and 
+\begin_inset Formula $n<3w C$
+\end_inset
+
+, this term can lie at most 
+\begin_inset Formula $j+2$
+\end_inset
+
+ binades below 
+\begin_inset Formula $n$
+\end_inset
+
+. In both cases the serial theorem bounds the term by 
+\begin_inset Formula $2^{1-d}$
+\end_inset
+
+ of the original population budget. Adding the 
+\begin_inset Formula $d+1$
+\end_inset
+
+ bounds suffices when 
+\begin_inset Formula $d\ge3$
+\end_inset
+
+. If 
+\begin_inset Formula $d=2$
+\end_inset
+
+ and the two side operands agree, their contributions combine into a single shifted term, so two half budgets suffice.
+\end_layout
+
+\begin_layout Standard
+The remaining target is thus a pair of nearby prefix entries: either 
+\begin_inset Formula $u=w+t_1$
+\end_inset
+
+, or 
+\begin_inset Formula $u=w+t_1+t_2$
+\end_inset
+
+ with distinct side operands. The last-site binade and carry requirements still apply. The example at 4151 shows why those two numerical requirements alone do not settle the problem.
+\end_layout
+
+\begin_layout Section*
+The next two boundary cases
+\end_layout
+
+\begin_layout Standard
+Suppose an operand added between 
+\begin_inset Formula $w$
+\end_inset
+
+ and 
+\begin_inset Formula $u$
+\end_inset
+
+ is not an ancestor of 
+\begin_inset Formula $w$
+\end_inset
+
+. Choose the latest such operand. If it is used only at its side addition, remove its defining gate and add its two parents successively at that use. This keeps the length and every required value from 
+\begin_inset Formula $u$
+\end_inset
+
+ onward. With two distinct side operands the new gap from 
+\begin_inset Formula $w$
+\end_inset
+
+ to 
+\begin_inset Formula $u$
+\end_inset
+
+ has three additions and the serial bound applies. Liveness guarantees the required single use: any additional use before 
+\begin_inset Formula $w$
+\end_inset
+
+ would have to reach 
+\begin_inset Formula $w$
+\end_inset
+
+ or an even later side operand outside its ancestry. In the one-addition case the same exchange settles the chain or reduces it to a two-addition case.
+\end_layout
+
+\begin_layout Standard
+For two distinct side operands write 
+\begin_inset Formula $a>b$
+\end_inset
+
+, 
+\begin_inset Formula $z=a+b$
+\end_inset
+
+, and let 
+\begin_inset Formula $\delta$
+\end_inset
+
+ be the index distance from 
+\begin_inset Formula $a$
+\end_inset
+
+ to 
+\begin_inset Formula $w$
+\end_inset
+
+. The suffix coefficients 
+\begin_inset Formula $B,C$
+\end_inset
+
+ above give 
+\begin_inset Formula $n=w(C+B)+zC$
+\end_inset
+
+. The first term exceeds 
+\begin_inset Formula $n/2$
+\end_inset
+
+ and saves two steps. For the second, stop at 
+\begin_inset Formula $a$
+\end_inset
+
+, append 
+\begin_inset Formula $a+b$
+\end_inset
+
+, and attach the one-site construction for 
+\begin_inset Formula $C$
+\end_inset
+
+. This saves 
+\begin_inset Formula $\delta+2$
+\end_inset
+
+ steps. By the serial theorem each term takes at most half the population budget whenever 
+\begin_inset Formula $2^{\delta+1}zC\ge2^{\lambda(n)}$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+If this test fails, 
+\begin_inset Formula $0\le2(2^\delta a-w)<a-(2^{\delta+1}-1)b$
+\end_inset
+
+. Thus 
+\begin_inset Formula $a>(2^{\delta+1}-1)b$
+\end_inset
+
+. Any step after the first from 
+\begin_inset Formula $a$
+\end_inset
+
+ to 
+\begin_inset Formula $w$
+\end_inset
+
+ that fails to double its immediate predecessor would give 
+\begin_inset Formula $w\le3\cdot2^{\delta-2}a$
+\end_inset
+
+, contradicting that strict inequality. If the first step skips 
+\begin_inset Formula $a$
+\end_inset
+
+ entirely, its bypass has one later use and the earlier nonstar step can be removed. What remains is 
+\begin_inset Formula $w=2^\delta a$
+\end_inset
+
+ or 
+\begin_inset Formula $w=2^{\delta-1}(a+y)$
+\end_inset
+
+ with 
+\begin_inset Formula $y<a$
+\end_inset
+
+ close enough that 
+\begin_inset Formula $2^\delta(a-y)<a-(2^{\delta+1}-1)b$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+In the chain through 
+\begin_inset Formula $1,2,3,4,5,8,13,26,52,104$
+\end_inset
+
+ with 
+\begin_inset Formula $8=4+4$
+\end_inset
+
+, take 
+\begin_inset Formula $w=104$
+\end_inset
+
+, 
+\begin_inset Formula $a=13$
+\end_inset
+
+ and 
+\begin_inset Formula $b=5$
+\end_inset
+
+. A suffix to 526538 has 
+\begin_inset Formula $C=2345$
+\end_inset
+
+ and 
+\begin_inset Formula $\delta=3$
+\end_inset
+
+. The endpoint reaches the binade starting at 524288. The former three bounds sum to 160; the grouped bounds sum to the allowed 128. The last-site test also leaves this construction. The proof notes give the labelled chain and another example at 16689 where the grouped test misses.
+\end_layout
+
+\begin_layout Standard
+For 
+\begin_inset Formula $u=w+t$
+\end_inset
+
+ the same identity is 
+\begin_inset Formula $n=w(C+B)+tC$
+\end_inset
+
+. When the first term stays in the binade of 
+\begin_inset Formula $n$
+\end_inset
+
+, both population bounds suffice. If it drops a binade, carries suffice when 
+\begin_inset Formula $\nu(tC)\le\lambda(n)-\lambda(tC)$
+\end_inset
+
+. A separate case closes when 
+\begin_inset Formula $w=mt$
+\end_inset
+
+ and a star construction for 
+\begin_inset Formula $m$
+\end_inset
+
+ fits between the indices of 
+\begin_inset Formula $t$
+\end_inset
+
+ and 
+\begin_inset Formula $w$
+\end_inset
+
+. Rebuilding that prefix gives a single-input cut at 
+\begin_inset Formula $t$
+\end_inset
+
+. The case of a general ancestor 
+\begin_inset Formula $t$
+\end_inset
+
+ that cannot be separated this way remains open.
+\end_layout
+
+\begin_layout Standard
+The pure-doubling branch is a more specific next target. If 
+\begin_inset Formula $w=2^\delta a$
+\end_inset
+
+, then 
+\begin_inset Formula $n=a[2^\delta(C+B)+C]+bC$
+\end_inset
+
+. Dropping 
+\begin_inset Formula $bC$
+\end_inset
+
+ saves one addition and leaves a serial construction starting at 
+\begin_inset Formula $a$
+\end_inset
+
+. The smaller term already fits half the budget, since its prefix stops at 
+\begin_inset Formula $b$
+\end_inset
+
+. This closes the case unless the smaller term pushes the larger across a binade and its population exceeds the number of forced carries. The calculation is in nearby-prefix.md.
+\end_layout
+
+\begin_layout Standard
+The companion notes two-nonstar-steps.md, mass-last-site.md and two-port-edge.md give the full arguments, labelled examples and exact controls. The construction bound for arbitrary chains with two nonstar steps remains open.
 \end_layout
 
 \end_body
